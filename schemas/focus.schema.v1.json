@@ -39,7 +39,7 @@
     "sourceUrl": {
       "type": "string",
       "maxLength": 400,
-      "pattern": "^https://(www\\.govinfo\\.gov|www\\.congress\\.gov|www\\.federalregister\\.gov|www\\.achp\\.gov|nepa\\.gov|www\\.supremecourt\\.gov|tile\\.loc\\.gov|cdn\\.ca9\\.uscourts\\.gov|law\\.justia\\.com|www\\.whitehouse\\.gov|www\\.ncai\\.org|www\\.nathpo\\.org)/"
+      "pattern": "^https://(www\\.govinfo\\.gov|www\\.congress\\.gov|www\\.federalregister\\.gov|www\\.achp\\.gov|nepa\\.gov|www\\.supremecourt\\.gov|tile\\.loc\\.gov|cdn\\.ca9\\.uscourts\\.gov|law\\.justia\\.com|www\\.whitehouse\\.gov|www\\.ncai\\.org|www\\.nathpo\\.org|www\\.doi\\.gov|www\\.cafc\\.uscourts\\.gov)/"
     },
     "source": {
       "type": "object",

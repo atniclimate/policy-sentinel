@@ -64,6 +64,7 @@ const REVIEWED_LINK_OUT = [
   "www.achp.gov",
   "www.akleg.gov",
   "www.ca9.uscourts.gov",
+  "www.cafc.uscourts.gov",
   "www.congress.gov",
   "www.courtlistener.com",
   "www.courts.oregon.gov",

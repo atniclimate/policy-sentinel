@@ -205,6 +205,150 @@
           "readOn": "2026-12-30"
         },
         {
+          "id": "worcester",
+          "kind": "court",
+          "label": "Worcester v. Georgia, 31 U.S. 515 (1832)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep031/usrep031515/usrep031515.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "stat-12-951",
+          "kind": "law",
+          "label": "Treaty with the Yakamas, 12 Stat. 951 (1855)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-12/pdf/STATUTE-12-Pg951.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-348-272",
+          "kind": "court",
+          "label": "Tee-Hit-Ton Indians v. United States, 348 U.S. 272 (1955)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-348/pdf/USREPORTS-348-272.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-391-404",
+          "kind": "court",
+          "label": "Menominee Tribe v. United States, 391 U.S. 404 (1968)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep391/usrep391404/usrep391404.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-448-371",
+          "kind": "court",
+          "label": "United States v. Sioux Nation of Indians, 448 U.S. 371 (1980)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-448/pdf/USREPORTS-448-371.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-526-172",
+          "kind": "court",
+          "label": "Minnesota v. Mille Lacs Band of Chippewa Indians, 526 U.S. 172 (1999)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-526/pdf/USREPORTS-526-172.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "f3d-985-1032",
+          "kind": "court",
+          "label": "Standing Rock Sioux Tribe v. United States Army Corps of Engineers, 985 F.3d 1032 (D.C. Cir. 2021)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-20-05197/pdf/USCOURTS-caDC-20-05197-0.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "f3d-50-856",
+          "kind": "court",
+          "label": "Pueblo of Sandia v. United States, 50 F.3d 856 (10th Cir. 1995)",
+          "publisher": "Justia, copy of the court's opinion",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/F3/50/856/542678/",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "fsupp2d-755-1104",
+          "kind": "court",
+          "label": "Quechan Tribe of the Fort Yuma Indian Reservation v. United States Department of the Interior, 755 F. Supp. 2d 1104 (S.D. Cal. 2010)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-casd-3_10-cv-02241/pdf/USCOURTS-casd-3_10-cv-02241-0.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "f4th-101-1036",
+          "kind": "court",
+          "label": "Apache Stronghold v. United States, 101 F.4th 1036 (9th Cir. 2024)",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2024/05/14/21-15295.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "northwest-sea-farms",
+          "kind": "court",
+          "label": "Northwest Sea Farms, Inc. v. United States Army Corps of Engineers, 931 F. Supp. 1515 (W.D. Wash. 1996)",
+          "publisher": "Justia, copy of the court's opinion",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/931/1515/2346872/",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-599-555",
+          "kind": "court",
+          "label": "Arizona v. Navajo Nation, 599 U.S. 555 (2023)",
+          "publisher": "Supreme Court of the United States",
+          "url": "https://www.supremecourt.gov/opinions/22pdf/21-1484_aplc.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "order-3206",
+          "kind": "agency",
+          "label": "Secretarial Order 3206, American Indian Tribal Rights, Federal-Tribal Trust Responsibilities, and the Endangered Species Act (1997)",
+          "publisher": "Department of the Interior",
+          "url": "https://www.doi.gov/sites/default/files/elips/documents/3206_-american_indian_tribal_rights_federal-tribal_trust_responsibilities_and_the_endangered_species_act.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "baley",
+          "kind": "court",
+          "label": "Baley v. United States, 942 F.3d 1312 (Fed. Cir. 2019)",
+          "publisher": "U.S. Court of Appeals for the Federal Circuit",
+          "url": "https://www.cafc.uscourts.gov/opinions-orders/18-1323.opinion.11-14-2019.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "billie",
+          "kind": "court",
+          "label": "United States v. Billie, 667 F. Supp. 1485 (S.D. Fla. 1987)",
+          "publisher": "Justia, copy of the court's opinion",
+          "url": "https://law.justia.com/cases/federal/district-courts/FSupp/667/1485/2158741/",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "mitchell",
+          "kind": "court",
+          "label": "United States v. Mitchell, 463 U.S. 206 (1983)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-463/pdf/USREPORTS-463-206.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "us-564-162",
+          "kind": "court",
+          "label": "United States v. Jicarilla Apache Nation, 564 U.S. 162 (2011)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-564/pdf/USREPORTS-564-162.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "escondido",
+          "kind": "court",
+          "label": "Escondido Mutual Water Co. v. La Jolla Band of Mission Indians, 466 U.S. 765 (1984)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-466/pdf/USREPORTS-466-765.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
           "id": "achp",
           "kind": "agency",
           "label": "BAAJA and Section 106, December 16, 2026",
@@ -291,13 +435,19 @@
               "source": "patchak",
               "where": "Supreme Court, 2018, opinion of four Justices (583 U.S. at 254)",
               "quote": "Congress generally does not infringe the judicial power when it strips jurisdiction because, with limited exceptions, a congressional grant of jurisdiction is a prerequisite to the exercise of judicial power.",
-              "note": "The law at issue ended suits about one Interior Department decision. Two more Justices agreed with the result on another ground, and three dissented."
+              "note": "The law at issue ended suits about one Interior Department decision. Two more Justices agreed with the result on another ground, and three dissented, so no single opinion had a majority."
             },
             {
               "source": "constitution",
               "where": "The Constitution on treaties, Article VI, clause 2",
               "quote": "all Treaties made, or which shall be made, under the Authority of the United States, shall be the supreme Law of the Land",
               "note": "The clause names treaties beside the Constitution and the laws of the United States."
+            },
+            {
+              "source": "worcester",
+              "where": "Supreme Court, 1832, on treaties with Tribes (31 U.S. at 559)",
+              "quote": "The constitution, by declaring treaties already made, as well as those to be made, to be the supreme law of the land, has adopted and sanctioned the previous treaties with the Indian nations, and consequently admits their rank among those powers who are capable of making treaties.",
+              "note": "In 2022 the Court held, 5 to 4, that a State and the Federal Government both have jurisdiction to prosecute crimes by non-Indians against Indians in Indian country. It said the early view of Indian country as separate from a State, which it traced to this decision, was abandoned long ago (597 U.S. 629). The question there was criminal jurisdiction."
             },
             {
               "source": "usc-71",
@@ -312,6 +462,12 @@
               "note": "Signed December 26, 1854. The Supreme Court quoted this article in its 1979 fishing vessel decision, below, and said the other treaties in that case use identical or almost identical words."
             },
             {
+              "source": "stat-12-951",
+              "where": "An 1855 treaty on fishing, hunting, and gathering, Article III (12 Stat. at 953)",
+              "quote": "the right of taking fish at all usual and accustomed places, in common with citizens of the Territory, and of erecting temporary buildings for curing them; together with the privilege of hunting, gathering roots and berries, and pasturing their horses and cattle upon open and unclaimed land.",
+              "note": "Ratified in 1859. This is the treaty in the 1905 decision below."
+            },
+            {
               "source": "winans",
               "where": "Supreme Court, 1905 (198 U.S. at 381)",
               "quote": "the treaty was not a grant of rights to the Indians, but a grant of rights from them",
@@ -321,25 +477,7 @@
               "source": "fishing-vessel",
               "where": "Supreme Court, 1979 (443 U.S. at 685)",
               "quote": "a right, secured by treaty, to take a fair share of the available fish.",
-              "note": "The sentence begins \"Both sides have\", meaning treaty fishermen and other citizens. The Court also said the treaty share may be reduced if Tribal needs can be met with less."
-            },
-            {
-              "source": "lone-wolf",
-              "where": "Supreme Court, 1903 (187 U.S. at 565)",
-              "quote": "Plenary authority over the tribal relations of the Indians has been exercised by Congress from the beginning, and the power has always been deemed a political one, not subject to be controlled by the judicial department of the government.",
-              "note": "The Court upheld a law that departed from a treaty's consent requirement. In 1980 the Court said this case's presumption that Congress acts in good faith \"has little to commend it\" for claims that treaty-protected property was taken (448 U.S. at 414-415)."
-            },
-            {
-              "source": "dion",
-              "where": "Supreme Court, 1986 (476 U.S. at 740)",
-              "quote": "essential is clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.",
-              "note": "The Court preferred an explicit statement by Congress but did not always require one. It held that the Eagle Protection Act had abrogated the treaty right to hunt eagles that was at issue."
-            },
-            {
-              "source": "herrera",
-              "where": "Opinion of the Court, applying the same test",
-              "quote": "There must be 'clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.'",
-              "note": "The Court held that a statehood act did not end an off-reservation treaty hunting right."
+              "note": "The sentence begins \"Both sides have\", meaning treaty fishermen and other citizens. The Court held that the treaties secure a share of each run of fish, not only an equal chance to fish, with a ceiling of half the harvestable fish. It said the treaty share may be reduced if Tribal needs can be met with less."
             },
             {
               "source": "culverts",
@@ -349,10 +487,63 @@
             }
           ],
           "questions": [
-            "Does the Act or its record show clear evidence that Congress considered a conflict with a treaty right?",
             "Section 1401(c) is the only place the Act says \"treaty\". What would a court make of its silence elsewhere?",
             "Section 1110 defines a claim by reference to NEPA. How would a court treat a claim that rests on a treaty or the trust responsibility, alone or beside a NEPA claim?",
             "How far does the reasoning in the culverts case reach: to federal approvals, or to foods and resources other than fish?"
+          ],
+          "issues": ["tribal-treaties", "off-reservation-treaty-fishing"]
+        },
+        {
+          "id": "congress-and-treaty-rights",
+          "heading": "When Congress Changes or Ends a Treaty Right",
+          "lead": "These Supreme Court decisions consider when an act of Congress changes or ends a treaty right, and when payment is owed. They are listed by date.",
+          "rows": [
+            {
+              "source": "lone-wolf",
+              "where": "Supreme Court, 1903 (187 U.S. at 565)",
+              "quote": "Plenary authority over the tribal relations of the Indians has been exercised by Congress from the beginning, and the power has always been deemed a political one, not subject to be controlled by the judicial department of the government.",
+              "note": "The Court upheld a law that departed from a treaty's consent requirement. In 1977 it said this statement had not kept it from reviewing laws about Indians, and that Congress's power is \"not absolute\" (430 U.S. at 84). In 1980 it said the view behind it had \"long since been discredited in takings cases\" and that this case's presumption of good faith \"has little to commend it\" (448 U.S. at 413-415)."
+            },
+            {
+              "source": "us-348-272",
+              "where": "Supreme Court, 1955, on land that Congress had not recognized (348 U.S. at 285)",
+              "quote": "the taking by the United States of unrecognized Indian title is not compensable under the Fifth Amendment.",
+              "note": "The case was about a federal sale of timber. The Court was describing land that Indians had used and occupied but that Congress had not specifically recognized as theirs."
+            },
+            {
+              "source": "us-391-404",
+              "where": "Supreme Court, 1968 (391 U.S. at 412)",
+              "quote": "We decline to construe the Termination Act as a backhanded way of abrogating the hunting and fishing rights of these Indians.",
+              "note": "The 1954 act ended federal supervision of a Tribe and applied State law to its members. The Court held that hunting and fishing rights under an 1854 treaty survived it."
+            },
+            {
+              "source": "us-448-371",
+              "where": "Supreme Court, 1980, on property a treaty set aside (448 U.S. at 424)",
+              "quote": "That taking implied an obligation on the part of the Government to make just compensation",
+              "note": "The Court held that an 1877 act took property an 1868 treaty had set aside, and that payment with interest was owed. It limited this to property that Congress, by treaty or other agreement, had declared Indians were to hold permanently. It repeated the 1955 rule above for property without that recognition."
+            },
+            {
+              "source": "dion",
+              "where": "Supreme Court, 1986 (476 U.S. at 740)",
+              "quote": "essential is clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.",
+              "note": "The Court preferred an explicit statement by Congress but did not always require one. It held that the Eagle Protection Act had abrogated the treaty right to hunt eagles that was at issue."
+            },
+            {
+              "source": "us-526-172",
+              "where": "Supreme Court, 1999 (526 U.S. at 202)",
+              "quote": "Congress may abrogate Indian treaty rights, but it must clearly express its intent to do so.",
+              "note": "The Court held that rights to hunt, fish, and gather under an 1837 treaty remained after an executive order, a later treaty, and a statehood act."
+            },
+            {
+              "source": "herrera",
+              "where": "Supreme Court, 2019, applying the 1986 test",
+              "quote": "There must be 'clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.'",
+              "note": "The Court held that a statehood act did not end an off-reservation treaty hunting right."
+            }
+          ],
+          "questions": [
+            "Does the Act or its record show clear evidence that Congress considered a conflict with a treaty right?",
+            "If an action under the Act took property that a treaty set aside, when would payment be owed?"
           ],
           "searches": [
             {
@@ -369,8 +560,7 @@
                 }
               ]
             }
-          ],
-          "issues": ["tribal-treaties", "off-reservation-treaty-fishing"]
+          ]
         },
         {
           "id": "nepa-and-the-courts",
@@ -418,6 +608,12 @@
               "where": "Section 1110, adding NEPA section 111(c)(6)(B)",
               "quote": "The activity that is the subject of an authorization remanded under paragraph (5)(A) may, notwithstanding that remand, be carried out",
               "note": "The agency has up to 180 days to act on the remand."
+            },
+            {
+              "source": "f3d-985-1032",
+              "where": "D.C. Circuit, 2021, on a remedy under NEPA before the Act",
+              "quote": "we affirm the court's order vacating the easement while the Corps prepares an environmental impact statement.",
+              "note": "To vacate is to set aside. The court also reversed the part of the order that told the operator to shut down the pipeline, because the lower court had not made the findings an injunction needs. Compare section 111(c)(5)(A), above."
             },
             {
               "source": "act",
@@ -544,6 +740,18 @@
               "note": "Subsection (a) covers property of traditional religious and cultural importance to a Tribe or Native Hawaiian organization."
             },
             {
+              "source": "f3d-50-856",
+              "where": "Tenth Circuit, 1995, on the effort to find traditional cultural properties",
+              "quote": "Because we conclude that the Forest Service's efforts were neither reasonable nor in good faith, we reverse and remand.",
+              "note": "The agency had mailed letters to Tribes and received messages showing why the answers gave little detail. It also withheld information from the State Historic Preservation Officer. The court applied the rules in place before BAAJA."
+            },
+            {
+              "source": "fsupp2d-755-1104",
+              "where": "Federal district court in California, 2010, on consultation under Section 106",
+              "quote": "The Court therefore determines the Tribe is likely to prevail at least on its claim that it was not adequately consulted as required under NHPA before the project was approved",
+              "note": "NHPA is the National Historic Preservation Act. This early ruling granted a preliminary injunction against a solar project. The court said the number of letters, reports, and meetings does not in itself show that the required consultation occurred. It applied the rules in place before BAAJA."
+            },
+            {
               "source": "achp",
               "where": "On conflicts between 36 CFR Part 800 and the Act",
               "quote": "In those instances, agencies should follow the statute rather than the regulations.",
@@ -554,7 +762,8 @@
             "What should a written notice during consultation say so that it meets section 306108(c)(9)(D)(ii)?",
             "Who receives requests for review, and who can respond within the 30 days in section 306108(c)(5)(C)(i)?",
             "Which current projects have only federal financial assistance, and does another federal permit or approval still bring them into review?",
-            "Which signed agreements or program alternatives already set their own steps and timelines?"
+            "Which signed agreements or program alternatives already set their own steps and timelines?",
+            "How would the consultation standards in the 1995 and 2010 decisions apply with a 30-day response period?"
           ],
           "issues": ["section-106", "tribal-historic-preservation-offices"]
         },
@@ -601,13 +810,19 @@
               "source": "lyng",
               "where": "Supreme Court, 1988 (485 U.S. at 448)",
               "quote": "The Free Exercise Clause simply cannot be understood to require the Government to conduct its own internal affairs in ways that comport with the religious beliefs of particular citizens.",
-              "note": "The Court was quoting an earlier case. The dispute was over a road and timber harvest in an area used for religious practice. The Court also held that 42 U.S.C. 1996, above, creates no enforceable legal right that could support the injunction in that case (453-455)."
+              "note": "The Court was quoting an earlier case. The dispute was over a road and timber harvest in an area used for religious practice. The Court also held that 42 U.S.C. 1996, above, creates no enforceable legal right that could support the injunction in that case (453-455). It said the Government's rights in its own land \"need not and should not discourage it from accommodating religious practices\" (453-454)."
             },
             {
               "source": "usc-2000bb-1",
               "where": "Religious Freedom Restoration Act, 42 U.S.C. 2000bb-1(a)",
               "quote": "Government shall not substantially burden a person's exercise of religion even if the burden results from a rule of general applicability, except as provided in subsection (b).",
-              "note": "Subsection (b) allows a burden that is the least restrictive means of furthering a compelling governmental interest. In 2024 the Ninth Circuit applied the limits in Lyng, above, to a claim under this law about federal land (101 F.4th 1036, en banc)."
+              "note": "Subsection (b) allows a burden that is the least restrictive means of furthering a compelling governmental interest. The next row applies this law to federal land."
+            },
+            {
+              "source": "f4th-101-1036",
+              "where": "Ninth Circuit, 2024, eleven judges, on the law above",
+              "quote": "what counts as \"substantially burden[ing] a person's exercise of religion\" must be understood as subsuming, rather than abrogating, the holding of Lyng.",
+              "note": "Six judges agreed on this point and five dissented. The case was about a transfer of federal land that includes a place the plaintiff's members hold sacred. In 2025 the Supreme Court declined to review it, and two Justices dissented."
             },
             {
               "source": "usc-3001",
@@ -641,6 +856,12 @@
               "note": "Applies when the Secretary weighs the effects of an activity under a general permit."
             },
             {
+              "source": "northwest-sea-farms",
+              "where": "Federal district court in Washington, 1996, on a permit and treaty fishing (931 F. Supp. at 1520)",
+              "quote": "it is the government's, and subsequently the Corps', responsibility to ensure that Indian treaty rights are given full effect.",
+              "note": "The court upheld the Army Corps of Engineers' denial of a permit for a fish farm at a treaty fishing place. The permit fell under the Rivers and Harbors Act, not the Clean Water Act."
+            },
+            {
               "source": "act",
               "where": "Section 1205, adding Clean Water Act section 404(t)(3)(B)",
               "quote": "the court may not vacate, revoke, enjoin, or otherwise limit the permit unless the court finds that activities authorized under the permit would present an imminent and substantial danger to human health or the environment for which there is no other equitable remedy available under the law",
@@ -661,13 +882,19 @@
               "source": "pud-no-1",
               "where": "Supreme Court, 1994, on section 401(d) (511 U.S. at 712)",
               "quote": "Although §401(d) authorizes the State to place restrictions on the activity as a whole, that authority is not unbounded.",
-              "note": "Section 1202 now limits a certification to ensuring compliance with water quality requirements. The Court relied in part on deference to EPA's reading, an approach it set aside in 2024 (603 U.S. 369)."
+              "note": "Section 1202 now limits a certification to ensuring compliance with water quality requirements. The Court relied in part on deference to EPA's reading. It set that approach aside in 2024, and said it was not calling into question earlier cases that relied on it (603 U.S. 369)."
             },
             {
               "source": "winters",
               "where": "Supreme Court, 1908 (207 U.S. at 577)",
               "quote": "The power of the Government to reserve the waters and exempt them from appropriation under the state laws is not denied, and could not be.",
-              "note": "The Court held that an agreement setting aside a reservation also reserved water from a river for it. In 2023 the Court applied this rule again, and held that the treaty in that case did not require the United States to take affirmative steps to secure water for the Tribe (599 U.S. 555)."
+              "note": "The Court held that an agreement setting aside a reservation also reserved water from a river for it. The next row is a 2023 decision on whether a treaty required the United States to help secure water."
+            },
+            {
+              "source": "us-599-555",
+              "where": "Supreme Court, 2023, on a treaty and water",
+              "quote": "In short, the 1868 treaty did not impose a duty on the United States to take affirmative steps to secure water for the Tribe",
+              "note": "The question was whether the United States had to take steps to secure water. The Court also said the treaty reserved the water needed for the purpose of the reservation. The vote was 5 to 4."
             }
           ],
           "questions": [
@@ -721,6 +948,12 @@
               "note": "The Secretary is the Secretary of the Interior. A search of section 1304 found no mention of Tribes. A proposed rule with at least 60 days of public comment comes first."
             },
             {
+              "source": "order-3206",
+              "where": "Order of the Interior and Commerce Departments, 1997, Appendix, on section 7 consultation",
+              "quote": "The Services shall provide timely notification to affected tribes as soon as the Services are aware that a proposed federal agency action subject to formal consultation may affect tribal rights or tribal trust resources.",
+              "note": "The Services are the U.S. Fish and Wildlife Service and the National Marine Fisheries Service. The order says it is guidance within the two Departments, does not create or diminish legally enforceable rights or trust responsibilities, and does not modify treaty rights or Tribal sovereignty. It stays in effect until amended, superseded, or revoked."
+            },
+            {
               "source": "act",
               "where": "Section 1305, amending Endangered Species Act section 7(n)",
               "quote": "in the United States Court of Appeals for the District of Columbia Circuit by filing in such court not later than 150 days after the date on which the opinion is made public",
@@ -731,11 +964,24 @@
               "where": "Section 1204, adding Clean Water Act section 404(e)(5)(A)(ii), reissued nationwide permits",
               "quote": "no consultation with a Federal agency pursuant to section 7(a)(2) of that Act (16 U.S.C. 1536(a)(2)) is required;",
               "note": "Applies when a nationwide permit is reissued without narrowing or eliminating preconstruction requirements or raising the threshold for them."
+            },
+            {
+              "source": "baley",
+              "where": "Federal Circuit, 2019, on water held back for fish",
+              "quote": "appellants' water rights were subordinate to the Tribes' federal reserved water rights.",
+              "note": "The appellants sought payment after federal irrigation deliveries were halted in 2001 to meet the Endangered Species Act and Tribal trust obligations. The court held that halting deliveries was not a taking of their property."
+            },
+            {
+              "source": "billie",
+              "where": "Federal trial court, 1987, in a criminal case",
+              "quote": "On-reservation hunting rights are not absolute when a species such as the Florida panther is in danger of extinction.",
+              "note": "The court held that the Endangered Species Act applied to hunting by Indians on the reservations in that case, because of the character of the hunting rights and because the Act abrogated them as to protected species. The Supreme Court had left the abrogation question open in its 1986 decision on eagles (476 U.S. at 745-746). This is one trial court's ruling."
             }
           ],
           "questions": [
             "If a State takes on consultation, how would a Tribe's concerns about salmon and other species reach it?",
-            "What should the proposed rule say about notice to Tribes and consultation with them?"
+            "What should the proposed rule say about notice to Tribes and consultation with them?",
+            "Would a State that takes on consultation follow the notice steps in Secretarial Order 3206?"
           ],
           "searches": [
             {
@@ -766,6 +1012,24 @@
             },
             {
               "source": "act",
+              "where": "Section 2212, adding section 8(d)(1) to the Act of February 5, 1948, under the heading \"Trust Responsibility\"",
+              "quote": "The United States shall not be liable for losses sustained by any party to a right-of-way granted under subsection (a).",
+              "note": "Paragraph (2) lets the Secretary enforce or cancel a right-of-way on reasonable notice from the Tribe. It rests this on the Secretary's authority to fulfill the trust obligation of the United States to the Tribe, and leaves it to the Secretary's discretion."
+            },
+            {
+              "source": "mitchell",
+              "where": "Supreme Court, 1983, on federal management of timber, funds, and rights-of-way (463 U.S. at 228)",
+              "quote": "the statutes and regulations at issue here can fairly be interpreted as mandating compensation by the Federal Government for violations of its fiduciary responsibilities in the management of Indian property.",
+              "note": "The laws at issue included the Act of February 5, 1948, which section 2212 amends. At that time the Secretary granted the rights-of-way."
+            },
+            {
+              "source": "us-564-162",
+              "where": "Supreme Court, 2011, on the extent of trust duties (564 U.S. at 177)",
+              "quote": "The Government assumes Indian trust responsibilities only to the extent it expressly accepts those responsibilities by statute.",
+              "note": "The dispute was over legal advice about Tribal trust funds. The Court held, 7 to 1, that a trust-law exception to attorney-client privilege does not apply to the general trust relationship with Tribes. Two of the seven agreed only with the result. The Court also said it has looked to common-law principles to interpret the statutes that set trust duties."
+            },
+            {
+              "source": "act",
               "where": "Section 2101, amending Federal Power Act section 216(d)(2)",
               "quote": "each affected Federal agency and Indian Tribe, private property owners, and other interested persons, a reasonable opportunity to present their views and recommendations",
               "note": "Applies to Federal Energy Regulatory Commission permits for transmission lines."
@@ -781,11 +1045,25 @@
               "where": "Section 2211(c), State drilling permits, and section 2225 on geothermal wells",
               "quote": "any land located within the boundaries of an Indian reservation, pueblo, or rancheria",
               "note": "Listed among the lands these two changes do not apply to."
+            },
+            {
+              "source": "act",
+              "where": "Section 2232, amending Federal Power Act section 4(e), hydropower licenses",
+              "quote": "by inserting \"and are reasonably related to the effects of the project\" after \"of such reservation\"",
+              "note": "The words go into the proviso on conditions a federal department sets to protect a reservation when a project is licensed within it. In that law, reservations include national forests as well as Tribal lands within Indian reservations (16 U.S.C. 796(2))."
+            },
+            {
+              "source": "escondido",
+              "where": "Supreme Court, 1984, on the same proviso (466 U.S. at 772)",
+              "quote": "Congress' apparent desire that the Secretary's conditions \"shall\" be included in the license must therefore be given effect unless there are clear expressions of legislative intent to the contrary.",
+              "note": "The Court held that the licensing commission must accept the Secretary's conditions, and that the proviso applies only when some of the licensed works are within the reservation."
             }
           ],
           "questions": [
             "Would a Tribal right-of-way regulation fit with the Tribe's leasing, environmental, and cultural resource codes?",
-            "What staff time would transmission permit and planning proceedings take, and who would respond?"
+            "What staff time would transmission permit and planning proceedings take, and who would respond?",
+            "Section 2212 says the United States is not liable to \"any party to a right-of-way\". Would that include the Tribe that grants one?",
+            "What would a department need to show that a license condition is \"reasonably related to the effects of the project\"?"
           ],
           "searches": [
             {

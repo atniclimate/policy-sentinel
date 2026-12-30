@@ -5,8 +5,8 @@
  *
  * A quote is the source's own words. A note says what a passage says or where
  * it sits. What it means is left as a question, so no row states a legal
- * conclusion (safeguard 2). Nothing here names a Nation or links a record to
- * one (safeguard 1).
+ * conclusion (safeguard 2). A Nation is named only where the official title of
+ * a case or treaty names it, and nothing links a record to one (safeguard 1).
  *
  * Erasable TypeScript, type-only imports, so Node can load it.
  */

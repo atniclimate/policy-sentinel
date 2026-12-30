@@ -1,6 +1,7 @@
 // @vitest-environment node
 // The focus pages (config/focus.v1.json): a closed schema, references that
-// resolve, every string clear of the personal guard and the Nation-name mask,
+// resolve, every string clear of the personal guard, no Nation named outside
+// the official title of a case or treaty,
 // no conclusion words in the notes (a word list; a person reads the rest), and searches that send
 // only what the reader presses, within AUTO_REQUEST_BUDGET.
 import { readFileSync } from "node:fs";
@@ -103,7 +104,7 @@ describe("the focus pages", () => {
     }
   });
 
-  it("pass the personal guard and name no Nation", () => {
+  it("pass the personal guard and name a Nation only in an official case or treaty title", () => {
     const probe = loadNationProbe();
     expect(isFullProbe(probe)).toBe(true);
     const names = nationNameBases();
@@ -112,8 +113,21 @@ describe("the focus pages", () => {
     // hashed list, and any span the plain list adds to the mask's own.
     const spans = (value: string, listed: readonly string[]) =>
       maskProtectedSpans(value, { names: listed }).spans;
+    const titles = new Set(
+      file.focuses.flatMap((focus) =>
+        focus.sources
+          .filter((s) => s.kind === "court" || s.kind === "law")
+          .map((s) => s.label),
+      ),
+    );
     for (const [path, value] of strings(file)) {
       expect(personalPatternHits(value), path).toEqual([]);
+      if (/\.sources\[\d+\]\.label$/.test(path) && titles.has(value)) continue;
+      // The titles' own names, which the listed names do not all cover.
+      if (!path.endsWith(".url"))
+        expect(value, path).not.toMatch(
+          /\b(?:Apache|Cherokee|Chippewa|Fort Yuma|Jicarilla|Kiowa|Klamath|La Jolla|Lakota|Lummi|Menominee|Mille Lacs|Navajos?|Nisqually|Ojibwe|Puyallup|Quechan|Sandia|Seminoles?|Sioux|Standing Rock|Tee-Hit-Ton|Tlingit|Yakamas?|Yakima)\b/i,
+        );
       expect(probeHashHit(value, probe), path).toBe(false);
       expect(spans(value, names), path).toEqual(spans(value, []));
     }
