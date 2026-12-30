@@ -11,6 +11,12 @@ ATNI Climate develops Policy Sentinel. The Affiliated Tribes of Northwest Indian
 3. **Bring the evidence back.** Add records to **My Citations**, select a passage and write your note. Export a **Briefing** when you want to share it. The source wording and your notes stay distinguishable, and the references travel with the document.
 4. **Return to a docket.** Follow a record, then choose **Check for new** when you return. The demo uses the identifiers the source supplied and shows what it found on that check.
 
+## One law, many issues
+
+[Read about BAAJA](https://atniclimate.github.io/policy-sentinel/#focus=baaja), the Bipartisan American Affordability and Jobs Act of 2026 (Public Law 119-155). One Act changes environmental review, historic preservation, water quality certification, endangered species consultation, rights-of-way and energy rules. The page sets its words beside court decisions, other laws and agency guidance. Each topic ends with open questions to take to counsel and searches of the official sources.
+
+It is a reading guide, not legal advice or a full summary. Opening the link sends no search.
+
 ## What a result can tell you
 
 A name match tells you where to look. A relationship to a particular Tribal Nation requires exact evidence in an official source. A shared docket or citation can help you trace a policy's history. The reader can show the agency's words and their source. Each Nation determines their significance.

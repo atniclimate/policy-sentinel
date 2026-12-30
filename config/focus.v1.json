@@ -1,0 +1,698 @@
+{
+  "$schema": "../schemas/focus.schema.v1.json",
+  "schemaVersion": "1.0.0",
+  "artifactType": "focus",
+  "focuses": [
+    {
+      "id": "baaja",
+      "measure": "baaja",
+      "title": "Bipartisan American Affordability and Jobs Act of 2026",
+      "shortTitle": "BAAJA",
+      "citation": "Public Law 119-155, 140 Stat. 1142, signed December 3, 2026",
+      "summary": "BAAJA changes how federal agencies review projects under environmental, historic preservation, water, and endangered species law, and how courts review those decisions. It also changes rules for energy, transmission lines, and data centers. One Act reaches several bodies of law at once, so each topic below sets its words beside other law, cases, and guidance.",
+      "readOn": "2026-12-30",
+      "sources": [
+        {
+          "id": "act",
+          "kind": "act",
+          "label": "H.R. 2347, enrolled bill",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "act-actions",
+          "kind": "act",
+          "label": "H.R. 2347, all actions",
+          "publisher": "Congress.gov",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "s5848",
+          "kind": "bill",
+          "label": "S. 5848, enrolled bill",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "s5848-actions",
+          "kind": "bill",
+          "label": "S. 5848, all actions",
+          "publisher": "Congress.gov",
+          "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5848/all-actions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "dion",
+          "kind": "court",
+          "label": "United States v. Dion, 476 U.S. 734 (1986)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep476/usrep476734/usrep476734.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "herrera",
+          "kind": "court",
+          "label": "Herrera v. Wyoming, No. 17-532 (U.S. 2019)",
+          "publisher": "Supreme Court of the United States",
+          "url": "https://www.supremecourt.gov/opinions/18pdf/17-532_q86b.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "culverts",
+          "kind": "court",
+          "label": "United States v. Washington, No. 13-35474 (9th Cir.), the culverts case",
+          "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2017/03/02/13-35474.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "dcpl",
+          "kind": "court",
+          "label": "DC Preservation League v. Department of Interior, No. 1:26-cv-477 (D.D.C. Dec. 12, 2026)",
+          "publisher": "Justia, copy of the court's opinion",
+          "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2026cv00477/289401/188",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-307103",
+          "kind": "law",
+          "label": "54 U.S.C. 307103, Access to information",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/54/307103?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-1996",
+          "kind": "law",
+          "label": "42 U.S.C. 1996, American Indian Religious Freedom Act",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/42/1996?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-3001",
+          "kind": "law",
+          "label": "25 U.S.C. 3001, Native American Graves Protection and Repatriation Act",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/25/3001?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "achp",
+          "kind": "agency",
+          "label": "BAAJA and Section 106, December 16, 2026",
+          "publisher": "Advisory Council on Historic Preservation",
+          "url": "https://www.achp.gov/digital-library-section-106-landing/baaja-and-section-106",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "ceq",
+          "kind": "agency",
+          "label": "Guidance on NEPA section 109, December 10, 2026",
+          "publisher": "Council on Environmental Quality",
+          "url": "https://nepa.gov/sites/default/files/documents/CEQ_CE_Inventory_Guidance.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "epa-401",
+          "kind": "agency",
+          "label": "Updating the Water Quality Certification Regulations, 91 FR 79846",
+          "publisher": "Federal Register",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "ferc-hydro",
+          "kind": "agency",
+          "label": "Market Barriers to Hydropower; Notice of Technical Conference, 91 FR 84653",
+          "publisher": "Federal Register",
+          "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26067/market-barriers-to-hydropower-notice-of-technical-conference",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "crs",
+          "kind": "analysis",
+          "label": "R49506, Summary of All Sections (written before enactment)",
+          "publisher": "Congressional Research Service",
+          "url": "https://www.congress.gov/crs-product/R49506",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "ncai",
+          "kind": "statement",
+          "label": "BAAJA and the Path Forward, December 8, 2026",
+          "publisher": "National Congress of American Indians",
+          "url": "https://www.ncai.org/news/an-update-ncai-president-mark-macarro-baaja-and-the-path-forward",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "nathpo",
+          "kind": "statement",
+          "label": "BAAJA statement, December 3, 2026",
+          "publisher": "National Association of Tribal Historic Preservation Officers",
+          "url": "https://www.nathpo.org/baaja-statement_03december2026/",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "white-house",
+          "kind": "statement",
+          "label": "Congressional Bill H.R. 2347 Signed into Law, December 3, 2026",
+          "publisher": "The White House",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law",
+          "readOn": "2026-12-30"
+        }
+      ],
+      "topics": [
+        {
+          "id": "treaty-and-trust-resources",
+          "heading": "Treaty and Trust Resources",
+          "lead": "A search of the enrolled text found the word \"treaty\" once and no form of the word \"abrogate\". A word count does not settle whether a law affects a treaty right.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 1401(c), on keeping federal permits in force",
+              "quote": "Nothing in this section limits or modifies any authority under any applicable law, compact, or treaty.",
+              "note": "This is the one place the enrolled text says \"treaty\". Its words are \"this section\", which is section 1401."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(8)(A)",
+              "quote": "for any action that authorizes the use of lands, minerals, or other resources held in trust at the time of a final agency action by the United States for the benefit of an Indian Tribe, there shall be no administrative or judicial review of such final agency action based on a claim of failure to comply with the requirements of this Act.",
+              "note": "\"This Act\" is NEPA. Subparagraph (B) excepts review brought by the Tribe the resources are held for, and review of reasonably foreseeable effects outside the trust resources."
+            },
+            {
+              "source": "dion",
+              "where": "476 U.S. at 740",
+              "quote": "essential is clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.",
+              "note": "The Court preferred an explicit statement by Congress but did not always require one. It held that the Eagle Protection Act had abrogated the treaty right to hunt eagles that was at issue."
+            },
+            {
+              "source": "herrera",
+              "where": "Opinion of the Court, applying the same test",
+              "quote": "There must be 'clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.'",
+              "note": "The Court held that a statehood act did not end an off-reservation treaty hunting right."
+            },
+            {
+              "source": "culverts",
+              "where": "Opinion as amended March 2, 2017",
+              "quote": "the Tribes' rights under the fishing clause remain valid and enforceable.",
+              "note": "\"The Tribes\" are the plaintiff Tribes in that case, whose treaties include the fishing clause. The case was brought against the State of Washington over culverts the State built and maintained. The Supreme Court affirmed by an equally divided Court, 584 U.S. 837 (2018)."
+            }
+          ],
+          "questions": [
+            "Does the Act or its record show clear evidence that Congress considered a conflict with a treaty right?",
+            "Section 1110 defines a claim by reference to NEPA. How would a court treat a claim that rests on a treaty or the trust responsibility, alone or beside a NEPA claim?",
+            "How far does the reasoning in the culverts case reach: to federal approvals, or to foods and resources other than fish?"
+          ],
+          "searches": [
+            {
+              "label": "Court opinions that name United States v. Dion",
+              "searches": [
+                {
+                  "group": "case",
+                  "source": "govinfo",
+                  "query": "collection:USCOURTS AND (\"United States v. Dion\")",
+                  "label": "Federal court opinions: United States v. Dion",
+                  "terms": "United States v. Dion",
+                  "collection": "Federal court opinions",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nepa-and-the-courts",
+          "heading": "NEPA Review and the Courts",
+          "lead": "Section 1110 adds a judicial review section to the National Environmental Policy Act (NEPA).",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(a)(2)",
+              "quote": "seeks judicial review under any provision of Federal law of an authorization based on a claim that an environmental review failed to be properly conducted pursuant to the requirements of this Act.",
+              "note": "This is the second half of the definition of \"claim\". The first half covers only claims filed on or after enactment."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(b)(3)",
+              "quote": "is filed by a party alleging (or has an individual member alleging) an actual or imminent injury in fact amounting to a direct harm.",
+              "note": "The Act uses \"direct harm\" here and in section 2301 and defines it in neither place. A claim must also be filed within 150 days, unless another federal law sets a shorter time. Where a comment period ran after enactment, the party must have filed a substantive comment detailed enough to put the agency on notice of the issue."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(1)(A), which court",
+              "quote": "the court of appeals of the United States for the circuit in which a project subject to an authorization will be constructed, expanded, or operated shall have original and exclusive jurisdiction over a claim.",
+              "note": "Original jurisdiction means the case starts in that court. Certain Natural Gas Act and Federal Power Act reviews are excepted. Subparagraph (B) sends challenges to rules, and to projects with no physical location, to the District of Columbia Circuit. Section 2301 sets a similar rule for historic preservation claims."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(2), other claims in the same case",
+              "quote": "The courts of appeals of the United States shall have supplemental jurisdiction over other claims related to the validity of the authorization at issue in the claim within the original jurisdiction of the court of appeals.",
+              "note": "The paragraph does not list which other claims it covers."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(5)(A)",
+              "quote": "the only remedy the court may order to redress that violation is to remand, without vacatur or issuance of an injunction, the applicable authorization to the agency",
+              "note": "Subparagraph (B), in the next row, sets out when a court may issue a preliminary injunction."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(5)(B)(i)(I)",
+              "quote": "there is a substantial likelihood the authorization violates a Federal law other than",
+              "note": "One of four tests for a preliminary injunction. The two laws it then excludes are NEPA and the historic preservation division of title 54. The other tests are irreparable harm, the balance of equities, and the public interest."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(c)(6)(B)",
+              "quote": "The activity that is the subject of an authorization remanded under paragraph (5)(A) may, notwithstanding that remand, be carried out",
+              "note": "The agency has up to 180 days to act on the remand."
+            },
+            {
+              "source": "dcpl",
+              "where": "Memorandum opinion granting a preliminary injunction",
+              "quote": "The Court concludes that the revised standard for injunctive relief does not apply to Plaintiffs' NEPA claim.",
+              "note": "The claim was filed before enactment. This is one district court's ruling at an early stage of the case."
+            },
+            {
+              "source": "ceq",
+              "where": "Guidance to agencies on section 1108",
+              "note": "Tells agencies to publish their lists of categorical exclusions in a machine-readable form."
+            }
+          ],
+          "questions": [
+            "What will courts accept as direct harm, and does it reach harm to places, foods, or practices away from a reservation?",
+            "Which comment periods are open now, and is each concern stated in enough detail to preserve it for review?",
+            "How do the new limits apply to a case that was pending on December 3, 2026?"
+          ],
+          "searches": [
+            {
+              "label": "Notices and court opinions that name the Act and NEPA",
+              "searches": [
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "\"Affordability and Jobs Act\" \"National Environmental Policy Act\"",
+                  "auto": true
+                },
+                {
+                  "group": "case",
+                  "source": "govinfo",
+                  "query": "collection:USCOURTS AND (\"Affordability and Jobs Act\" AND \"National Environmental Policy Act\")",
+                  "label": "Federal court opinions: Affordability and Jobs Act, National Environmental Policy Act",
+                  "terms": "Affordability and Jobs Act, National Environmental Policy Act",
+                  "collection": "Federal court opinions",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-preservation",
+          "heading": "Historic Preservation and Section 106",
+          "lead": "Section 2301 rewrites 54 U.S.C. 306108, the law known as Section 106, and adds reviews of Tribal historic preservation programs.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 2301, amending 54 U.S.C. 306108(a)(1), adverse effect",
+              "quote": "directly alters the characteristics of a historic property in a manner that would diminish the integrity of the location, design, setting, materials, workmanship, or association of the historic property.",
+              "note": "The effect must also be reasonably foreseeable. Subparagraph (B) leaves out visual, atmospheric, and audible elements unless their direct impact would significantly diminish the property's eligible characteristics. It also leaves out temporary alterations, and effects on parts of a property other than its character-defining features, such as cultural-use locations or access points."
+            },
+            {
+              "source": "act",
+              "where": "Section 2301, amending 54 U.S.C. 306108(a)(7)(B)(ii), excluded from \"undertaking\"",
+              "quote": "a project, activity, or program for which the only Federal involvement is a loan, loan guarantee, grant (including a capitalization grant), cost-share award, or other form of financial assistance that is not for the primary purpose of historic preservation",
+              "note": "An exception covers projects with more than $10 million from the Department of Transportation. The next row shows wording that would replace this."
+            },
+            {
+              "source": "s5848",
+              "where": "Section 1(l), a separate bill to change that exclusion",
+              "quote": "with respect to which a Federal agency does not exercise predominant control and responsibility over the subsequent use of such financial assistance or any adverse effect of the project, activity, or program on a historic property",
+              "note": "S. 5848 passed both chambers and was sent to the President on December 18, 2026. Search BAAJA from this page for its latest action."
+            },
+            {
+              "source": "act",
+              "where": "Section 2301, amending 54 U.S.C. 306108(c)(5)(C)(i), 30 days to respond",
+              "quote": "fails to respond within 30 days of receipt of a request for review of any report or finding by the applicable Federal official, the applicable Federal official shall proceed to the determination",
+              "note": "Applies to State and Tribal Historic Preservation Officers, Tribes, Native Hawaiian organizations, and local governments. One that re-enters later may take part, but the agency need not reconsider earlier findings and may consult the Advisory Council in place of the State or Tribal officer."
+            },
+            {
+              "source": "act",
+              "where": "Section 2301, amending 54 U.S.C. 306108(c)(3)(A)(i)(III)",
+              "quote": "in the sole discretion of the Federal official and as otherwise allowed by law, other considerations outweigh the consideration of historic preservation as to any or all adverse effects of the undertaking",
+              "note": "One of the determinations that satisfies the agency's obligations under the section."
+            },
+            {
+              "source": "act",
+              "where": "Section 2301, amending 54 U.S.C. 306108(c)(9)(D)(ii), written notice",
+              "quote": "The requirements of subclauses (II) and (III) of clause (i) shall not apply with respect to a claim in which a State Historic Preservation Officer, Tribal Historic Preservation Officer, Indian tribe, Native Hawaiian organization, or local government has provided detailed notice in writing during the consultation process",
+              "note": "Subclauses (II) and (III) are the direct harm and public comment requirements. The notice must put the agency on notice and identify the issues. The 150-day filing limit still applies."
+            },
+            {
+              "source": "act",
+              "where": "Section 2301, adding 54 U.S.C. 302707(b)(2), Tribal programs",
+              "quote": "if the applicable Tribal Historic Preservation Officer does not regularly comply with timelines for consultation, complete consultation expeditiously, or meet required metrics under this division.",
+              "note": "Such a program is not considered consistent with the law. Reviews come at least every 2 years, and a corrective action period comes before funding is suspended. Paragraph (6) keeps the agency's duty to consult under section 302706(b)."
+            },
+            {
+              "source": "achp",
+              "where": "On conflicts between 36 CFR Part 800 and the Act",
+              "quote": "In those instances, agencies should follow the statute rather than the regulations.",
+              "note": "The page says the regulations otherwise remain in effect and that signed Section 106 agreements should continue on their terms."
+            }
+          ],
+          "questions": [
+            "What should a written notice during consultation say so that it meets section 306108(c)(9)(D)(ii)?",
+            "Who receives requests for review, and who can respond within the 30 days in section 306108(c)(5)(C)(i)?",
+            "Which current projects have only federal financial assistance, and does another federal permit or approval still bring them into review?",
+            "Which signed agreements or program alternatives already set their own steps and timelines?"
+          ],
+          "issues": ["section-106"]
+        },
+        {
+          "id": "cultural-information",
+          "heading": "Cultural and Religious Property Information",
+          "lead": "Section 2302 creates competitive grants for Tribal Historic Preservation Officers to build an online database, with a system for federal officials and State preservation officers to reach it.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 2302, adding 54 U.S.C. 302703(b)(1)(B), what the database holds",
+              "quote": "a comprehensive list of properties of traditional religious or cultural importance to the Indian tribe."
+            },
+            {
+              "source": "act",
+              "where": "Section 2302, adding 54 U.S.C. 302703(b)(2), who may see it",
+              "quote": "may be accessed by relevant Federal officials and State Historic Preservation Officers to conduct consultation under section 306108."
+            },
+            {
+              "source": "act",
+              "where": "Section 2302, adding 54 U.S.C. 302703(b)(3), no duty to disclose to the public",
+              "quote": "Nothing in this section requires a recipient of a grant under this subsection to disclose information to the public about the location, character, or ownership of a historic property or property of traditional cultural or religious importance",
+              "note": "Applies if disclosure may cause significant harm or risk to the integrity of the property, or may impede use of a property of traditional cultural or religious importance by practitioners."
+            },
+            {
+              "source": "act",
+              "where": "Section 2302, adding 54 U.S.C. 302703(b)(5), public records",
+              "quote": "shall be exempt from disclosure under section 552(b)(3)(B) of title 5.",
+              "note": "Section 552 is the federal Freedom of Information Act. The paragraph covers information submitted to the database and shared with an agency or a State Historic Preservation Officer. It does not mention State records laws or court discovery."
+            },
+            {
+              "source": "usc-307103",
+              "where": "Subsection (a), a separate and earlier law",
+              "quote": "shall withhold from disclosure to the public information about the location, character, or ownership of a historic property if the Secretary and the agency determine that disclosure may",
+              "note": "The listed risks include harm to the historic property and impeding the use of a traditional religious site by practitioners."
+            },
+            {
+              "source": "usc-1996",
+              "where": "Policy statement",
+              "quote": "it shall be the policy of the United States to protect and preserve for American Indians their inherent right of freedom to believe, express, and exercise the traditional religions",
+              "note": "A search of the enrolled text of BAAJA found neither this law's name nor its citation."
+            },
+            {
+              "source": "usc-3001",
+              "where": "Definitions",
+              "note": "A search of the enrolled text of BAAJA found neither this law's name nor its citation."
+            }
+          ],
+          "questions": [
+            "Does the exemption reach a request under a State public records law?",
+            "Could the database be sought in discovery if a Tribe later goes to court, and what protective order would be available?",
+            "What terms on access, sharing, copying, and return should be settled before a grant is accepted?",
+            "What can be recorded for consultation without giving a location?"
+          ],
+          "issues": ["nagpra"]
+        },
+        {
+          "id": "water-and-wetlands",
+          "heading": "Water Quality and Wetlands Permits",
+          "lead": "Title II of Division A changes Clean Water Act certification, permits, and court review. An EPA rule on certification takes effect separately.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 1202, adding Clean Water Act section 401(e)(2)(B)(i)",
+              "quote": "deny certification for any reason other than making a determination by clear and convincing evidence",
+              "note": "The same standard applies to conditions, which must be the least burdensome that ensure compliance. A certifying authority includes a Tribe treated as a State under 40 CFR 131.8."
+            },
+            {
+              "source": "act",
+              "where": "Section 1204, adding Clean Water Act section 404(e)(3)(B)",
+              "quote": "shall consider any effects of a discharge of dredged or fill material into less than 2 acres of navigable waters to be a minimal adverse environmental effect.",
+              "note": "Applies when the Secretary weighs the effects of an activity under a general permit."
+            },
+            {
+              "source": "act",
+              "where": "Section 1205, adding Clean Water Act section 404(t)(3)(B)",
+              "quote": "the court may not vacate, revoke, enjoin, or otherwise limit the permit unless the court finds that activities authorized under the permit would present an imminent and substantial danger to human health or the environment for which there is no other equitable remedy available under the law",
+              "note": "Challenges to section 404 permits must be filed within 150 days, unless another law sets a shorter time."
+            },
+            {
+              "source": "act",
+              "where": "Section 1203, Clean Water Act section 402 discharge permits",
+              "quote": "by striking \"five years\" and inserting \"10 years\"",
+              "note": "Changes the longest permit term."
+            },
+            {
+              "source": "epa-401",
+              "where": "Final rule, 40 CFR Part 121, docket EPA-HQ-OW-2025-2929",
+              "quote": "This final rule is effective on February 2, 2027."
+            }
+          ],
+          "questions": [
+            "For a Tribe treated as a State: do current certification procedures meet the new evidence standard and time limits?",
+            "How do section 1202 and the EPA rule fit together, and which controls where they differ?",
+            "For waters certified by a State or by EPA: how and when can a Tribe raise effects on its resources?"
+          ],
+          "issues": ["water-quality-standards-fish-consumption"],
+          "searches": [
+            {
+              "label": "Water quality certification rules, 40 CFR Part 121",
+              "searches": [
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "40 CFR 121",
+                  "match": "cfr",
+                  "auto": true
+                },
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "2040-AG47",
+                  "match": "rin",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "endangered-species",
+          "heading": "Endangered Species Consultation",
+          "lead": "Title III of Division A shortens consultation, lets States take it on, and sets where opinions are reviewed.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 1302, amending Endangered Species Act section 7(b)(1)",
+              "quote": "by striking \"90-day\" and inserting \"60-day\"",
+              "note": "Shortens the usual consultation period between agencies."
+            },
+            {
+              "source": "act",
+              "where": "Section 1304, adding Endangered Species Act section 7A(b)(4)(A)",
+              "quote": "the Secretary may assign, and the State may assume, the consultation responsibilities of the Secretary within the boundary of the State under subsections (a), (b), and (c) of section 7.",
+              "note": "The Secretary is the Secretary of the Interior. A search of section 1304 found no mention of Tribes. A proposed rule with at least 60 days of public comment comes first."
+            },
+            {
+              "source": "act",
+              "where": "Section 1305, amending Endangered Species Act section 7(n)",
+              "quote": "in the United States Court of Appeals for the District of Columbia Circuit by filing in such court not later than 150 days after the date on which the opinion is made public",
+              "note": "Covers review of opinions the Secretary issues after consultation. Where the NEPA or historic preservation review sections name a court, that court controls."
+            }
+          ],
+          "questions": [
+            "If a State takes on consultation, how would a Tribe's concerns about salmon and other species reach it?",
+            "What should the proposed rule say about notice to Tribes and consultation with them?"
+          ],
+          "searches": [
+            {
+              "label": "Interagency consultation rules, 50 CFR Part 402",
+              "searches": [
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "50 CFR 402",
+                  "match": "cfr",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tribal-lands-and-energy",
+          "heading": "Tribal Lands, Rights-of-Way, and Transmission",
+          "lead": "Some sections add Tribal authority or participation. Others leave Indian lands out of a change.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 2212, adding section 8(a)(1) to the Act of February 5, 1948",
+              "quote": "an Indian tribe may grant a right-of-way over and across the Tribal land of the Indian tribe for any purpose.",
+              "note": "The Secretary of the Interior does not approve each grant if it follows a Tribal regulation the Secretary has approved. That regulation must include environmental review with public comment. The Secretary's decision to approve the regulation is not subject to NEPA, section 306108, or the Endangered Species Act."
+            },
+            {
+              "source": "act",
+              "where": "Section 2101, amending Federal Power Act section 216(d)(2)",
+              "quote": "each affected Federal agency and Indian Tribe, private property owners, and other interested persons, a reasonable opportunity to present their views and recommendations",
+              "note": "Applies to Federal Energy Regulatory Commission permits for transmission lines."
+            },
+            {
+              "source": "act",
+              "where": "Section 2103, on transmission planning rules",
+              "quote": "shall be afforded on a commensurate basis to Indian Tribes or subdivisions of Indian Tribes.",
+              "note": "Refers to any right, role, engagement period, or opportunity given to States or their political subdivisions."
+            },
+            {
+              "source": "act",
+              "where": "Section 2211(c), State drilling permits, and section 2225 on geothermal wells",
+              "quote": "any land located within the boundaries of an Indian reservation, pueblo, or rancheria",
+              "note": "Listed among the lands these two changes do not apply to."
+            }
+          ],
+          "questions": [
+            "Would a Tribal right-of-way regulation fit with the Tribe's leasing, environmental, and cultural resource codes?",
+            "What staff time would transmission permit and planning proceedings take, and who would respond?"
+          ],
+          "searches": [
+            {
+              "label": "Rights-of-way over Indian land and transmission permits, 25 CFR Part 169 and 18 CFR Part 50",
+              "searches": [
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "25 CFR 169",
+                  "match": "cfr",
+                  "auto": true
+                },
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "18 CFR 50",
+                  "match": "cfr",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beyond-indian-country",
+          "heading": "Beyond Indian Country",
+          "lead": "The same Act changes rules for States, landowners, local governments, electricity customers, and communities near projects.",
+          "rows": [
+            {
+              "source": "act",
+              "where": "Section 1202, State water quality certification",
+              "quote": "The scope of a certification provided under this section shall be limited to ensuring compliance with water quality requirements.",
+              "note": "The limits on denials and conditions above apply to State certifying agencies too."
+            },
+            {
+              "source": "act",
+              "where": "Section 2101(d), transmission rights-of-way",
+              "quote": "by striking \"or a State\" in paragraph (1)",
+              "note": "Paragraph (1) of 16 U.S.C. 824p(e) lets a permit holder acquire a right-of-way by eminent domain. Before this change it left out property owned by the United States or a State."
+            },
+            {
+              "source": "act",
+              "where": "Section 2107(a)(1), data centers and electric rates",
+              "quote": "such costs are not borne by other customers, including residential customers",
+              "note": "Part of a finding that data center owners and operators bear the full cost of the electric service and infrastructure they require."
+            },
+            {
+              "source": "act",
+              "where": "Section 2117, Data Center Community Assistance Program",
+              "quote": "State, local, and Tribal governments, on request, with objective and technically sound information, resources, and technical assistance",
+              "note": "Covers likely energy, water, infrastructure, and economic effects of a proposed data center. The Department of Energy is to set up the program."
+            },
+            {
+              "source": "ferc-hydro",
+              "where": "Notice under section 2231",
+              "note": "The conference will inform a draft report to Congress on market barriers to hydropower. A later written comment period is planned."
+            }
+          ],
+          "questions": [
+            "Which States, counties, landowners, or community groups face the same deadlines and could share review work?",
+            "Which local decisions on data centers or transmission lines are coming, and what information would the new program provide?"
+          ],
+          "searches": [
+            {
+              "label": "Energy notices that name the Act",
+              "searches": [
+                {
+                  "group": "policy",
+                  "source": "federal-register",
+                  "query": "\"Affordability and Jobs Act\" \"Federal Energy Regulatory Commission\"",
+                  "auto": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-12-03",
+          "text": "The President signed H.R. 2347. It became Public Law 119-155.",
+          "source": "act-actions",
+          "basis": "stated"
+        },
+        {
+          "date": "2026-12-18",
+          "text": "S. 5848, a bill of technical changes to the Act, was presented to the President after passing both chambers. No later action was listed when the page was read.",
+          "source": "s5848-actions",
+          "basis": "stated"
+        },
+        {
+          "date": "2027-01-05",
+          "text": "Last day to ask to be a panelist at the hydropower conference, by 5:00 p.m. Eastern Time.",
+          "source": "ferc-hydro",
+          "basis": "stated"
+        },
+        {
+          "date": "2027-01-22",
+          "text": "Federal Energy Regulatory Commission technical conference on market barriers to hydropower.",
+          "source": "ferc-hydro",
+          "basis": "stated"
+        },
+        {
+          "date": "2027-02-02",
+          "text": "The EPA rule on water quality certification takes effect.",
+          "source": "epa-401",
+          "basis": "stated"
+        },
+        {
+          "date": "2027-03-03",
+          "text": "The Federal Energy Regulatory Commission is to revise its transmission pricing policy for data centers (section 2107, 90 days after enactment).",
+          "source": "act",
+          "basis": "counted"
+        },
+        {
+          "date": "2027-06-01",
+          "text": "The Data Center Community Assistance Program is to be set up (section 2117, 180 days after enactment).",
+          "source": "act",
+          "basis": "counted"
+        },
+        {
+          "date": "2027-08-30",
+          "text": "The proposed rule on State consultation for endangered species is due (section 1304, 270 days after enactment).",
+          "source": "act",
+          "basis": "counted"
+        }
+      ],
+      "reading": ["crs", "ncai", "nathpo", "white-house"]
+    }
+  ]
+}

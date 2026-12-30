@@ -40,7 +40,7 @@ export const search = {
     help: "Each runs a set of searches that Policy Sentinel chose by hand for one issue or bill, together. Each search goes to the source named in Results, whether or not that source is checked. Dates and the document type filter are not applied.",
     off: "Off: none of these sources is available.",
     restsOn: "Identifiers:",
-    billNumbers: "Bill numbers:",
+    billNumbers: "Bill and law numbers:",
     alsoCalled: "Also called:",
     peopleUse: "a name people use; no official page is recorded for it",
     context: "Context, not a source:",

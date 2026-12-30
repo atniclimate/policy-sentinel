@@ -721,9 +721,9 @@
         {
           "name": "Bipartisan American Affordability and Jobs Act of 2026",
           "basis": "official",
-          "statedAt": "https://www.govinfo.gov/app/details/BILLS-119s5653is",
+          "statedAt": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
           "wording": "Bipartisan American Affordability and Jobs Act of 2026",
-          "reviewedOn": "2026-11-18"
+          "reviewedOn": "2026-12-30"
         },
         {
           "name": "BAAJA",
@@ -735,8 +735,15 @@
         {
           "group": "legislation",
           "source": "congress",
-          "query": "s 5653 119",
-          "label": "S. 5653 (119th Congress)",
+          "query": "hr 2347 119",
+          "label": "H.R. 2347 (119th Congress)",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "congress",
+          "query": "s 5848 119",
+          "label": "S. 5848 (119th Congress), technical changes to the Act",
           "auto": true
         },
         {
@@ -747,11 +754,42 @@
           "terms": "Bipartisan American Affordability and Jobs Act",
           "collection": "Federal bills and resolutions",
           "auto": true
+        },
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"Bipartisan American Affordability and Jobs Act\"",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Bipartisan American Affordability and Jobs Act\")",
+          "label": "Federal court opinions: Bipartisan American Affordability and Jobs Act",
+          "terms": "Bipartisan American Affordability and Jobs Act",
+          "collection": "Federal court opinions",
+          "auto": true
         }
       ],
       "reviewedOn": "2026-11-18",
       "reviewerRole": "owner",
       "identifiers": [
+        {
+          "kind": "bill",
+          "id": "hr 2347 119",
+          "label": "H.R. 2347 (119th Congress)",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "stated": "Bipartisan American Affordability and Jobs Act of 2026",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 119-155",
+          "label": "Pub. L. 119-155",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions",
+          "stated": "Became Public Law No: 119-155.",
+          "readOn": "2026-12-30"
+        },
         {
           "kind": "bill",
           "id": "s 5653 119",
@@ -764,15 +802,51 @@
       "provisions": [
         {
           "issue": "section-106",
-          "bill": "s 5653 119",
-          "version": "Introduced in Senate",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
           "section": "2301",
           "heading": "SEC. 2301. HISTORIC PRESERVATION.",
-          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm",
-          "readOn": "2026-11-18",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
           "basis": "cites",
           "cites": ["54 U.S.C. 306108"],
-          "reviewedOn": "2026-11-18"
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2302",
+          "heading": "SEC. 2302. FUNDING FOR THE HISTORIC PRESERVATION FUND; GRANTS FOR TRIBAL HISTORIC PRESERVATION OFFICERS; ADDITIONAL FUNDING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108"],
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2212",
+          "heading": "SEC. 2212. MODIFICATION OF TRIBAL LEASES AND RIGHTS-OF-WAY ACROSS INDIAN LAND.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108"],
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "issue": "water-quality-standards-fish-consumption",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1202",
+          "heading": "SEC. 1202. CLEAN WATER ACT PERMITTING AND STATE CERTIFICATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["40 CFR 131"],
+          "reviewedOn": "2026-12-30"
         }
       ]
     },

@@ -6,6 +6,7 @@ import { calendarRows } from "../src/demo/calendar";
 import { SOURCE_LABELS } from "../src/demo/citations";
 import { COPY, EXAMPLES, namesItsKind } from "../src/demo/copy";
 import { courts as COURTS } from "../src/demo/copy/courts";
+import { focus as FOCUS } from "../src/demo/copy/focus";
 import { privacy } from "../src/demo/copy/privacy";
 import { router as ROUTER } from "../src/demo/copy/router";
 import { sourceModel } from "../src/demo/copy/sources";
@@ -15,6 +16,8 @@ import { chain as CHAIN } from "../src/demo/copy/chain";
 import { trackingState } from "../src/demo/document";
 import type { BriefingCheck, DocEntry } from "../src/demo/document";
 import type { GrantsDetailResponse } from "../src/demo/grants-authority";
+import { focusFromHash, focusUrl } from "../src/demo/focus";
+import type { Focus, FocusFile, FocusSearchSet } from "../src/demo/focus";
 import { createIndexLoader, shardNotice } from "../src/demo/index-loader";
 import { hasPersonalPattern } from "../src/demo/personal-guard";
 import type {
@@ -125,8 +128,10 @@ import type {
   NcaiPlanSearch,
   NcaiSearch,
 } from "../src/demo/ncai-2026";
+import bundledFocus from "../config/focus.v1.json";
 import bundledIssues from "../config/issues.v1.json";
 import {
+  entryById,
   entryByLabel,
   entrySearches,
   issuesIn,
@@ -171,6 +176,8 @@ import type {
   ChainIndexNotice,
 } from "./app/LinkedRecordsPanel";
 import { CaseRow } from "./app/CaseRow";
+import { FocusView } from "./app/FocusView";
+import type { FocusSearch } from "./app/FocusView";
 import { ModeTabs } from "./app/ModeTabs";
 import { bodyOf, Leader } from "./app/parts";
 import { PrintView } from "./app/PrintView";
@@ -356,12 +363,21 @@ async function indexHop(
   };
 }
 
-/** The mode is the one field read from the fragment; search words never are (N3). */
+/** The mode and a listed focus id are the only fields read from the fragment; search words never are (N3). */
 function startMode(): Mode {
   try {
     return modeFromHash(new URL(window.location.href).hash, COMMITTEE_LIBRARY);
   } catch {
     return "research";
+  }
+}
+
+/** The focus page the address names, if the bundled file lists it. */
+function startFocus(): Focus | null {
+  try {
+    return focusFromHash(FOCUSES, new URL(window.location.href).hash);
+  } catch {
+    return null;
   }
 }
 
@@ -406,6 +422,9 @@ const EXAMPLE_WORDS = { ...COPY.ncai, ...COPY.example };
 const ISSUES = bundledIssues as unknown as IssueFile;
 const ISSUE_ENTRIES = ISSUES.entries.filter((e) => e.kind === "issue");
 const BILL_ENTRIES = ISSUES.entries.filter((e) => e.kind === "measure");
+
+/** The hand-written focus pages (config/focus.v1.json), bundled with the page. */
+const FOCUSES = bundledFocus as unknown as FocusFile;
 
 /** The identifiers an entry rests on (an issue) or is numbered by (a bill). */
 const entryIdentifiers = (entry: TableEntry) =>
@@ -586,6 +605,9 @@ export function App() {
   } | null>(null);
   const [vocabulary, setVocabulary] = useState<readonly VocabularyFile[]>([]);
   const [mode, setMode] = useState<Mode>(startMode);
+  /** The focus page last opened. It stays named above the results of a search run from it. */
+  const [focus, setFocus] = useState<Focus | null>(startFocus);
+  const [focusShown, setFocusShown] = useState(focus !== null);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [dateError, setDateError] = useState("");
@@ -644,7 +666,7 @@ export function App() {
   const importRef = useRef<HTMLInputElement>(null);
   /** True once an export or print was refused for missing data actor entries. */
   const [actorsAsked, setActorsAsked] = useState(false);
-  const [pane, setPane] = useState<Pane>("search");
+  const [pane, setPane] = useState<Pane>(focus ? "results" : "search");
   const [wide, setWide] = useState(
     () => window.matchMedia?.(WIDE).matches ?? false,
   );
@@ -870,6 +892,19 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // A focus link opened in a page already on screen changes only the fragment.
+  useEffect(() => {
+    const onHash = () => {
+      const named = startFocus();
+      if (!named) return;
+      setFocus(named);
+      setFocusShown(true);
+      setPane("results");
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   const labelOf = (id: string) =>
     id === NO_FEDERAL_SOURCE
@@ -1120,6 +1155,39 @@ export function App() {
     setMessage(say(value));
   }
 
+  /** Puts the reader at the top of Results after the pane's whole content changes. */
+  function topOfResults() {
+    setPane("results");
+    requestAnimationFrame(() => {
+      if (!mounted.current || !resultsRef.current) return;
+      resultsRef.current.scrollTop = 0;
+      resultsRef.current.focus();
+    });
+  }
+
+  function setAddress(next: string) {
+    try {
+      window.history.replaceState(null, "", next);
+    } catch {
+      /* the view still holds for this page view */
+    }
+  }
+
+  /** Opens a focus page. It shows bundled text and sends nothing. */
+  function openFocus(next: Focus) {
+    setFocus(next);
+    setFocusShown(true);
+    setAddress(`#focus=${next.id}`);
+    topOfResults();
+  }
+
+  function closeFocus() {
+    setFocus(null);
+    setFocusShown(false);
+    setAddress(modeUrl(window.location.href, mode));
+    topOfResults();
+  }
+
   /** Brings Results forward; on a narrow layout it also takes focus. */
   function bringResults(sequence: number) {
     setPane((current) => (current === "search" ? "results" : current));
@@ -1246,6 +1314,7 @@ export function App() {
       document.getElementById("q")?.focus();
       return;
     }
+    setFocusShown(false);
     const signature = JSON.stringify([
       plan.seed,
       plan.lanes.map((lane) => lane.id),
@@ -1704,6 +1773,56 @@ export function App() {
     setScope("federal");
     runPlan(issuePlan(entry));
   }
+
+  /** A focus topic's own searches, run like an issue's: same sources and no dates for everyone. */
+  const focusPlan = (set: FocusSearchSet): Plan =>
+    buildPlan(
+      { kind: "example", label: set.label },
+      set.searches,
+      planSources,
+      { dateFrom: null, dateTo: null, documentType: null, eligibility: null },
+    );
+
+  /** The searches a topic offers: its own, then those of the issues it names. */
+  const focusSearches = (from: Focus, topicId: string): FocusSearch[] => {
+    const topic = from.topics.find((item) => item.id === topicId);
+    const own = (topic?.searches ?? []).map((set) => {
+      const plan = focusPlan(set);
+      return {
+        label: set.label,
+        ready: plan.lanes.some((lane) => !lane.skip),
+        run: () => {
+          setScope("federal");
+          runPlan(plan);
+        },
+      };
+    });
+    const issues = (topic?.issues ?? []).flatMap((id) => {
+      const entry = entryById(ISSUES, id);
+      return entry
+        ? [
+            {
+              label: `${COPY.example.searchIssue}: ${entry.label}`,
+              ready: issueReady(entry),
+              run: () => tryIssue(entry),
+            },
+          ]
+        : [];
+    });
+    return [...own, ...issues];
+  };
+
+  /** The whole law's search: its entry in the issue table. */
+  const lawSearch = (from: Focus): FocusSearch | null => {
+    const entry = entryById(ISSUES, from.measure);
+    return entry
+      ? {
+          label: FOCUS.searchLaw(from.shortTitle),
+          ready: issueReady(entry),
+          run: () => tryIssue(entry),
+        }
+      : null;
+  };
 
   /** An NCAI search runs on the checked federal sources, or on its one source if live. */
   function presetTargets(source: NcaiSearch["source"]): readonly string[] {
@@ -2584,14 +2703,34 @@ export function App() {
     );
   };
 
+  /** The way into each focus page. */
+  const focusStart = () => (
+    <div class="zone">
+      <h3 class="eyebrow">{FOCUS.heading}</h3>
+      <ul class="chips">
+        {FOCUSES.focuses.map((item) => (
+          <li key={item.id}>
+            <button type="button" class="chip" onClick={() => openFocus(item)}>
+              {FOCUS.open(item.shortTitle)}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="help">{FOCUS.help}</p>
+    </div>
+  );
+
   /** The Results header for an issue or bill: what it rests on, its names, its sections. */
   const issueHeader = (label: string) => {
     const entry = entryByLabel(ISSUES, label);
     if (!entry)
       return (
-        <p>
-          <strong>{COPY.example.loadedFor}</strong> {label}
-        </p>
+        <>
+          <p>
+            <strong>{COPY.example.loadedFor}</strong> {label}
+          </p>
+          <p class="help">{COPY.example.loadedCaveat}</p>
+        </>
       );
     const ids = entryIdentifiers(entry);
     const sections =
@@ -3454,6 +3593,7 @@ export function App() {
                 <p class="help">{COPY.stateHandoffHelp}</p>
               </div>
             )}
+            {!wide && focusStart()}
             <div class="zone">
               <h3 class="eyebrow">{COPY.examplesLabel}</h3>
               <ul class="chips">
@@ -3593,92 +3733,125 @@ export function App() {
             ref={resultsRef}
             tabIndex={paneTab}
           >
-            <h2 id="results-h">{COPY.resultsTitle}</h2>
-            {found && (
-              <div class="submitted-search">
-                {found.plan.seed.kind === "draft" ? (
-                  <>
-                    <p>
-                      <strong>{COPY.ncai.loadedFor}</strong>{" "}
-                      <span class="mono">{found.plan.seed.id}</span>{" "}
-                      {draftTitle}
-                    </p>
-                    {/* Short, so a phone shows the first search outcome; the rest is one press away. */}
-                    <p class="help">{COPY.ncai.loadedCaveat}</p>
-                    {found.plan.documentType && typeNote(found.plan)}
-                    <details>
-                      <summary>{COPY.ncai.aboutSearches}</summary>
-                      <p class="help">{COPY.ncai.loadedWhy}</p>
-                      {criteriaNotes(found.plan)}
-                    </details>
-                  </>
-                ) : found.plan.seed.kind === "example" ? (
-                  <>
-                    {issueHeader(found.plan.seed.label)}
-                    {criteriaNotes(found.plan)}
-                  </>
-                ) : found.plan.seed.kind === "record" ? (
-                  <>
-                    <p>
-                      <strong>{COPY.related.loadedFor}</strong>{" "}
-                      {labelOf(found.plan.seed.sourceId)}{" "}
-                      <span class="mono">{found.plan.seed.identifier}</span>{" "}
-                      {recordTitle}
-                    </p>
-                    <p class="help">{COPY.related.caveat}</p>
-                    {typeNote(found.plan)}
-                    {criteriaNotes(found.plan)}
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      <strong>{COPY.submittedQuery}</strong>{" "}
-                      {found.plan.seed.kind === "typed"
-                        ? found.plan.seed.query
-                        : found.plan.lanes[0]?.query}
-                    </p>
-                    {found.plan.seed.kind === "typed" &&
-                      (found.plan.seed.query !== "" ||
-                        !planNarrow(found.plan)) && (
-                        <p class="help">
-                          {found.plan.seed.reading ?? ROUTER.searchedAsWords}
-                        </p>
-                      )}
-                    {typeNote(found.plan)}
-                    {narrowNote(found.plan)}
-                    {criteriaNotes(found.plan)}
-                  </>
+            {focus && focusShown ? (
+              <>
+                <h2 id="results-h">{focus.title}</h2>
+                <FocusView
+                  key={focus.id}
+                  focus={focus}
+                  shareUrl={focusUrl(window.location.href, focus)}
+                  lawSearch={lawSearch(focus)}
+                  searchesFor={(id) => focusSearches(focus, id)}
+                  onClose={closeFocus}
+                />
+              </>
+            ) : (
+              <>
+                <h2 id="results-h">{COPY.resultsTitle}</h2>
+                {focus && (
+                  <p>
+                    <button
+                      type="button"
+                      class="chip"
+                      onClick={() => openFocus(focus)}
+                    >
+                      {FOCUS.back(focus.shortTitle)}
+                    </button>
+                  </p>
                 )}
-              </div>
-            )}
-            <div class="live" role="status" aria-live="polite">
-              <p>
-                {found === null && !busy && !message
-                  ? COPY.emptyStart
-                  : message}
-                {busy && <span class="cursor" aria-hidden="true" />}
-              </p>
-            </div>
-            {linkOut && (
-              <p>
-                <a href={linkOut.url} target="_blank" rel="noopener noreferrer">
-                  {linkOut.label}
-                </a>
-              </p>
-            )}
-            {found && sharedIssues(found.rows, found.plan.seed)}
-            <ResultsList
-              found={found}
-              sequence={searchRequest.current.sequence}
-              outcome={laneOutcome}
-              row={resultRow}
-              families={{ cases: caseRow }}
-            />
-            {grantsAttribution(
-              (found?.rows ?? []).flatMap((row) => [
-                row.citation,
-                ...row.alternates,
-              ]),
+                {found && (
+                  <div class="submitted-search">
+                    {found.plan.seed.kind === "draft" ? (
+                      <>
+                        <p>
+                          <strong>{COPY.ncai.loadedFor}</strong>{" "}
+                          <span class="mono">{found.plan.seed.id}</span>{" "}
+                          {draftTitle}
+                        </p>
+                        {/* Short, so a phone shows the first search outcome; the rest is one press away. */}
+                        <p class="help">{COPY.ncai.loadedCaveat}</p>
+                        {found.plan.documentType && typeNote(found.plan)}
+                        <details>
+                          <summary>{COPY.ncai.aboutSearches}</summary>
+                          <p class="help">{COPY.ncai.loadedWhy}</p>
+                          {criteriaNotes(found.plan)}
+                        </details>
+                      </>
+                    ) : found.plan.seed.kind === "example" ? (
+                      <>
+                        {issueHeader(found.plan.seed.label)}
+                        {criteriaNotes(found.plan)}
+                      </>
+                    ) : found.plan.seed.kind === "record" ? (
+                      <>
+                        <p>
+                          <strong>{COPY.related.loadedFor}</strong>{" "}
+                          {labelOf(found.plan.seed.sourceId)}{" "}
+                          <span class="mono">{found.plan.seed.identifier}</span>{" "}
+                          {recordTitle}
+                        </p>
+                        <p class="help">{COPY.related.caveat}</p>
+                        {typeNote(found.plan)}
+                        {criteriaNotes(found.plan)}
+                      </>
+                    ) : (
+                      <>
+                        <p>
+                          <strong>{COPY.submittedQuery}</strong>{" "}
+                          {found.plan.seed.kind === "typed"
+                            ? found.plan.seed.query
+                            : found.plan.lanes[0]?.query}
+                        </p>
+                        {found.plan.seed.kind === "typed" &&
+                          (found.plan.seed.query !== "" ||
+                            !planNarrow(found.plan)) && (
+                            <p class="help">
+                              {found.plan.seed.reading ??
+                                ROUTER.searchedAsWords}
+                            </p>
+                          )}
+                        {typeNote(found.plan)}
+                        {narrowNote(found.plan)}
+                        {criteriaNotes(found.plan)}
+                      </>
+                    )}
+                  </div>
+                )}
+                <div class="live" role="status" aria-live="polite">
+                  <p>
+                    {found === null && !busy && !message
+                      ? COPY.emptyStart
+                      : message}
+                    {busy && <span class="cursor" aria-hidden="true" />}
+                  </p>
+                </div>
+                {linkOut && (
+                  <p>
+                    <a
+                      href={linkOut.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {linkOut.label}
+                    </a>
+                  </p>
+                )}
+                {found && sharedIssues(found.rows, found.plan.seed)}
+                <ResultsList
+                  found={found}
+                  sequence={searchRequest.current.sequence}
+                  outcome={laneOutcome}
+                  row={resultRow}
+                  families={{ cases: caseRow }}
+                />
+                {grantsAttribution(
+                  (found?.rows ?? []).flatMap((row) => [
+                    row.citation,
+                    ...row.alternates,
+                  ]),
+                )}
+                {found === null && !busy && !message && !focus && focusStart()}
+              </>
             )}
           </section>
 

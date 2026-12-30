@@ -20,6 +20,7 @@ import {
 import { localDay } from "../src/demo/local-day.ts";
 import { COPY, EXAMPLES } from "../src/demo/copy.ts";
 import { chain as CHAIN } from "../src/demo/copy/chain.ts";
+import { focus as FOCUS } from "../src/demo/copy/focus.ts";
 import { sourceModel } from "../src/demo/copy/sources.ts";
 
 /** Service requests one run may make, by path. */
@@ -597,6 +598,45 @@ try {
   check(
     "Close shuts the dialog and returns focus to its button",
     await dialogShutWithFocusBack(),
+  );
+
+  // The first focus page, opened by its shared address in this loaded page.
+  const [focusPage] = JSON.parse(
+    readFileSync(new URL("../config/focus.v1.json", import.meta.url), "utf8"),
+  ).focuses;
+  const callsBefore = JSON.stringify(guard.calls);
+  await page.evaluate((id) => {
+    window.location.hash = `focus=${id}`;
+  }, focusPage.id);
+  const focusHeading = page.getByRole("heading", {
+    level: 2,
+    name: focusPage.title,
+    exact: true,
+  });
+  const focusOpened = await appears(focusHeading);
+  const topics = page.locator(".focus-topic");
+  await topics.evaluateAll((all) =>
+    all.forEach((topic) => {
+      topic.open = true;
+    }),
+  );
+  check(
+    "a focus address opens its page with every topic and its limits, and sends no request",
+    focusOpened &&
+      (await topics.count()) === focusPage.topics.length &&
+      flat(await page.locator(".focus").innerText()).includes(FOCUS.limits) &&
+      JSON.stringify(guard.calls) === callsBefore,
+    `${await topics.count()} topics`,
+  );
+  await runAxe(
+    "axe finds no WCAG A/AA violations (focus page, every topic open)",
+  );
+  await page.screenshot({ path: join(out, "focus.png") });
+  await page.getByRole("button", { name: FOCUS.close, exact: true }).click();
+  check(
+    "closing the focus page returns to Results and clears its address",
+    (await focusHeading.count()) === 0 &&
+      !new URL(page.url()).hash.includes("focus"),
   );
   await aboutButton.click();
   await page.keyboard.press("Escape");
