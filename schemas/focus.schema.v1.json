@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policy-sentinel.invalid/schemas/focus.schema.v1.json",
+  "title": "Policy Sentinel focus pages",
+  "description": "Closed schema for config/focus.v1.json: one enacted law or bill read beside other law, cases and guidance. Every row names a source with a link and a read date.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "artifactType", "focuses"],
+  "properties": {
+    "$schema": { "const": "../schemas/focus.schema.v1.json" },
+    "schemaVersion": { "const": "1.0.0" },
+    "artifactType": { "const": "focus" },
+    "focuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/focus" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^<>]*$"
+    },
+    "longText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 420,
+      "pattern": "^[^<>]*$"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "maxLength": 400,
+      "pattern": "^https://(www\\.govinfo\\.gov|www\\.congress\\.gov|www\\.federalregister\\.gov|www\\.achp\\.gov|nepa\\.gov|www\\.supremecourt\\.gov|tile\\.loc\\.gov|cdn\\.ca9\\.uscourts\\.gov|law\\.justia\\.com|www\\.whitehouse\\.gov|www\\.ncai\\.org|www\\.nathpo\\.org|www\\.doi\\.gov|www\\.cafc\\.uscourts\\.gov)/"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label", "publisher", "url", "readOn"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": {
+          "enum": [
+            "act",
+            "bill",
+            "law",
+            "court",
+            "agency",
+            "analysis",
+            "statement"
+          ]
+        },
+        "label": { "$ref": "#/$defs/shortText" },
+        "publisher": { "$ref": "#/$defs/shortText" },
+        "url": { "$ref": "#/$defs/sourceUrl" },
+        "readOn": { "$ref": "#/$defs/date" }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "where"],
+      "anyOf": [{ "required": ["quote"] }, { "required": ["note"] }],
+      "properties": {
+        "source": { "$ref": "#/$defs/id" },
+        "where": { "$ref": "#/$defs/shortText" },
+        "quote": {
+          "$ref": "#/$defs/longText",
+          "$comment": "verbatim, one unbroken run of the source's words"
+        },
+        "note": {
+          "$ref": "#/$defs/longText",
+          "$comment": "Policy Sentinel's words: what the passage says or where it sits, never what it means for anyone"
+        }
+      }
+    },
+    "planSearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "source", "query", "auto"],
+      "properties": {
+        "group": { "enum": ["policy", "legislation", "case"] },
+        "source": { "enum": ["federal-register", "govinfo", "congress"] },
+        "query": { "$ref": "#/$defs/shortText" },
+        "label": { "$ref": "#/$defs/shortText" },
+        "terms": { "$ref": "#/$defs/shortText" },
+        "collection": { "$ref": "#/$defs/shortText" },
+        "auto": { "const": true },
+        "match": { "enum": ["docket", "rin", "cfr"] }
+      }
+    },
+    "searchSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "searches"],
+      "properties": {
+        "label": { "$ref": "#/$defs/shortText" },
+        "searches": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/planSearch" }
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "heading", "lead", "rows", "questions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "heading": { "$ref": "#/$defs/shortText" },
+        "lead": { "$ref": "#/$defs/shortText" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/row" }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^[^<>]*\\?$"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/id" },
+          "$comment": "issue ids in config/issues.v1.json"
+        },
+        "searches": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/searchSet" }
+        }
+      }
+    },
+    "dated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "text", "source", "basis"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "text": { "$ref": "#/$defs/longText" },
+        "source": { "$ref": "#/$defs/id" },
+        "basis": {
+          "enum": ["stated", "counted"],
+          "$comment": "counted: Policy Sentinel counted the days from enactment"
+        }
+      }
+    },
+    "focus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "measure",
+        "title",
+        "shortTitle",
+        "citation",
+        "summary",
+        "readOn",
+        "sources",
+        "topics",
+        "dates",
+        "reading"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "measure": {
+          "$ref": "#/$defs/id",
+          "$comment": "a measure id in config/issues.v1.json"
+        },
+        "title": { "$ref": "#/$defs/shortText" },
+        "shortTitle": { "$ref": "#/$defs/shortText" },
+        "citation": { "$ref": "#/$defs/shortText" },
+        "summary": { "$ref": "#/$defs/longText" },
+        "readOn": { "$ref": "#/$defs/date" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/topic" }
+        },
+        "dates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dated" }
+        },
+        "reading": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  }
+}

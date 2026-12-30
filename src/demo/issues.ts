@@ -52,6 +52,12 @@ export interface IssueName {
   readonly statedAt?: string;
   /** The official wording that states the name, verbatim and short. */
   readonly wording?: string;
+  /**
+   * Finds the entry in a list, but never brings it up from a search or a
+   * title: the letters have another common meaning ("ARPA" is also the
+   * American Rescue Plan Act).
+   */
+  readonly findOnly?: true;
   /** YYYY-MM-DD */
   readonly reviewedOn: string;
 }
@@ -77,8 +83,10 @@ export interface Provision {
    */
   readonly basis: "cites" | "listed";
   readonly cites?: readonly string[];
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD: the day reviewed, or, while it is pending, the day drafted. */
   readonly reviewedOn: string;
+  /** Drafted, not yet reviewed by the owner; the page and exports say so. */
+  readonly reviewerRole?: "pending";
 }
 
 interface EntryBase {
@@ -91,12 +99,20 @@ interface EntryBase {
   readonly searches: readonly PlanSearch[];
   /** A page that describes the subject: context, never a source or a result. */
   readonly context?: { readonly url: string; readonly label: string };
+  /** The day the owner reviewed the row, or, while it is pending, the day it was drafted. */
   readonly reviewedOn: string;
-  readonly reviewerRole: "owner";
+  /** "pending": drafted from official pages, not yet reviewed by the owner; the page says so. */
+  readonly reviewerRole: "owner" | "pending";
 }
+
+/** How the By Issue list groups subjects. A theme describes the list, never a record. */
+export type IssueTheme =
+  "sovereignty" | "environment" | "cultural" | "resources";
 
 export interface IssueEntry extends EntryBase {
   readonly kind: "issue";
+  /** Absent: the list shows it under Other Listed Issues. */
+  readonly theme?: IssueTheme;
   /** May be empty only when a provision lists the issue. */
   readonly restsOn: readonly IssueIdentifier[];
 }
@@ -117,6 +133,9 @@ export interface IssueFile {
   /** Issues first, then measures; each group sorted by label. */
   readonly entries: readonly TableEntry[];
 }
+
+/** More bill sections than this under one issue are shown closed, or as one line in an export. */
+export const FEW_SECTIONS = 4;
 
 export const entryByLabel = (
   table: IssueFile,
@@ -167,7 +186,7 @@ const billLookup = (bill: IssueIdentifier): PlanSearch => ({
 /**
  * The searches one entry runs. An issue adds the Congress.gov lookup of each
  * bill a provision files under it, after its own searches; a measure runs its
- * own. buildPlan drops a repeated lane, so a bill named twice is asked once.
+ * own. A bill several sections name is asked once.
  */
 export function entrySearches(
   table: IssueFile,
@@ -180,5 +199,6 @@ export function entrySearches(
         (id) => id.kind === "bill" && id.id === provision.bill,
       ),
   );
-  return [...entry.searches, ...bills.map(billLookup)];
+  // Several sections of one bill are one lookup, so a stated count is true.
+  return [...entry.searches, ...[...new Set(bills)].map(billLookup)];
 }

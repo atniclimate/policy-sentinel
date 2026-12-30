@@ -10,6 +10,7 @@ import type {
   VocabularyFile,
   VocabularyKind,
 } from "../../src/demo/index-types";
+import { issuesInSearch } from "../../src/demo/issue-match";
 import {
   entrySearches,
   issuesIn,
@@ -179,14 +180,27 @@ function narrowOption(c: Candidate): Option | null {
   };
 }
 
-/** An issue or measure entry's word-prefix option (D-161 to D-167). */
-function issueOption(table: IssueFile, entry: TableEntry): Option {
+/**
+ * An issue or measure entry's option, found by a typed name (D-161 to D-167)
+ * or by a typed citation it is listed with, `cited`.
+ */
+function issueOption(
+  table: IssueFile,
+  entry: TableEntry,
+  cited?: string,
+): Option {
   const reading = issueReading(table, entry);
   const note =
     entry.kind === "issue"
       ? copy.issueSearchNote(entrySearches(table, entry).length)
       : copy.measureIssueNote(issuesIn(table, entry).length);
-  return { id: "", text: reading.label, note, insert: entry.label, reading };
+  return {
+    id: "",
+    text: reading.label,
+    note: cited ? copy.listedWithNote(cited, note) : note,
+    insert: entry.label,
+    reading,
+  };
 }
 
 /** The official bill form without its Congress, e.g. "H.R. 8800" from "H.R. 8800 (119th Congress)". */
@@ -271,6 +285,17 @@ function optionsFor(
           for (const issueEntry of issuesIn(issues, entry))
             words.push(measureIssueOption(issues, entry, issueEntry));
       }
+    for (const { entry, matches } of issuesInSearch(issues, typed)) {
+      if (named.has(entry.label)) continue;
+      seenIssueEntries.add(entry);
+      words.push(
+        issueOption(
+          issues,
+          entry,
+          matches.map((m) => m.identifier.label).join(", "),
+        ),
+      );
+    }
     for (const c of rankLabels(typed, lists.issues)) {
       if (named.has(c.entry.label) || seenIssueEntries.has(c.entry)) continue;
       seenIssueEntries.add(c.entry);

@@ -16,6 +16,9 @@ export const chain = {
   /** A read with no in-text rows at all (a Worker before version 3): the text was not checked for citations. */
   inTextNotRead:
     "This read did not include the citations in the text. Read the record at the source to see them.",
+  /** No text was read at all: a source the demo does not read, or a read that has not finished or failed. */
+  inTextNoText:
+    "Not checked: the text of this document has not been read here.",
   /** A copy saved before the saved list kept the listing's stated fields, so an empty section never says none. */
   statedNotKept:
     "This copy was saved by an earlier version of this page, which did not keep the identifiers, CFR parts or closing dates its listing stated. Read the record at the source.",
@@ -85,11 +88,4 @@ export const chain = {
   /** The source listed more than the Worker brought back. */
   cut: (shown: number, total: number) =>
     `${shown} of ${total} listed by the source are shown here; open the source for the rest`,
-  /** The listed issues this opened document's own in-text citations name (D-164, issuesInText). */
-  issues: {
-    title: "Listed Issues These Citations Name",
-    help: "Each issue below is listed with an identifier that this text cites, such as a U.S. Code section, a CFR part or a public law. Matched by citation only, never by words; it does not show what this document means for the issue.",
-    row: (ids: string, places: number) =>
-      `${ids}, cited at ${places} ${places === 1 ? "place" : "places"}`,
-  },
 } as const;

@@ -38,6 +38,7 @@ export function SearchBox({
   blockedNote,
   off,
   criteria,
+  scope,
   input = plainInput,
   children,
 }: {
@@ -53,17 +54,19 @@ export function SearchBox({
   blockedNote: boolean;
   /** Search is off by aria-disabled, never disabled, so it keeps focus. */
   off: boolean;
-  /** Fields between the box's help and Search: dates, type, eligibility. */
+  /** Fields below the sources: dates, type, eligibility. */
   criteria?: ComponentChildren;
   /** Replaces the plain input, with the same id and description. */
   input?: (field: SearchField) => ComponentChildren;
-  /** Scope and sources, above the box. */
+  /** Federal or state, above the box. */
+  scope?: ComponentChildren;
+  /** The sources, below Search: the box and its suggestions stay in view without scrolling. */
   children?: ComponentChildren;
 }) {
   return (
     <form onSubmit={onSubmit}>
-      {children}
-      <div class="zone">
+      {scope}
+      <div>
         <label class="field" for="q">
           {COPY.queryLabel}
         </label>
@@ -81,7 +84,6 @@ export function SearchBox({
         <p id="q-help" class="help">
           {help}
         </p>
-        {criteria}
         {error && (
           <p id="q-error" class="notice" role="alert">
             {error}
@@ -101,6 +103,8 @@ export function SearchBox({
           {COPY.searchButton}
         </button>
       </div>
+      {children}
+      {criteria && <div class="zone">{criteria}</div>}
     </form>
   );
 }

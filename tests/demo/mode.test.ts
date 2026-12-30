@@ -12,11 +12,17 @@ import {
 
 describe("modes", () => {
   it("offers Committee libraries only when an approved library exists", () => {
-    expect(availableModes(false)).toEqual(["research", "grants", "tracking"]);
+    expect(availableModes(false)).toEqual([
+      "research",
+      "grants",
+      "tracking",
+      "issues",
+    ]);
     expect(availableModes(true)).toEqual([
       "research",
       "grants",
       "tracking",
+      "issues",
       "committee",
     ]);
   });
@@ -24,6 +30,7 @@ describe("modes", () => {
   it("reads the mode from the fragment and falls back to Research", () => {
     expect(modeFromHash("#mode=grants", false)).toBe("grants");
     expect(modeFromHash("#mode=tracking", false)).toBe("tracking");
+    expect(modeFromHash("#mode=issues", false)).toBe("issues");
     expect(modeFromHash("", false)).toBe("research");
     expect(modeFromHash("#mode=unknown", false)).toBe("research");
     expect(modeFromHash("#mode=committee", false)).toBe("research");

@@ -11,7 +11,7 @@ import { SearchCombobox } from "../../demo/app/SearchCombobox";
 import { router as copy } from "../../src/demo/copy/router";
 import { search } from "../../src/demo/copy/search";
 import type { LawAliasFile, VocabularyFile } from "../../src/demo/index-types";
-import type { IssueFile } from "../../src/demo/issues";
+import type { IssueEntry, IssueFile } from "../../src/demo/issues";
 import type { RouteReading } from "../../src/demo/query-route";
 import type { PlainPhraseFile } from "../../src/demo/suggest";
 
@@ -441,6 +441,42 @@ describe("search combobox, issue and measure options", () => {
       }),
     );
     expect(box).toHaveValue("Section 106 consultation");
+  });
+
+  it("offers the issue a typed citation is listed with, and names the citation", async () => {
+    const cited: IssueFile = {
+      ...issuesFixture,
+      entries: [
+        {
+          ...(issuesFixture.entries[0] as IssueEntry),
+          restsOn: [
+            {
+              kind: "cfr",
+              id: "36 CFR 800",
+              label: "36 CFR Part 800",
+              url: "https://www.govinfo.gov/link/cfr/36/800",
+              stated: "PART 800",
+              readOn: "2026-11-18",
+            },
+          ],
+        },
+      ],
+    };
+    const { user, box, onChoose } = setup(cited);
+    await user.type(box, "36 CFR 800");
+    const option = screen
+      .getAllByRole("option")
+      .find((o) => o.textContent?.startsWith("Issue: Section 106"));
+    expect(option).toHaveTextContent("listed with 36 CFR Part 800");
+    // A suggestion only: the citation itself is still what Search sends.
+    expect(onChoose).not.toHaveBeenCalled();
+    await user.clear(box);
+    await user.type(box, "36 CFR 801");
+    expect(
+      screen
+        .queryAllByRole("option")
+        .some((o) => o.textContent?.startsWith("Issue:")),
+    ).toBe(false);
   });
 
   it("lists a bill's issues beside the bill when its exact name is typed", async () => {

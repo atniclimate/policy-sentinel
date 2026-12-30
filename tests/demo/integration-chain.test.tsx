@@ -218,7 +218,9 @@ async function start() {
   );
   const open = async (title: string) => {
     fireEvent.click(
-      ui.getByRole("button", { name: COPY.showIssuesForCited(title) }),
+      ui.getByRole("button", {
+        name: new RegExp(`^Show (passages|linked records) for cited ${title}$`),
+      }),
     );
     await ui.findByRole("heading", { name: title, level: 3 });
   };
@@ -297,7 +299,7 @@ describe("the chain on the page", () => {
     fireEvent.click(ui.getByRole("button", { name: "Search" }));
     fireEvent.click(
       await ui.findByRole("button", {
-        name: COPY.showIssuesFor(frRecord.title),
+        name: COPY.showPassagesFor(frRecord.title),
       }),
     );
     await ui.findAllByText("Citation found at page 12");

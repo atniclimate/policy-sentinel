@@ -24,11 +24,13 @@ export interface Selected {
 
 /**
  * One side panel of the opened document. Panels render in list order under
- * the document, whatever its state, and only while a document is open.
+ * the document, whatever its state, and only while a document is open; a
+ * `lead` panel comes first, above the flagged passages.
  */
 export interface DocumentPanel {
   /** Unique in the list. */
   readonly id: string;
+  readonly lead?: true;
   readonly render: (selected: Selected) => ComponentChildren;
 }
 
@@ -44,7 +46,11 @@ function Digest({ value }: { value: string }) {
   );
 }
 
-/** The opened document: its receipt, its flagged passages and the marks on them. */
+/**
+ * The third column. With no document open it holds `resting`, the listed
+ * issues; with one open, that document's cited issues, flagged passages and
+ * the marks on them, linked records, then how its text was read.
+ */
 export function DocumentPane({
   selected,
   cited,
@@ -53,6 +59,8 @@ export function DocumentPane({
   paneRef,
   onIncludeAll,
   onMark,
+  onClose,
+  resting,
   panels = [],
 }: {
   selected: Selected | null;
@@ -62,8 +70,15 @@ export function DocumentPane({
   paneRef: RefObject<HTMLElement>;
   onIncludeAll: (k: string, issues: readonly DemoIssue[]) => void;
   onMark: (k: string, issue: DemoIssue, patch: Partial<Mark>) => void;
+  /** Closes the document, back to the listed issues. */
+  onClose: () => void;
+  resting: ComponentChildren;
   panels?: readonly DocumentPanel[];
 }) {
+  const renderPanels = (view: Selected, lead: boolean) =>
+    panels
+      .filter((panel) => Boolean(panel.lead) === lead)
+      .map((panel) => <Fragment key={panel.id}>{panel.render(view)}</Fragment>);
   const grouped = useMemo(() => {
     const out = new Map<string, { label: string; issues: DemoIssue[] }>();
     for (const issue of selected?.policy?.issues ?? []) {
@@ -89,66 +104,47 @@ export function DocumentPane({
         {selected?.state === "loading"
           ? COPY.readingText
           : selected?.state === "ready"
-            ? COPY.issuesReady(
-                selected.citation.title,
-                selected.policy?.issues.length ?? 0,
-              )
+            ? COPY.issuesReady(selected.citation.title)
             : (selected?.message ?? "")}
       </p>
-      {!selected && <p class="help">{COPY.issuesNote}</p>}
+      {!selected && resting}
       {selected && (
-        <div class="detail">
+        // Keyed by document, so an opened or closed group never carries over to the next one.
+        <div class="detail" key={keyOf(selected.citation)}>
+          <p class="actions">
+            <button type="button" class="chip" onClick={onClose}>
+              {COPY.backToIssues}
+            </button>
+          </p>
           <h3 class="policy-title">{selected.citation.title}</h3>
           <p class="row">
             <span class="row-k">{bodyOf(selected.citation)}</span>
             <Leader />
             <span class="row-v mono">{selected.citation.identifier}</span>
           </p>
+          <p>
+            <a
+              href={selected.citation.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {COPY.openOfficial}
+            </a>
+          </p>
+          {selected.state === "ready" &&
+            selected.policy &&
+            cited[keyOf(selected.citation)]?.policy && (
+              <p class="help">
+                {COPY.savedTextNote(
+                  localDay(selected.policy.receipt.retrievedAt),
+                )}
+              </p>
+            )}
+          {renderPanels(selected, true)}
           {selected.state === "ready" && selected.policy && (
-            <>
+            <section class="passages" aria-labelledby="passages-h">
+              <h3 id="passages-h">{COPY.passagesTitle}</h3>
               <p class="help">{COPY.issuesNote}</p>
-              {cited[keyOf(selected.citation)]?.policy && (
-                <p class="help">
-                  {COPY.savedTextNote(
-                    localDay(selected.policy.receipt.retrievedAt),
-                  )}
-                </p>
-              )}
-              <dl class="receipt">
-                <dt>{COPY.readLabel}</dt>
-                <dd>
-                  <a
-                    class="mono"
-                    href={selected.policy.receipt.textUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {selected.policy.receipt.textUrl}
-                  </a>
-                </dd>
-                <dt>{COPY.receiptLabel}</dt>
-                <dd>
-                  <Digest value={selected.policy.receipt.sha256} />
-                  <span>
-                    {COPY.receiptNote(selected.policy.receipt.bytes)}{" "}
-                    {COPY.retrieved(
-                      localDay(selected.policy.receipt.retrievedAt),
-                    )}
-                  </span>
-                </dd>
-                <dt>{COPY.engineLabel}</dt>
-                <dd>
-                  <span>
-                    {COPY.engineText(
-                      selected.policy.engine.parser,
-                      selected.policy.engine.parserVersion,
-                      selected.policy.engine.rulesVersion,
-                    )}
-                  </span>
-                  <span>{COPY.configLabel}</span>
-                  <Digest value={selected.policy.engine.parserConfigDigest} />
-                </dd>
-              </dl>
               {selected.policy.issues.length === 0 && <p>{COPY.noIssues}</p>}
               {selected.policy.issues.length > 0 && (
                 <p class="actions">
@@ -170,13 +166,14 @@ export function DocumentPane({
                   )}
                 </p>
               )}
-              {grouped.map((group) => (
-                <section class="group" key={group.label}>
-                  <div class="row">
-                    <h4>{group.label}</h4>
-                    <Leader />
-                    <span class="row-v mono">{group.issues.length}</span>
-                  </div>
+              {grouped.map((group, index) => (
+                <details class="group" key={group.label} open={index === 0}>
+                  <summary>
+                    <h4>{group.label}</h4>{" "}
+                    <span class="help">
+                      {COPY.passageCount(group.issues.length)}
+                    </span>
+                  </summary>
                   <ul class="issues">
                     {group.issues.map((issue) => {
                       const k = keyOf(selected.citation);
@@ -245,13 +242,51 @@ export function DocumentPane({
                       );
                     })}
                   </ul>
-                </section>
+                </details>
               ))}
-            </>
+            </section>
           )}
-          {panels.map((panel) => (
-            <Fragment key={panel.id}>{panel.render(selected)}</Fragment>
-          ))}
+          {renderPanels(selected, false)}
+          {selected.state === "ready" && selected.policy && (
+            <details class="how-read">
+              <summary>{COPY.receiptTitle}</summary>
+              <dl class="receipt">
+                <dt>{COPY.readLabel}</dt>
+                <dd>
+                  <a
+                    class="mono"
+                    href={selected.policy.receipt.textUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {selected.policy.receipt.textUrl}
+                  </a>
+                </dd>
+                <dt>{COPY.receiptLabel}</dt>
+                <dd>
+                  <Digest value={selected.policy.receipt.sha256} />
+                  <span>
+                    {COPY.receiptNote(selected.policy.receipt.bytes)}{" "}
+                    {COPY.retrieved(
+                      localDay(selected.policy.receipt.retrievedAt),
+                    )}
+                  </span>
+                </dd>
+                <dt>{COPY.engineLabel}</dt>
+                <dd>
+                  <span>
+                    {COPY.engineText(
+                      selected.policy.engine.parser,
+                      selected.policy.engine.parserVersion,
+                      selected.policy.engine.rulesVersion,
+                    )}
+                  </span>
+                  <span>{COPY.configLabel}</span>
+                  <Digest value={selected.policy.engine.parserConfigDigest} />
+                </dd>
+              </dl>
+            </details>
+          )}
         </div>
       )}
     </section>

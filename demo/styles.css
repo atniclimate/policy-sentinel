@@ -987,6 +987,62 @@ form > * + *,
 .zone > * + * {
   margin-top: 0.5rem;
 }
+/* Focus page: one law read beside other law, cases, and guidance. */
+.focus {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.focus > * + * {
+  margin-top: 0.75rem;
+}
+.focus > .eyebrow {
+  margin-top: 1.75rem;
+}
+.focus-citation,
+.focus-where {
+  color: var(--strong);
+  font: 500 0.9375rem/1.35 var(--display);
+}
+.focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.focus-topic {
+  border-top: 1px solid var(--hair);
+}
+.focus .focus-topic {
+  margin-top: 0;
+}
+.focus-topic > summary {
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+.focus-topic > summary > h4 {
+  display: inline;
+  font-size: 1.0625rem;
+}
+.focus-topic > * + * {
+  margin-top: 0.75rem;
+}
+.focus-topic[open] {
+  padding-bottom: 1.25rem;
+}
+.focus-rows > li + li {
+  margin-top: 1.25rem;
+}
+.focus-rows > li > * + * {
+  margin-top: 0.375rem;
+}
+.focus-questions,
+.focus-reading {
+  padding-left: 1.125rem;
+  list-style: square;
+}
+.focus-questions > li + li,
+.focus-reading > li + li {
+  margin-top: 0.375rem;
+}
 /* A floated legend sits inside the zone, under its hairline like the others. */
 fieldset.zone > legend {
   float: left;
@@ -1078,13 +1134,90 @@ details dt {
   color: var(--strong);
   font-size: 0.75rem;
 }
+/* A disclosure line is at least 24px tall (WCAG 2.2, 2.5.8). */
+:where(.pane) summary {
+  padding-block: 0.125rem;
+}
+/* One word rule's passages: a closed line with its count, the first one open. */
 .group {
-  margin-top: 1.25rem;
-  padding-top: 0.875rem;
+  margin-top: 0.75rem;
   border-top: 1px solid var(--hair);
+  font-size: inherit;
+}
+.group > summary {
+  padding-top: 0.75rem;
 }
 .group h4 {
+  display: inline;
   font-size: 1rem;
+}
+.passages > * + *,
+.cited-issues > * + *,
+.listed-issues > * + *,
+.listed-issues > section > * + *,
+.issue-body > * + *,
+.how-read > * + * {
+  margin-top: 0.625rem;
+}
+.listed-issues > section,
+.passages,
+.cited-issues {
+  margin-top: 1.25rem;
+}
+.result details > * + * {
+  margin-top: 0.5rem;
+}
+/* The By Issue list: checkboxes under a theme, a note set in under its label. */
+.issue-picker > * + * {
+  margin-top: 0.5rem;
+}
+.issue-picker .check {
+  width: auto;
+}
+.issue-picker .check + .help {
+  margin: 0 0 0.375rem 1.625rem;
+}
+/* Listed issues and bills: one line each, opened in place. */
+.issue-list > li {
+  border-top: 1px solid var(--hair);
+}
+.issue-list > li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.issue-list summary {
+  width: auto;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+}
+.issue-list summary .help {
+  display: block;
+  margin-left: 1rem;
+}
+.issue-body {
+  max-width: 68ch;
+  padding: 0 0 0.875rem 1rem;
+  overflow-wrap: anywhere;
+}
+.issue-body ul.help {
+  padding-left: 1rem;
+  list-style: square;
+}
+/* How a typed search ran: a few short lines, set apart from each other. */
+.submitted-search > * + * {
+  margin-top: 0.375rem;
+}
+/* A stated closing date, whatever its day: the page does not judge which are current. */
+.closing {
+  color: var(--strong);
+  font: 500 0.9375rem/1.35 var(--display);
+}
+.paging {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.paging > * + * {
+  margin-top: 0.5rem;
 }
 .issue {
   padding: 0.875rem 0;

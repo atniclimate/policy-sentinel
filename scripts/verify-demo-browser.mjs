@@ -20,6 +20,7 @@ import {
 import { localDay } from "../src/demo/local-day.ts";
 import { COPY, EXAMPLES } from "../src/demo/copy.ts";
 import { chain as CHAIN } from "../src/demo/copy/chain.ts";
+import { focus as FOCUS } from "../src/demo/copy/focus.ts";
 import { sourceModel } from "../src/demo/copy/sources.ts";
 
 /** Service requests one run may make, by path. */
@@ -139,25 +140,27 @@ if (args["self-test"] === "true") {
     label: "Federal Register",
     value: "1 listing loaded; 7 reported by source",
   };
-  assert(searchOutcomes(reply, "1 policy listed.", [row]));
-  assert(!searchOutcomes(reply, "2 policies listed.", [row]));
+  assert(searchOutcomes(reply, "1 document listed.", [row]));
+  assert(!searchOutcomes(reply, "2 documents listed.", [row]));
   assert(
-    !searchOutcomes(reply, "1 policy listed.", [
+    !searchOutcomes(reply, "1 document listed.", [
       { ...row, value: "1 listing loaded; 8 reported by source" },
     ]),
   );
   assert(
-    !searchOutcomes(reply, "1 policy listed.", [{ ...row, label: "GovInfo" }]),
+    !searchOutcomes(reply, "1 document listed.", [
+      { ...row, label: "GovInfo" },
+    ]),
   );
   // A Federal Register total of 10,000 is a floor and must read "or more".
   const capped = { ...reply, total: 10000 };
   assert(
-    searchOutcomes(capped, "1 policy listed.", [
+    searchOutcomes(capped, "1 document listed.", [
       { ...row, value: "1 listing loaded; 10,000 or more reported by source" },
     ]),
   );
   assert(
-    !searchOutcomes(capped, "1 policy listed.", [
+    !searchOutcomes(capped, "1 document listed.", [
       { ...row, value: "1 listing loaded; 10,000 reported by source" },
     ]),
   );
@@ -171,8 +174,8 @@ if (args["self-test"] === "true") {
     ],
   };
   const mergedRows = [{ ...row, value: "3 listings loaded" }];
-  assert(searchOutcomes(mergedReply, "2 policies listed.", mergedRows));
-  assert(!searchOutcomes(mergedReply, "3 policies listed.", mergedRows));
+  assert(searchOutcomes(mergedReply, "2 documents listed.", mergedRows));
+  assert(!searchOutcomes(mergedReply, "3 documents listed.", mergedRows));
   const guard = requestGuard(
     "http://127.0.0.1:4185/?api=http://127.0.0.1:4185",
   );
@@ -565,7 +568,7 @@ try {
     "working demo": /working demo/i,
     "not legal advice": /not legal advice/i,
     coverage: /incomplete and may be delayed/,
-    "automated rules": /automated demo rules/,
+    "automated rules": /Automated word rules/,
     "no Nation relationship": /establish no relationship to any Nation/,
     privacy: /no tracking, analytics, or cookies/,
     framework: /Tiered Sovereign Data Framework \(TSDF\) 0\.9\.8/,
@@ -597,6 +600,45 @@ try {
   check(
     "Close shuts the dialog and returns focus to its button",
     await dialogShutWithFocusBack(),
+  );
+
+  // The first focus page, opened by its shared address in this loaded page.
+  const [focusPage] = JSON.parse(
+    readFileSync(new URL("../config/focus.v1.json", import.meta.url), "utf8"),
+  ).focuses;
+  const callsBefore = JSON.stringify(guard.calls);
+  await page.evaluate((id) => {
+    window.location.hash = `focus=${id}`;
+  }, focusPage.id);
+  const focusHeading = page.getByRole("heading", {
+    level: 2,
+    name: focusPage.title,
+    exact: true,
+  });
+  const focusOpened = await appears(focusHeading);
+  const topics = page.locator(".focus-topic");
+  await topics.evaluateAll((all) =>
+    all.forEach((topic) => {
+      topic.open = true;
+    }),
+  );
+  check(
+    "a focus address opens its page with every topic and its limits, and sends no request",
+    focusOpened &&
+      (await topics.count()) === focusPage.topics.length &&
+      flat(await page.locator(".focus").innerText()).includes(FOCUS.limits) &&
+      JSON.stringify(guard.calls) === callsBefore,
+    `${await topics.count()} topics`,
+  );
+  await runAxe(
+    "axe finds no WCAG A/AA violations (focus page, every topic open)",
+  );
+  await page.screenshot({ path: join(out, "focus.png") });
+  await page.getByRole("button", { name: FOCUS.close, exact: true }).click();
+  check(
+    "closing the focus page returns to Results and clears its address",
+    (await focusHeading.count()) === 0 &&
+      !new URL(page.url()).hash.includes("focus"),
   );
   await aboutButton.click();
   await page.keyboard.press("Escape");
@@ -692,7 +734,12 @@ try {
     `${resultCount} results`,
   );
   const outcome = flat(
-    await page.locator(".pane-results").getByRole("status").innerText(),
+    await page
+      .locator(".pane-results")
+      .getByRole("status")
+      .locator("p")
+      .first()
+      .innerText(),
   );
   const searchReply = await searchResponse.json();
   const sourceRows = await page
@@ -712,7 +759,10 @@ try {
 
   // Select a policy and bind all output assertions to this exact response.
   const [policyResponse] = await responseDuring(page, "/api/policy", () =>
-    rows.first().getByRole("button", { name: COPY.showIssues }).click(),
+    rows
+      .first()
+      .getByRole("button", { name: /^Show passages/ })
+      .click(),
   );
   const issueItems = page.locator(".issue");
   await issueItems.first().waitFor({ timeout: 45000 });
@@ -720,17 +770,20 @@ try {
   const { citation, engine, receipt: textReceipt } = expectedPolicy;
   const issue = expectedPolicy.issues[0];
   check(
-    "Show issues brings the Issues pane to the front",
+    "Show passages brings the Issues pane to the front",
     (await page.locator(".shell").getAttribute("data-pane")) === "issues" &&
       (await page.locator(".pane-issues").isVisible()),
   );
   const issues = await issueItems.count();
   check(
-    "issues identified on the selected policy",
+    "passages flagged on the selected policy",
     issues > 0,
-    `${issues} issues`,
+    `${issues} passages`,
   );
-  const screenHash = await page.locator("dl.receipt code").first().innerText();
+  const screenHash = await page
+    .locator("dl.receipt code")
+    .first()
+    .textContent();
   check(
     "screen receipt equals the retrieved policy hash",
     screenHash.trim() === textReceipt.sha256,
@@ -1100,7 +1153,10 @@ try {
     exact: true,
   });
   await responseDuring(page, "/api/policy", () =>
-    rows.first().getByRole("button", { name: COPY.showIssues }).click(),
+    rows
+      .first()
+      .getByRole("button", { name: /^Show passages/ })
+      .click(),
   );
   check(
     "the opened rule lists the CFR part it states, with a button to open it in the chain",
@@ -1141,20 +1197,44 @@ try {
     .scrollIntoViewIfNeeded({ timeout: 5000 })
     .catch(() => {});
   await page.screenshot({ path: join(out, "index-chain.png") });
-  // Shown only when the rule's own text cites an identifier a listed issue holds (D-164).
-  const issueChips = await chainPanel
-    .locator("h5", { hasText: CHAIN.issues.title })
-    .locator("xpath=following-sibling::ul[1]/li")
-    .allInnerTexts();
+  // The block leads the column and says whether a citation (D-164) or the title (D-203) brought an issue up.
+  const citedBlock = page.locator(".cited-issues");
+  const citedText = flat((await citedBlock.textContent()) ?? "");
+  const citedNames = await citedBlock.locator("summary").allInnerTexts();
   check(
-    "listed issues named by the opened rule's citations state the citation and the citation-only caution",
-    issueChips.length === 0 ||
-      (flat(await chainPanel.innerText()).includes(flat(CHAIN.issues.help)) &&
-        issueChips.every((chip) => /cited at \d+ places?/.test(chip))),
-    issueChips.length
-      ? issueChips.map(flat).join(" | ")
-      : "not shown: this text cites no listed identifier",
+    "listed issues in the opened rule say what brought each up and what that cannot show, or say none came up",
+    citedNames.length
+      ? citedText.includes(flat(COPY.citedHelp)) &&
+          citedNames.every((name) =>
+            /cited at \d+ places?|, in the title/.test(name),
+          )
+      : citedText.includes(flat(COPY.citedNone)),
+    citedNames.map(flat).join(" | ") || "none came up",
   );
+
+  // By Issue (D-203): a list to choose from; choosing sends nothing and only
+  // the mode is in the address.
+  const beforeMode = JSON.stringify(calls);
+  await page.getByRole("tab", { name: "By Issue", exact: true }).click();
+  await page
+    .getByLabel(COPY.picker.findLabel, { exact: true })
+    .fill("36 CFR 800");
+  await page.keyboard.press("Enter");
+  const chosenEntry = page.locator(".pane-issues .issue-list details[open]");
+  check(
+    "By Issue finds a listed issue by its citation, shows it with its search, and sends nothing",
+    (await appears(chosenEntry)) &&
+      /36 CFR Part 800/.test(flat((await chosenEntry.textContent()) ?? "")) &&
+      (await chosenEntry
+        .getByRole("button", { name: /^Search this issue/ })
+        .count()) === 1 &&
+      new URL(page.url()).hash === "#mode=issues" &&
+      JSON.stringify(calls) === beforeMode,
+    JSON.stringify(calls),
+  );
+  await runAxe("axe finds no WCAG A/AA violations (By Issue)");
+  await page.screenshot({ path: join(out, "by-issue.png") });
+  await page.getByRole("tab", { name: "Research", exact: true }).click();
 
   // Narrowing (D-188) and the name-search wording (D-189), one search. The
   // words are shaped like a Tribe's name and name no Nation.

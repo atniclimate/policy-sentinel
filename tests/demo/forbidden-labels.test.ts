@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { LinkedRecordsPanel } from "../../demo/app/LinkedRecordsPanel";
 import { COPY } from "../../src/demo/copy";
 import { chain } from "../../src/demo/copy/chain";
+import { issues } from "../../src/demo/copy/issues";
 import { laneId } from "../../src/demo/discovery";
 import type { Reason } from "../../src/demo/discovery";
 import { buildDocument, issueLines } from "../../src/demo/document";
@@ -50,6 +51,12 @@ const leaves = (value: unknown): string[] =>
       : value && typeof value === "object"
         ? Object.values(value).flatMap(leaves)
         : [];
+
+describe("forbidden words in the issues column", () => {
+  it("finds none in the copy that names a match, a list or a passage", () => {
+    expect(leaves(issues).flatMap(forbiddenHits)).toEqual([]);
+  });
+});
 
 describe("forbidden words in chain labels and exports", () => {
   it("finds none in the rendered panel outside verbatim official wording", () => {

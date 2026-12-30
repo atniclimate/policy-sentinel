@@ -6,11 +6,11 @@ export const results = {
   /** `orMore`: the source stops counting at this total, so it is a floor (safeguard 8). */
   resultsCount: (shown: number, total: number | null, orMore = false) =>
     `${shown} ${shown === 1 ? "listing" : "listings"} loaded${total === null ? "" : `; ${total.toLocaleString("en-US")}${orMore ? " or more" : ""} reported by source`}`,
-  /** Grants.gov rows are funding opportunities, not policies, and are counted apart. */
+  /** Most rows are notices, bills or opinions, so they are documents; Grants.gov rows are counted apart. */
   resultsListed: (rows: number, opportunities = 0) => {
-    const policies = rows - opportunities;
+    const documents = rows - opportunities;
     const parts = [
-      policies && `${policies} ${policies === 1 ? "policy" : "policies"}`,
+      documents && `${documents} ${documents === 1 ? "document" : "documents"}`,
       opportunities &&
         `${opportunities} funding ${opportunities === 1 ? "opportunity" : "opportunities"}`,
     ].filter(Boolean);
@@ -77,9 +77,9 @@ export const results = {
   /** One identifier line: the source's text alone when it already names its kind, so "Docket No." is never labeled "Docket". */
   identifierLine: (label: string, id: string) =>
     namesItsKind(label, id) ? id : `${label}: ${id}`,
-  /** The closing date as the source states it; not a deadline the demo computes or applies. */
+  /** The closing date as the source states it, with no tense: not a deadline the demo computes or applies. */
   commentsClose: (date: string, source: string) =>
-    `Comments close ${date}, as stated by ${source}.`,
+    `Comment closing date stated by ${source}: ${date}.`,
   /** A closing time the source states but the demo leaves out; never shown as no comment period. */
   commentsCloseWithheld: (source: string) =>
     `${source} states a comment closing time that this demo does not show. See the official source.`,
@@ -88,7 +88,7 @@ export const results = {
     `This demo does not show ${source} comment dates yet. See the official source.`,
   /** Grants.gov's stated closing date; absent when it states none, never "no deadline". */
   applicationsClose: (date: string, source: string) =>
-    `Applications close ${date}, as stated by ${source}.`,
+    `Application closing date stated by ${source}: ${date}.`,
   /** A plain link to the reginfo.gov list of Unified Agenda editions holding this RIN. */
   unifiedAgenda: (rin: string) => `Unified Agenda entries for RIN ${rin}`,
   sourceTopics: (source: string, topics: string) =>
@@ -103,6 +103,9 @@ export const results = {
   /** The search as sent, unquoted: quotation marks would claim the phrase is in the document. */
   whyMatched: (terms: string, where: string) =>
     `matched the search ${terms} in ${where}`,
+  /** Said once above a list whose rows all share it. */
+  whySaidOnce: (terms: string, where: string) =>
+    `each listing matched the search ${terms} in ${where}. Matching words do not show that a document cites or concerns them.`,
   whyName: (terms: string, where: string) =>
     `name search for ${terms} in ${where}`,
   /** D-186: the Federal Register's own agency or topic clause; `base` is the words-matched clause, or null with no words. */
@@ -119,9 +122,6 @@ export const results = {
   /** The searches were suggested for the draft, not the document. */
   whyDraft: (id: string, searches: number) =>
     `${searches === 1 ? "search" : "searches"} suggested for NCAI draft ${id}`,
-  /** The searches were chosen for the issue or bill, not the document. */
-  whyExample: (label: string, searches: number) =>
-    `${searches === 1 ? "search" : "searches"} chosen for ${label}`,
   /** `reasons` is already joined; a name search adds its caution (safeguard 1). */
   whyShown: (reasons: string, named: boolean) =>
     `${reasons}.${named ? " A name match does not show that this document concerns that Tribe or organization." : ""}`,
@@ -144,9 +144,15 @@ export const results = {
   issuingBodyNotStated: "Issuing body not stated",
   alternateLink: (source: string, title: string) =>
     `${source} listing of ${title}`,
-  showIssues: "Show issues",
-  showIssuesFor: (title: string) => `Show issues for ${title}`,
-  showIssuesForCited: (title: string) => `Show issues for cited ${title}`,
+  /** Opens the document in the third column: passages where its text is read, the record where it is not. */
+  showPassages: "Show passages",
+  showPassagesFor: (title: string) => `Show passages for ${title}`,
+  showPassagesForCited: (title: string) => `Show passages for cited ${title}`,
+  showRecord: "Show linked records",
+  showRecordFor: (title: string) => `Show linked records for ${title}`,
+  showRecordForCited: (title: string) =>
+    `Show linked records for cited ${title}`,
+  followOrRelate: "Follow or find related",
   addCitation: "Add to my citations",
   inCitations: "In my citations",
   readingCited: "Reading the cited text",

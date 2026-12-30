@@ -117,6 +117,9 @@ export const router = {
   /** The combobox's note on an issue entry's word-prefix option. */
   issueSearchNote: (searchCount: number) =>
     `runs ${searchCount} ${searchCount === 1 ? "search" : "searches"} together`,
+  /** The note when a typed citation, not a name, is why an entry is offered. */
+  listedWithNote: (identifiers: string, note: string) =>
+    `listed with ${identifiers}; ${note}`,
   /** The combobox's note on a measure entry's word-prefix option. */
   measureIssueNote: (issueCount: number) =>
     `${issueCount} ${issueCount === 1 ? "issue" : "issues"} listed`,

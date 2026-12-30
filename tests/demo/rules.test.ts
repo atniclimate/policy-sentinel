@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { COPY, EXAMPLES } from "../../src/demo/copy";
+import { PASSAGES_PER_RULE } from "../../src/demo/copy/issues";
 import { identifyIssues, splitSentences } from "../../src/demo/rules";
 
 const blocks = [
@@ -46,6 +47,19 @@ describe("demo rules", () => {
     for (const issue of issues) {
       expect(source).toContain(issue.quote.replace(/…$/, ""));
     }
+  });
+
+  it("returns at most as many passages per rule as the page says it shows", () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({
+      locator: `/p[${i + 1}]`,
+      text: `The Department consulted with affected governments about item ${i + 1}.`,
+    }));
+    const found = identifyIssues(many, { kind: "Notice", title: "Example" });
+    expect(
+      found.filter((i) => i.type === "consultation_language"),
+    ).toHaveLength(PASSAGES_PER_RULE);
+    expect(COPY.passageCount(PASSAGES_PER_RULE)).toContain("may hold more");
+    expect(COPY.passageCount(PASSAGES_PER_RULE - 1)).toBe("5");
   });
 
   it("gives every issue a rule, a limit, a next check and a locator", () => {

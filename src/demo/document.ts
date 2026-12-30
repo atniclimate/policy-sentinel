@@ -8,7 +8,12 @@ import { LINK_NOTICES } from "./link-labels.ts";
 import { groupInText, labelNamesTarget } from "./links.ts";
 import type { ChainRow, ChainSection } from "./links.ts";
 import bundledIssues from "../../config/issues.v1.json";
-import { entryById, entryByLabel, provisionsFor } from "./issues.ts";
+import {
+  entryById,
+  entryByLabel,
+  FEW_SECTIONS,
+  provisionsFor,
+} from "./issues.ts";
 import type { IssueFile } from "./issues.ts";
 import { localDay } from "./follow";
 import type { FollowCheck, Followed } from "./follow";
@@ -57,7 +62,7 @@ export interface DocModel {
 }
 
 /** Why an opened record's in-text section has no rows: a chain copy key (demo/api.ts inTextGap). */
-export type InTextGap = "inTextNotKept" | "inTextNotRead";
+export type InTextGap = "inTextNotKept" | "inTextNotRead" | "inTextNoText";
 
 /** One cited entry as an export carries it. */
 export type DocEntry = ReturnType<typeof reportEntries>[number] & {
@@ -121,7 +126,7 @@ function chainBlocks(
 ): DocBlock[] {
   const F = CH.facts;
   const out: DocBlock[] = [{ kind: "h3", text: CH.title }];
-  if (!rows.length && !inTextGap)
+  if (!rows.length && (!inTextGap || inTextGap === "inTextNoText"))
     out.push({
       kind: "small",
       text: statedNotKept ? CH.statedNotKept : CH.noneStated,
@@ -228,32 +233,53 @@ export function issueLines(label: string, table: IssueFile = ISSUES): string[] {
           .join("; ")}.`,
       ]
     : [];
+  if (entry.reviewerRole === "pending") lines.push(E.pending);
   const sections =
     entry.kind === "measure"
       ? entry.provisions.map((provision) => ({ measure: entry, provision }))
       : provisionsFor(table, entry.id);
-  for (const { measure, provision } of sections) {
-    const issue = entryById(table, provision.issue);
+  if (sections.some(({ provision }) => provision.reviewerRole))
+    lines.push(E.pendingSections);
+  // One bill can list dozens of sections under one issue: past a few, one line.
+  const groups = new Map<string, typeof sections>();
+  for (const item of sections) {
+    const { issue, bill, version, basis, url, readOn } = item.provision;
+    const key = JSON.stringify([issue, bill, version, basis, url, readOn]);
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  for (const group of groups.values()) {
+    const { measure, provision: first } = group[0]!;
+    const issue = entryById(table, first.issue);
+    const name = issue?.label ?? first.issue;
     const bill =
-      measure.identifiers.find((id) => id.id === provision.bill)?.label ??
-      provision.bill;
-    const basis =
-      provision.basis === "cites"
-        ? E.cites(
-            (provision.cites ?? [])
-              .map(
-                (id) =>
-                  (issue?.kind === "issue" &&
-                    issue.restsOn.find((r) => r.id === id)?.label) ||
-                  id,
-              )
-              .join(", "),
-            provision.readOn,
-          )
-        : E.listed(provision.reviewedOn, provision.readOn);
-    lines.push(
-      `${issue?.label ?? provision.issue}: ${E.section(bill, provision.version, provision.section)} ${provision.heading} (${provision.url}). ${basis}`,
-    );
+      measure.identifiers.find((id) => id.id === first.bill)?.label ??
+      first.bill;
+    if (first.basis === "cites" && group.length > FEW_SECTIONS) {
+      const numbers = group.map((g) => g.provision.section).join(", ");
+      lines.push(
+        `${name}: ${E.sections(bill, first.version, numbers)} (${first.url}). ${E.eachCites(first.readOn)}`,
+      );
+      continue;
+    }
+    for (const { provision } of group) {
+      const basis =
+        provision.basis === "cites"
+          ? E.cites(
+              (provision.cites ?? [])
+                .map(
+                  (id) =>
+                    (issue?.kind === "issue" &&
+                      issue.restsOn.find((r) => r.id === id)?.label) ||
+                    id,
+                )
+                .join(", "),
+              provision.readOn,
+            )
+          : E.listed(provision.reviewedOn, provision.readOn);
+      lines.push(
+        `${name}: ${E.section(bill, provision.version, provision.section)} ${provision.heading} (${provision.url}). ${basis}`,
+      );
+    }
   }
   return lines;
 }

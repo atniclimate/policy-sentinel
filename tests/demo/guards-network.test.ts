@@ -33,18 +33,24 @@ const REVIEWED_LINK_OUT = [
   "apps.leg.wa.gov",
   "atnitribes.org",
   "bills.legmt.gov",
+  // Focus page links (config/focus.v1.json), read on 2026-12-30: courts, federal
+  // agencies, and the statements it lists. Links only; never searched or fetched.
+  "cdn.ca9.uscourts.gov",
   "courts.alaska.gov",
   "courts.ca.gov",
   "courts.mt.gov",
   "docs.google.com",
   "github.com",
   "isc.idaho.gov",
+  // A copy of one federal district court opinion, for the focus page.
+  "law.justia.com",
   "leg.wa.gov",
   "legislature.idaho.gov",
   "leginfo.legislature.ca.gov",
   "ltgov.alaska.gov",
   "mca.legmt.gov",
   "narf.org",
+  "nepa.gov",
   "nvcourts.gov",
   "open.gsa.gov",
   // An advocacy hub, not an official source: the context link of the example
@@ -52,9 +58,13 @@ const REVIEWED_LINK_OUT = [
   "protect106.org",
   "sos.oregon.gov",
   "supreme.courts.ca.gov",
+  // The Library of Congress copy of U.S. Reports.
+  "tile.loc.gov",
   "uscode.house.gov",
+  "www.achp.gov",
   "www.akleg.gov",
   "www.ca9.uscourts.gov",
+  "www.cafc.uscourts.gov",
   "www.congress.gov",
   "www.courtlistener.com",
   "www.courts.oregon.gov",
@@ -71,6 +81,7 @@ const REVIEWED_LINK_OUT = [
   "www.grants.gov",
   "www.leg.state.nv.us",
   "www.narf.org",
+  "www.nathpo.org",
   "www.ncai.org",
   "www.oregonlegislature.gov",
   "www.reginfo.gov",
@@ -78,6 +89,7 @@ const REVIEWED_LINK_OUT = [
   "www.supremecourt.gov",
   "www.uscourts.gov",
   "www.w3.org",
+  "www.whitehouse.gov",
   "www.wawd.uscourts.gov",
 ];
 
@@ -94,6 +106,7 @@ function files(dir: string): string[] {
 
 /** Reviewed tables the page bundles and links out from. */
 const BUNDLED = [
+  "config/focus.v1.json",
   "config/issues.v1.json",
   "config/law-aliases.v1.json",
   "config/plain-phrases.v1.json",

@@ -78,7 +78,7 @@ describe("results families", () => {
 });
 
 describe("document pane side panels", () => {
-  it("renders the panels in list order after the document, only while one is open", () => {
+  it("shows the resting list with nothing open, and with one open a lead panel above the passages and the rest below", () => {
     const props = {
       cited: {},
       marks: {},
@@ -86,7 +86,14 @@ describe("document pane side panels", () => {
       paneRef: createRef<HTMLElement>(),
       onIncludeAll: vi.fn(),
       onMark: vi.fn(),
+      onClose: vi.fn(),
+      resting: <p class="resting">The list of issues</p>,
       panels: [
+        {
+          id: "lead",
+          lead: true as const,
+          render: () => <p class="side">lead</p>,
+        },
         {
           id: "first",
           render: (opened: { citation: DemoCitation }) => (
@@ -100,6 +107,7 @@ describe("document pane side panels", () => {
       <DocumentPane selected={null} {...props} />,
     );
     expect(container.querySelector(".side")).toBeNull();
+    expect(container.querySelector(".resting")).not.toBeNull();
     rerender(
       <DocumentPane
         selected={{ citation: citation(), state: "unread", message: "Unread" }}
@@ -109,9 +117,16 @@ describe("document pane side panels", () => {
     const detail = container.querySelector(".detail")!;
     expect(
       [...detail.querySelectorAll(".side")].map((item) => item.textContent),
-    ).toEqual(["first Example Water Policy", "second"]);
-    expect(detail.firstElementChild).toHaveClass("policy-title");
-    expect(detail.lastElementChild).toHaveTextContent("second");
+    ).toEqual(["lead", "first Example Water Policy", "second"]);
+    expect(container.querySelector(".resting")).toBeNull();
+    // The way back to the list, then the document's name.
+    const back = detail.querySelector("button")!;
+    expect(back).toHaveTextContent(COPY.backToIssues);
+    expect(
+      back.compareDocumentPosition(detail.querySelector(".policy-title")!),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    fireEvent.click(back);
+    expect(props.onClose).toHaveBeenCalledOnce();
   });
 });
 
