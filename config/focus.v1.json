@@ -101,6 +101,110 @@
           "readOn": "2026-12-30"
         },
         {
+          "id": "constitution",
+          "kind": "law",
+          "label": "Constitution of the United States, Article VI",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-71",
+          "kind": "law",
+          "label": "25 U.S.C. 71, Future treaties with Indian tribes",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/25/71?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "medicine-creek",
+          "kind": "law",
+          "label": "Treaty of Medicine Creek, 10 Stat. 1132 (1854)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/STATUTE-10/pdf/STATUTE-10-Pg1132.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "winans",
+          "kind": "court",
+          "label": "United States v. Winans, 198 U.S. 371 (1905)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep198/usrep198371/usrep198371.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "fishing-vessel",
+          "kind": "court",
+          "label": "Washington v. Washington State Commercial Passenger Fishing Vessel Association, 443 U.S. 658 (1979)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep443/usrep443658/usrep443658.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "lone-wolf",
+          "kind": "court",
+          "label": "Lone Wolf v. Hitchcock, 187 U.S. 553 (1903)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep187/usrep187553/usrep187553.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "patchak",
+          "kind": "court",
+          "label": "Patchak v. Zinke, 583 U.S. 244 (2018)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-583/pdf/USREPORTS-583-244.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "seven-county",
+          "kind": "court",
+          "label": "Seven County Infrastructure Coalition v. Eagle County, 605 U.S. 168 (2025)",
+          "publisher": "Supreme Court of the United States",
+          "url": "https://www.supremecourt.gov/opinions/24pdf/605us1r34_b8cf.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "winters",
+          "kind": "court",
+          "label": "Winters v. United States, 207 U.S. 564 (1908)",
+          "publisher": "Library of Congress",
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep207/usrep207564/usrep207564.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "pud-no-1",
+          "kind": "court",
+          "label": "PUD No. 1 of Jefferson County v. Washington Department of Ecology, 511 U.S. 700 (1994)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-511/pdf/USREPORTS-511-700.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "lyng",
+          "kind": "court",
+          "label": "Lyng v. Northwest Indian Cemetery Protective Association, 485 U.S. 439 (1988)",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/content/pkg/USREPORTS-485/pdf/USREPORTS-485-439.pdf",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-2000bb-1",
+          "kind": "law",
+          "label": "42 U.S.C. 2000bb-1, Religious Freedom Restoration Act",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/42/2000bb-1?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
+          "id": "usc-302706",
+          "kind": "law",
+          "label": "54 U.S.C. 302706, Eligibility for inclusion on National Register",
+          "publisher": "GovInfo",
+          "url": "https://www.govinfo.gov/link/uscode/54/302706?link-type=html",
+          "readOn": "2026-12-30"
+        },
+        {
           "id": "achp",
           "kind": "agency",
           "label": "BAAJA and Section 106, December 16, 2026",
@@ -184,8 +288,50 @@
               "note": "\"This Act\" is NEPA. Subparagraph (B) excepts review brought by the Tribe the resources are held for, and review of reasonably foreseeable effects outside the trust resources."
             },
             {
+              "source": "patchak",
+              "where": "Supreme Court, 2018, opinion of four Justices (583 U.S. at 254)",
+              "quote": "Congress generally does not infringe the judicial power when it strips jurisdiction because, with limited exceptions, a congressional grant of jurisdiction is a prerequisite to the exercise of judicial power.",
+              "note": "The law at issue ended suits about one Interior Department decision. Two more Justices agreed with the result on another ground, and three dissented."
+            },
+            {
+              "source": "constitution",
+              "where": "The Constitution on treaties, Article VI, clause 2",
+              "quote": "all Treaties made, or which shall be made, under the Authority of the United States, shall be the supreme Law of the Land",
+              "note": "The clause names treaties beside the Constitution and the laws of the United States."
+            },
+            {
+              "source": "usc-71",
+              "where": "Federal law on treaties since 1871, 25 U.S.C. 71",
+              "quote": "no obligation of any treaty lawfully made and ratified with any such Indian nation or tribe prior to March 3, 1871, shall be hereby invalidated or impaired.",
+              "note": "The first half of the same sentence ended the making of new treaties with Tribes."
+            },
+            {
+              "source": "medicine-creek",
+              "where": "An 1854 treaty on fishing, Article III (10 Stat. at 1133)",
+              "quote": "The right of taking fish, at all usual and accustomed grounds and stations, is further secured to said Indians, in common with all citizens of the Territory",
+              "note": "Signed December 26, 1854. The Supreme Court quoted this article in its 1979 fishing vessel decision, below, and said the other treaties in that case use identical or almost identical words."
+            },
+            {
+              "source": "winans",
+              "where": "Supreme Court, 1905 (198 U.S. at 381)",
+              "quote": "the treaty was not a grant of rights to the Indians, but a grant of rights from them",
+              "note": "The sentence ends \"a reservation of those not granted.\" The case was about fishing at usual and accustomed places."
+            },
+            {
+              "source": "fishing-vessel",
+              "where": "Supreme Court, 1979 (443 U.S. at 685)",
+              "quote": "a right, secured by treaty, to take a fair share of the available fish.",
+              "note": "The sentence begins \"Both sides have\", meaning treaty fishermen and other citizens. The Court also said the treaty share may be reduced if Tribal needs can be met with less."
+            },
+            {
+              "source": "lone-wolf",
+              "where": "Supreme Court, 1903 (187 U.S. at 565)",
+              "quote": "Plenary authority over the tribal relations of the Indians has been exercised by Congress from the beginning, and the power has always been deemed a political one, not subject to be controlled by the judicial department of the government.",
+              "note": "The Court upheld a law that departed from a treaty's consent requirement. In 1980 the Court said this case's presumption that Congress acts in good faith \"has little to commend it\" for claims that treaty-protected property was taken (448 U.S. at 414-415)."
+            },
+            {
               "source": "dion",
-              "where": "476 U.S. at 740",
+              "where": "Supreme Court, 1986 (476 U.S. at 740)",
               "quote": "essential is clear evidence that Congress actually considered the conflict between its intended action on the one hand and Indian treaty rights on the other, and chose to resolve that conflict by abrogating the treaty.",
               "note": "The Court preferred an explicit statement by Congress but did not always require one. It held that the Eagle Protection Act had abrogated the treaty right to hunt eagles that was at issue."
             },
@@ -204,6 +350,7 @@
           ],
           "questions": [
             "Does the Act or its record show clear evidence that Congress considered a conflict with a treaty right?",
+            "Section 1401(c) is the only place the Act says \"treaty\". What would a court make of its silence elsewhere?",
             "Section 1110 defines a claim by reference to NEPA. How would a court treat a claim that rests on a treaty or the trust responsibility, alone or beside a NEPA claim?",
             "How far does the reasoning in the culverts case reach: to federal approvals, or to foods and resources other than fish?"
           ],
@@ -222,7 +369,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "issues": ["tribal-treaties", "off-reservation-treaty-fishing"]
         },
         {
           "id": "nepa-and-the-courts",
@@ -270,6 +418,18 @@
               "where": "Section 1110, adding NEPA section 111(c)(6)(B)",
               "quote": "The activity that is the subject of an authorization remanded under paragraph (5)(A) may, notwithstanding that remand, be carried out",
               "note": "The agency has up to 180 days to act on the remand."
+            },
+            {
+              "source": "act",
+              "where": "Section 1110, adding NEPA section 111(d)",
+              "quote": "a court shall afford substantial deference to the agency relating to the scope and contents of an environmental document.",
+              "note": "Applies when a court reviews whether an authorization complies with NEPA. The next row shows similar words from a 2025 decision."
+            },
+            {
+              "source": "seven-county",
+              "where": "Supreme Court, 2025 (605 U.S. at 192)",
+              "quote": "In conducting that review, courts should afford substantial deference to the agency as to the scope and contents of the EIS.",
+              "note": "An EIS is an environmental impact statement. The Court said it must address the environmental effects of the project at hand and need not address the effects of separate projects."
             },
             {
               "source": "dcpl",
@@ -378,6 +538,12 @@
               "note": "Such a program is not considered consistent with the law. Reviews come at least every 2 years, and a corrective action period comes before funding is suspended. Paragraph (6) keeps the agency's duty to consult under section 302706(b)."
             },
             {
+              "source": "usc-302706",
+              "where": "The duty to consult in paragraph (6) above, 54 U.S.C. 302706(b)",
+              "quote": "a Federal agency shall consult with any Indian tribe or Native Hawaiian organization that attaches religious and cultural significance to property described in subsection (a).",
+              "note": "Subsection (a) covers property of traditional religious and cultural importance to a Tribe or Native Hawaiian organization."
+            },
+            {
               "source": "achp",
               "where": "On conflicts between 36 CFR Part 800 and the Act",
               "quote": "In those instances, agencies should follow the statute rather than the regulations.",
@@ -432,6 +598,18 @@
               "note": "A search of the enrolled text of BAAJA found neither this law's name nor its citation."
             },
             {
+              "source": "lyng",
+              "where": "Supreme Court, 1988 (485 U.S. at 448)",
+              "quote": "The Free Exercise Clause simply cannot be understood to require the Government to conduct its own internal affairs in ways that comport with the religious beliefs of particular citizens.",
+              "note": "The Court was quoting an earlier case. The dispute was over a road and timber harvest in an area used for religious practice. The Court also held that 42 U.S.C. 1996, above, creates no enforceable legal right that could support the injunction in that case (453-455)."
+            },
+            {
+              "source": "usc-2000bb-1",
+              "where": "Religious Freedom Restoration Act, 42 U.S.C. 2000bb-1(a)",
+              "quote": "Government shall not substantially burden a person's exercise of religion even if the burden results from a rule of general applicability, except as provided in subsection (b).",
+              "note": "Subsection (b) allows a burden that is the least restrictive means of furthering a compelling governmental interest. In 2024 the Ninth Circuit applied the limits in Lyng, above, to a claim under this law about federal land (101 F.4th 1036, en banc)."
+            },
+            {
               "source": "usc-3001",
               "where": "Definitions",
               "note": "A search of the enrolled text of BAAJA found neither this law's name nor its citation."
@@ -478,12 +656,25 @@
               "source": "epa-401",
               "where": "Final rule, 40 CFR Part 121, docket EPA-HQ-OW-2025-2929",
               "quote": "This final rule is effective on February 2, 2027."
+            },
+            {
+              "source": "pud-no-1",
+              "where": "Supreme Court, 1994, on section 401(d) (511 U.S. at 712)",
+              "quote": "Although §401(d) authorizes the State to place restrictions on the activity as a whole, that authority is not unbounded.",
+              "note": "Section 1202 now limits a certification to ensuring compliance with water quality requirements. The Court relied in part on deference to EPA's reading, an approach it set aside in 2024 (603 U.S. 369)."
+            },
+            {
+              "source": "winters",
+              "where": "Supreme Court, 1908 (207 U.S. at 577)",
+              "quote": "The power of the Government to reserve the waters and exempt them from appropriation under the state laws is not denied, and could not be.",
+              "note": "The Court held that an agreement setting aside a reservation also reserved water from a river for it."
             }
           ],
           "questions": [
             "For a Tribe treated as a State: do current certification procedures meet the new evidence standard and time limits?",
             "How do section 1202 and the EPA rule fit together, and which controls where they differ?",
-            "For waters certified by a State or by EPA: how and when can a Tribe raise effects on its resources?"
+            "For waters certified by a State or by EPA: how and when can a Tribe raise effects on its resources?",
+            "Section 1204 treats effects on less than 2 acres of navigable waters as minimal. How would that apply near places where a treaty secures fishing?"
           ],
           "issues": [
             "section-401-water-quality-certification",
