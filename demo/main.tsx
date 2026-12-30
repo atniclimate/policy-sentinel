@@ -1,4 +1,4 @@
-import { Fragment, render } from "preact";
+import { render, type ComponentChildren } from "preact";
 import type { RefObject } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import MANIFEST_JSON from "../docs/demo-data/manifest.json";
@@ -132,13 +132,20 @@ import bundledFocus from "../config/focus.v1.json";
 import bundledIssues from "../config/issues.v1.json";
 import {
   entryById,
+  FEW_SECTIONS,
   entryByLabel,
   entrySearches,
   issuesIn,
   provisionsFor,
 } from "../src/demo/issues";
 import type { IssueFile, Provision, TableEntry } from "../src/demo/issues";
-import { issuesInText, issuesSharedByRows } from "../src/demo/issue-match";
+import {
+  issuesInSearch,
+  issuesInText,
+  issuesNamed,
+  issuesNamedByRows,
+  issuesSharedByRows,
+} from "../src/demo/issue-match";
 import { holdsTribeName } from "../src/demo/name-search";
 import { maskProtectedSpans } from "../src/demo/nation-mask";
 import NCAI_VAULT from "../src/demo/ncai-2026.vault.json";
@@ -170,6 +177,9 @@ import { AuthorityCitations } from "./app/AuthorityCitations";
 import type { GrantsDetailState } from "./app/AuthorityCitations";
 import { DocumentPane } from "./app/DocumentPane";
 import type { DocumentPanel, Selected } from "./app/DocumentPane";
+import { CitedIssues, ListedIssues } from "./app/IssueList";
+import { IssuePicker } from "./app/IssuePicker";
+import type { IssueItem } from "./app/IssueList";
 import { LinkedRecordsPanel } from "./app/LinkedRecordsPanel";
 import type {
   ChainExpansion,
@@ -293,6 +303,7 @@ const PANEL_PANE: Readonly<Record<ModePanel, Pane | null>> = {
   cited: "report",
   following: "report",
   sources: "search",
+  "issue-list": "search",
   "committee-library": null,
 };
 
@@ -425,6 +436,10 @@ const BILL_ENTRIES = ISSUES.entries.filter((e) => e.kind === "measure");
 
 /** The hand-written focus pages (config/focus.v1.json), bundled with the page. */
 const FOCUSES = bundledFocus as unknown as FocusFile;
+
+/** A bill's acronym where the table lists one, else its label. */
+const shortName = (entry: TableEntry) =>
+  entry.names.find(({ name }) => /^[A-Z0-9]+$/.test(name))?.name ?? entry.label;
 
 /** The identifiers an entry rests on (an issue) or is numbered by (a bill). */
 const entryIdentifiers = (entry: TableEntry) =>
@@ -605,6 +620,8 @@ export function App() {
   } | null>(null);
   const [vocabulary, setVocabulary] = useState<readonly VocabularyFile[]>([]);
   const [mode, setMode] = useState<Mode>(startMode);
+  /** Entry ids chosen in By Issue, latest first: held in memory only, never stored or put in the address. */
+  const [chosenIssues, setChosenIssues] = useState<readonly string[]>([]);
   /** The focus page last opened. It stays named above the results of a search run from it. */
   const [focus, setFocus] = useState<Focus | null>(startFocus);
   const [focusShown, setFocusShown] = useState(focus !== null);
@@ -615,6 +632,8 @@ export function App() {
   const [tribalEligibility, setTribalEligibility] = useState(false);
   /** D-186, D-188: the Federal Register field the typed search narrows to; federal scope only. */
   const [narrowing, setNarrowing] = useState<Narrow | null>(null);
+  /** The citation a chosen reading names when it sends no search, so there is no plan to hold it. */
+  const [stated, setStated] = useState<string | null>(null);
   /** The row Find related started from, so Results can name it. */
   const [record, setRecord] = useState<DemoCitation | null>(null);
   const [found, setFound] = useState<Found | null>(null);
@@ -994,6 +1013,25 @@ export function App() {
   /** The opened record's Cited and Linked Records, then a Grants.gov opportunity's authority citations. */
   const documentPanels: readonly DocumentPanel[] = [
     {
+      id: "cited-issues",
+      lead: true,
+      // Only the opened document's own citations (D-164) and title (D-203),
+      // never a hopped record's. Text not read, or a saved copy that kept no citations, has
+      // nothing to compare, so the block is left out rather than saying none.
+      render: (view) =>
+        view.policy?.chain ? (
+          <CitedIssues
+            hits={issuesInText(ISSUES, view.policy.chain)}
+            named={issuesNamed(ISSUES, [view.citation.title])}
+            // A note with no notice says rows were cut or withheld (validation.ts).
+            partly={view.policy.chain.some(
+              (row) => row.kind === "note" && row.notice === null,
+            )}
+            body={listedEntry}
+          />
+        ) : null,
+    },
+    {
       id: "chain",
       render: (view) => {
         const key = selectedKey.current;
@@ -1008,8 +1046,6 @@ export function App() {
               ...(hopped?.rows ?? []),
             ]}
             notices={hopped?.notices ?? []}
-            // Only the opened document's own citations (D-164), never a hopped record's.
-            issues={issuesInText(ISSUES, view.policy?.chain ?? [])}
             inTextGap={inTextGap(view.citation.sourceId, view.policy)}
             statedNotKept={!!(key && report.cited[key]?.statedNotKept)}
             expansions={
@@ -1083,6 +1119,19 @@ export function App() {
       }),
     [sources, found],
   );
+  /** What the search and its loaded results share with the table; not redone on each keystroke. */
+  const compared = useMemo(() => {
+    const from = found?.plan.seed;
+    const typed = from?.kind === "typed" ? from.query : stated;
+    const listed = found?.rows ?? [];
+    return {
+      typed,
+      inSearch: typed ? issuesInSearch(ISSUES, typed) : [],
+      nameInSearch: typed ? issuesNamed(ISSUES, [typed]) : [],
+      shared: issuesSharedByRows(ISSUES, listed),
+      titled: issuesNamedByRows(ISSUES, listed),
+    };
+  }, [found, stated]);
   /** Where search words go, naming the official services the catalog has enabled. */
   const wordsSent = privacy.searchWordsSent(
     sources.filter((item) => item.status === "live").map((item) => item.label),
@@ -1117,6 +1166,7 @@ export function App() {
     detailSequence.current += 1;
     selectedKey.current = null;
     setSelected(null);
+    if (detailRef.current) detailRef.current.scrollTop = 0;
   }
 
   /** A change of scope or sources drops the pending search and its results. */
@@ -1128,6 +1178,7 @@ export function App() {
     foundRef.current = null;
     searchRequest.current.sequence += 1;
     setFound(null);
+    setStated(null);
     setMessage("");
     setLinkOut(null);
     setQueryError("");
@@ -1188,9 +1239,69 @@ export function App() {
     topOfResults();
   }
 
+  /** Results in front, unless the report is; on a wide layout Issues stays beside it. */
+  const showResults = () =>
+    setPane((current) => (current === "report" ? current : "results"));
+
+  /** The third column's list of issues, with any open document closed. */
+  function showIssueList() {
+    clearSelection();
+    openIssuesPane();
+  }
+
+  /** Chosen in By Issue: shown at the top of the third column, over any open document. */
+  function chooseIssue(entry: TableEntry, on: boolean) {
+    setChosenIssues((current) => {
+      const others = current.filter((id) => id !== entry.id);
+      return on ? [entry.id, ...others] : others;
+    });
+    if (on) clearSelection();
+  }
+
+  /** Which bill sections are listed with an issue: "BAAJA sections 2301, 2302". */
+  const sectionsNote = (entry: TableEntry) => {
+    if (entry.kind !== "issue") return "";
+    const listed = provisionsFor(ISSUES, entry.id);
+    const sections = [...new Set(listed.map(({ measure }) => measure))]
+      .map((measure) => {
+        const numbers = listed
+          .filter((item) => item.measure === measure)
+          .map((item) => item.provision.section);
+        return COPY.picker.sections(
+          shortName(measure),
+          numbers.length,
+          numbers.length > FEW_SECTIONS ? "" : numbers.join(", "),
+        );
+      })
+      .join("; ");
+    const draft = entry.reviewerRole === "pending" ? COPY.example.draft : "";
+    return [draft, sections].filter(Boolean).join(". ");
+  };
+
+  /** Issues in front with focus; a document already open keeps the reader's place. */
+  function openIssuesPane() {
+    const stay = selectedKey.current !== null;
+    setPane("issues");
+    requestAnimationFrame(() => {
+      if (!mounted.current) return;
+      if (stay) detailRef.current?.focus();
+      else topOfIssues();
+    });
+  }
+
+  /** Focus alone scrolls neither the column nor, on a narrow layout, the page. */
+  function topOfIssues() {
+    if (!detailRef.current) return;
+    detailRef.current.scrollTop = 0;
+    detailRef.current.focus();
+    const heading = document.getElementById("detail-h");
+    if (!wide && typeof heading?.scrollIntoView === "function")
+      heading.scrollIntoView({ block: "start" });
+  }
+
   /** Brings Results forward; on a narrow layout it also takes focus. */
   function bringResults(sequence: number) {
-    setPane((current) => (current === "search" ? "results" : current));
+    showResults();
     if (!wide)
       requestAnimationFrame(() => {
         if (!mounted.current || sequence !== searchRequest.current.sequence)
@@ -1498,6 +1609,7 @@ export function App() {
    */
   async function openIndexHop(reading: RouteReading) {
     resetSearch();
+    setStated(reading.identifier);
     const sequence = searchRequest.current.sequence;
     const cite = findCitations(reading.label).find(
       (c) => c.kind === "usc" || c.kind === "cfr",
@@ -1624,8 +1736,10 @@ export function App() {
   function sayReading(
     text: string,
     link: { label: string; url: string } | null,
+    identifier: string | null = null,
   ) {
     resetSearch();
+    setStated(identifier);
     setMessage(text);
     setLinkOut(link);
     bringResults(searchRequest.current.sequence);
@@ -1651,6 +1765,7 @@ export function App() {
       return sayReading(
         `${reading.label}: ${ROUTER.linkOutNote}.`,
         (state && COPY.stateHandoffs[state]) || null,
+        reading.identifier,
       );
     }
     const search = readingSearch(reading);
@@ -1660,6 +1775,7 @@ export function App() {
           ? COURTS.courtNotCovered
           : `${reading.label}: ${ROUTER.notCoveredNote}.`,
         null,
+        reading.identifier,
       );
     // Only the Federal Register takes the date range and the type filter
     // here; an executive order lookup takes neither (T1.2, D-177).
@@ -1802,7 +1918,11 @@ export function App() {
       return entry
         ? [
             {
-              label: `${COPY.example.searchIssue}: ${entry.label}`,
+              label: `${COPY.example.searchIssue}: ${entry.label}${
+                entry.reviewerRole === "pending"
+                  ? ` (${COPY.example.draft})`
+                  : ""
+              }`,
               ready: issueReady(entry),
               run: () => tryIssue(entry),
             },
@@ -1889,7 +2009,7 @@ export function App() {
 
   /** Brings one lane's outcome into view and gives it focus, on any layout. */
   function revealLane(plan: Plan, lane: Lane) {
-    setPane((current) => (current === "search" ? "results" : current));
+    showResults();
     requestAnimationFrame(() => {
       const row = document.getElementById(`lane-${plan.lanes.indexOf(lane)}`);
       if (typeof row?.scrollIntoView === "function")
@@ -2081,7 +2201,7 @@ export function App() {
     return promise;
   }
 
-  async function showIssues(
+  async function openDocument(
     citation: DemoCitation,
     alternates: readonly DemoCitation[] = [],
   ) {
@@ -2097,8 +2217,7 @@ export function App() {
     setPane("issues");
     if (citation.sourceId === "grants") void readGrants(citation, key);
     requestAnimationFrame(() => {
-      if (mounted.current && sequence === detailSequence.current)
-        detailRef.current?.focus();
+      if (mounted.current && sequence === detailSequence.current) topOfIssues();
     });
     if (snapshot) {
       setSelected({
@@ -2589,13 +2708,6 @@ export function App() {
     (check) => check.state === "checking",
   );
   const actorsDone = ACTOR_FIELDS.filter((field) => actors[field].trim());
-  const paneCount: Record<Pane, number | null> = {
-    search: null,
-    results: found ? found.rows.length : null,
-    issues: null,
-    report: citedEntries.length,
-  };
-
   const alsoListed = (title: string, alternates: readonly DemoCitation[]) =>
     alternates.length > 0 && (
       <div class="also">
@@ -2660,6 +2772,12 @@ export function App() {
     return narrow ? <p class="help">{COPY.narrowedTo(narrow)}</p> : null;
   };
 
+  const eligibilityNote = (plan: Plan) =>
+    plan.eligibility &&
+    plan.lanes.some((lane) => lane.sourceId === "grants") && (
+      <p class="help">{COPY.grants.submittedFilter}</p>
+    );
+
   /** The submitted dates and how loaded rows are ordered. */
   const criteriaNotes = (plan: Plan) => (
     <>
@@ -2668,13 +2786,70 @@ export function App() {
           ? COPY.submittedDates(plan.dateFrom, plan.dateTo!)
           : COPY.noDateRange}
       </p>
-      {plan.eligibility &&
-        plan.lanes.some((lane) => lane.sourceId === "grants") && (
-          <p class="help">{COPY.grants.submittedFilter}</p>
-        )}
+      {eligibilityNote(plan)}
       <p class="help">{COPY.loadedOrder}</p>
     </>
   );
+
+  /**
+   * The one plain word match every row of a typed search shares, so it is said
+   * once above them. Null when rows differ, or when a name search, a lookup or
+   * a narrowing listed one: each of those keeps its own words on the row.
+   */
+  const sharedReason = (value: Found): Reason | null => {
+    const { plan, rows: listed } = value;
+    if (
+      plan.seed.kind !== "typed" ||
+      plan.lanes.length !== 1 ||
+      plan.lanes[0].sourceId === "congress" ||
+      listed.length < 2
+    )
+      return null;
+    const plain = listed.every(
+      ({ reasons: [reason, ...others] }) =>
+        others.length === 0 &&
+        !reason.name &&
+        !reason.match &&
+        !reason.lookup &&
+        !reason.narrow,
+    );
+    return plain ? listed[0].reasons[0] : null;
+  };
+
+  /** A typed search as it ran: how it was read, the filters set, and why its rows are listed. */
+  const typedNotes = (value: Found) => {
+    const { plan } = value;
+    const seed = plan.seed.kind === "typed" ? plan.seed : null;
+    const narrow = planNarrow(plan);
+    const reason = sharedReason(value);
+    return (
+      <>
+        <ul class="meta">
+          {seed && (seed.query !== "" || !narrow) && (
+            <li>{seed.reading ?? ROUTER.searchedAsWords}</li>
+          )}
+          {plan.documentType && (
+            <li>{COPY.submittedType(COPY.docTypes[plan.documentType])}</li>
+          )}
+          {plan.dateFrom && (
+            <li>{COPY.submittedDates(plan.dateFrom, plan.dateTo!)}</li>
+          )}
+        </ul>
+        {narrowNote(plan)}
+        {eligibilityNote(plan)}
+        {reason && (
+          <p class="help">
+            <strong>{COPY.whyShownLabel}</strong>{" "}
+            {COPY.whySaidOnce(reason.terms, where(reason))}
+          </p>
+        )}
+        <details>
+          <summary>{COPY.aboutList}</summary>
+          <p class="help">{COPY.loadedOrder}</p>
+        </details>
+      </>
+    );
+  };
 
   /** A link that opens an official page in a new tab. */
   const officialLink = (url: string, label: string) => (
@@ -2703,6 +2878,16 @@ export function App() {
     );
   };
 
+  /** Sections under one name, closed, with their number: one bill can list dozens. */
+  const provisionList = (name: string, rows: readonly ComponentChildren[]) => (
+    <details>
+      <summary>
+        {name} ({COPY.example.sectionCount(rows.length)})
+      </summary>
+      <ul class="help">{rows}</ul>
+    </details>
+  );
+
   /** The way into each focus page. */
   const focusStart = () => (
     <div class="zone">
@@ -2720,32 +2905,141 @@ export function App() {
     </div>
   );
 
-  /** The Results header for an issue or bill: what it rests on, its names, its sections. */
-  const issueHeader = (label: string) => {
+  /** The Results header for an issue or bill: its name and caution, and the rest one press away. */
+  const issueHeader = (plan: Plan, label: string) => {
     const entry = entryByLabel(ISSUES, label);
-    if (!entry)
-      return (
-        <>
-          <p>
-            <strong>{COPY.example.loadedFor}</strong> {label}
-          </p>
-          <p class="help">{COPY.example.loadedCaveat}</p>
-        </>
-      );
-    const ids = entryIdentifiers(entry);
-    const sections =
-      entry.kind === "issue" ? provisionsFor(ISSUES, entry.id) : [];
     return (
       <>
         <p>
           <strong>
-            {entry.kind === "issue"
-              ? COPY.example.loadedFor
-              : COPY.example.loadedForBill}
+            {entry?.kind === "measure"
+              ? COPY.example.loadedForBill
+              : COPY.example.loadedFor}
           </strong>{" "}
-          {entry.label}
+          {label}
         </p>
         <p class="help">{COPY.example.loadedCaveat}</p>
+        {entry?.reviewerRole === "pending" && (
+          <p class="help">{COPY.example.pending}</p>
+        )}
+        <details>
+          <summary>{COPY.example.about}</summary>
+          <div class="issue-body">
+            {entry && entryFacts(entry, true)}
+            {criteriaNotes(plan)}
+          </div>
+        </details>
+      </>
+    );
+  };
+
+  /** An entry in the third column: the one control that sends its searches, then its facts. */
+  const listedEntry = (entry: TableEntry, place: string) => {
+    const ready = issueReady(entry);
+    const offId = `issue-off-${place}-${entry.id}`;
+    const page = FOCUSES.focuses.find((item) => item.measure === entry.id);
+    const search =
+      entry.kind === "issue"
+        ? COPY.example.searchIssue
+        : COPY.example.searchBill;
+    return (
+      <>
+        <p class="actions">
+          <button
+            type="button"
+            class="btn"
+            aria-label={COPY.named(search, entry.label)}
+            aria-describedby={ready ? "issue-help" : offId}
+            aria-disabled={!ready}
+            onClick={() => {
+              if (!ready) return;
+              tryIssue(entry);
+              // The pressed button can leave with the list; Results takes focus.
+              topOfResults();
+            }}
+          >
+            {search}
+          </button>
+          {page && (
+            <button type="button" class="btn" onClick={() => openFocus(page)}>
+              {FOCUS.open(page.shortTitle)}
+            </button>
+          )}
+        </p>
+        {!ready && (
+          <p id={offId} class="help">
+            {COPY.example.off}
+          </p>
+        )}
+        {entryFacts(entry, false)}
+      </>
+    );
+  };
+
+  /**
+   * What the table records for an entry: its citations, names and sections.
+   * `chips` adds a search beside each issue or bill it names; the third column
+   * leaves them out, since each of those is an entry in the same list.
+   */
+  const entryFacts = (entry: TableEntry, chips: boolean) => {
+    // Under the results heading, or under an entry's list heading in the column.
+    const H = chips ? "h3" : "h4";
+    const ids = entryIdentifiers(entry);
+    const oneDay =
+      ids.length > 1 && ids.every((id) => id.readOn === ids[0]!.readOn);
+    const sections =
+      entry.kind === "issue" ? provisionsFor(ISSUES, entry.id) : [];
+    return (
+      <>
+        {!chips && entry.reviewerRole === "pending" && (
+          <p class="help">{COPY.example.pending}</p>
+        )}
+        {sections.length > 0 && (
+          <>
+            <H>{COPY.example.withSections}</H>
+            <p class="help">{COPY.example.withSectionsHelp}</p>
+            {sections.some((s) => s.provision.reviewerRole) && (
+              <p class="help">{COPY.example.pendingSections}</p>
+            )}
+            {!chips &&
+              [...new Set(sections.map((s) => s.measure))].map((measure) => (
+                <p class="help" key={measure.id}>
+                  {measure.label}:{" "}
+                  {measure.identifiers.map((id) => id.label).join(", ")}.
+                </p>
+              ))}
+            {sections.length > FEW_SECTIONS ? (
+              provisionList(
+                COPY.example.allSections,
+                sections.map(({ measure, provision }) =>
+                  provisionRow(provision, measure, entry),
+                ),
+              )
+            ) : (
+              <ul class="help">
+                {sections.map(({ measure, provision }) =>
+                  provisionRow(provision, measure, entry),
+                )}
+              </ul>
+            )}
+            {chips && (
+              <ul class="chips">
+                {[...new Set(sections.map((s) => s.measure))].map((measure) => (
+                  <li key={measure.id}>
+                    <button
+                      type="button"
+                      class="chip"
+                      aria-disabled={!issueReady(measure)}
+                      onClick={() => tryIssue(measure)}
+                    >
+                      {COPY.example.searchBill}: {measure.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
         {ids.length > 0 && (
           <p class="help">
             {entry.kind === "issue"
@@ -2754,11 +3048,11 @@ export function App() {
             {ids.map((id, index) => (
               <span key={id.id}>
                 {index > 0 && ", "}
-                {officialLink(id.url, id.label)} ({COPY.example.read(id.readOn)}
-                )
+                {officialLink(id.url, id.label)}
+                {!oneDay && ` (${COPY.example.read(id.readOn)})`}
               </span>
             ))}
-            .
+            {oneDay && ` (${COPY.example.allRead(ids[0]!.readOn)})`}.
           </p>
         )}
         {entry.names.length > 0 && (
@@ -2783,56 +3077,35 @@ export function App() {
         )}
         {entry.kind === "measure" && entry.provisions.length > 0 && (
           <>
-            <h3>{COPY.example.inBill}</h3>
+            <H>{COPY.example.inBill}</H>
             <p class="help">{COPY.example.inBillHelp}</p>
+            {entry.provisions.some((p) => p.reviewerRole) && (
+              <p class="help">{COPY.example.pendingSections}</p>
+            )}
             {issuesIn(ISSUES, entry).map((issue) => (
               <div key={issue.id}>
-                <p>
-                  <strong>{issue.label}</strong>
-                </p>
-                <ul class="help">
-                  {entry.provisions
+                {provisionList(
+                  issue.label,
+                  entry.provisions
                     .filter((p) => p.issue === issue.id)
-                    .map((p) => provisionRow(p, entry, issue))}
-                </ul>
-                <ul class="chips">
-                  <li>
-                    <button
-                      type="button"
-                      class="chip"
-                      aria-disabled={!issueReady(issue)}
-                      onClick={() => tryIssue(issue)}
-                    >
-                      {COPY.example.searchIssue}: {issue.label}
-                    </button>
-                  </li>
-                </ul>
+                    .map((p) => provisionRow(p, entry, issue)),
+                )}
+                {chips && (
+                  <ul class="chips">
+                    <li>
+                      <button
+                        type="button"
+                        class="chip"
+                        aria-disabled={!issueReady(issue)}
+                        onClick={() => tryIssue(issue)}
+                      >
+                        {COPY.example.searchIssue}: {issue.label}
+                      </button>
+                    </li>
+                  </ul>
+                )}
               </div>
             ))}
-          </>
-        )}
-        {sections.length > 0 && (
-          <>
-            <h3>{COPY.example.withSections}</h3>
-            <ul class="help">
-              {sections.map(({ measure, provision }) =>
-                provisionRow(provision, measure, entry),
-              )}
-            </ul>
-            <ul class="chips">
-              {[...new Set(sections.map((s) => s.measure))].map((measure) => (
-                <li key={measure.id}>
-                  <button
-                    type="button"
-                    class="chip"
-                    aria-disabled={!issueReady(measure)}
-                    onClick={() => tryIssue(measure)}
-                  >
-                    {COPY.example.searchBill}: {measure.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
           </>
         )}
       </>
@@ -2840,51 +3113,97 @@ export function App() {
   };
 
   /**
-   * Issues that share an identifier with the listed rows (D-164): matched by
-   * identifier only, never by words. The entry being run is not repeated.
+   * Listed entries whose citation (D-164) or name (D-203) is in the search or
+   * in a listed row. Issues first, then bills.
    */
-  const sharedIssues = (rows: readonly DiscoveryRow[], seed: Seed) => {
-    const shared = issuesSharedByRows(
-      ISSUES,
-      rows,
-      seed.kind === "example" ? seed.label : undefined,
+  const matchedIssues = (): {
+    items: readonly IssueItem[];
+    notes: readonly string[];
+  } => {
+    const from = found?.plan.seed;
+    const { typed, inSearch, nameInSearch, shared, titled } = compared;
+    const items = [...ISSUE_ENTRIES, ...BILL_ENTRIES].flatMap(
+      (entry): IssueItem[] => {
+        const searched = [
+          ...inSearch
+            .filter((hit) => hit.entry === entry)
+            .flatMap((hit) => hit.matches.map((m) => m.identifier.label)),
+          ...nameInSearch
+            .filter((hit) => hit.entry === entry)
+            .map((hit) => hit.name),
+        ];
+        const why = [
+          ...(searched.length ? [COPY.namedInSearch(searched.join(", "))] : []),
+          ...shared.hits
+            .filter((hit) => hit.entry === entry)
+            .flatMap((hit) =>
+              hit.matches.map((m) =>
+                COPY.example.sharedRow(m.identifier.label, m.count),
+              ),
+            ),
+          ...titled
+            .filter((hit) => hit.entry === entry)
+            .map((hit) => COPY.namedInTitles(hit.name, hit.count)),
+        ];
+        return why.length ? [{ entry, why: why.join("; ") }] : [];
+      },
     );
-    const { hits } = shared;
     // Safeguard 1: any protected span in the typed words keeps the caution
     // here, wider than the name-search rule (an Island name, a treaty title).
     const named =
       shared.named ||
-      (seed.kind === "typed" &&
-        maskProtectedSpans(seed.query).spans.length > 0);
-    if (!hits.length) return null;
-    return (
-      <div class="zone shared-issues">
-        <h3>{COPY.example.shared}</h3>
-        <p class="help">{COPY.example.sharedHelp}</p>
-        {named && <p class="help">{COPY.example.sharedNameCaution}</p>}
-        <ul class="chips">
-          {hits.map((hit) => (
-            <li key={hit.entry.id}>
-              <button
-                type="button"
-                class="chip"
-                aria-disabled={!issueReady(hit.entry)}
-                onClick={() => tryIssue(hit.entry)}
-              >
-                {hit.entry.label}
-              </button>{" "}
-              <span class="help">
-                {hit.matches
-                  .map((m) =>
-                    COPY.example.sharedRow(m.identifier.label, m.count),
-                  )
-                  .join("; ")}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
+      (typed !== null && maskProtectedSpans(typed).spans.length > 0);
+    if (items.length)
+      return {
+        items,
+        notes: [
+          COPY.matchedHelp,
+          ...(named ? [COPY.example.sharedNameCaution] : []),
+          ...(anyFailed() ? [COPY.matchedPartly] : []),
+        ],
+      };
+    // An issue's own searches say nothing about which other issues came up.
+    if (
+      !found ||
+      from?.kind === "example" ||
+      found.searches.some((item) => item.state === "loading")
+    )
+      return { items, notes: [] };
+    const byNameOnly =
+      found.rows.length > 0 &&
+      found.rows.every((row) => row.reasons.every((reason) => reason.name));
+    return {
+      items,
+      notes: [
+        byNameOnly
+          ? COPY.matchedNames
+          : COPY.matchedNone(from?.kind === "typed"),
+        ...(anyFailed() ? [COPY.matchedPartly] : []),
+      ],
+    };
+  };
+  const anyFailed = () =>
+    found?.searches.some((item) => item.state === "unavailable") ?? false;
+  const matched = matchedIssues();
+  /** The matches Results names: not the entry whose own searches these are. */
+  const alsoListedHere = matched.items.filter(
+    ({ entry }) =>
+      !(
+        found?.plan.seed.kind === "example" &&
+        found.plan.seed.label === entry.label
+      ),
+  );
+
+  const paneCount: Record<Pane, number | null> = {
+    search: null,
+    results: found ? found.rows.length : null,
+    // Never a zero, which would read as nothing here to look at, and none
+    // while a document covers the list it counts.
+    issues: selected
+      ? null
+      : (mode === "issues" ? chosenIssues.length : 0) + matched.items.length ||
+        null,
+    report: citedEntries.length,
   };
 
   /**
@@ -2928,8 +3247,6 @@ export function App() {
     });
     if (from.kind === "draft")
       clauses.push(COPY.whyDraft(from.id, reasons.length));
-    if (from.kind === "example")
-      clauses.push(COPY.whyExample(from.label, reasons.length));
     if (from.kind === "record")
       clauses.push(
         COPY.whyRecord(labelOf(from.sourceId), from.identifier, reasons.length),
@@ -2941,9 +3258,51 @@ export function App() {
     );
   };
 
+  /** Load more for one lane, or why there is none. A typed search of one source shows it below its rows. */
+  const lanePaging = (plan: Plan, lane: Lane, item: LaneSearch) => {
+    const continuation = item.response?.continuation;
+    return (
+      <>
+        {item.pageError && (
+          <p class="notice">{COPY.pageFailureDetail(item.pageError)}</p>
+        )}
+        {(continuation?.kind === "more" || item.pagingStarted) && (
+          <button
+            type="button"
+            class="btn"
+            aria-disabled={
+              Boolean(item.loadingMore) || continuation?.kind !== "more"
+            }
+            onClick={() => void loadMore(lane.id)}
+          >
+            {COPY.loadMore(outcomeName(plan, lane))}
+          </button>
+        )}
+        {continuation?.kind === "stopped" &&
+          continuation.reason !== "not_applicable" && (
+            <p class="help">
+              {continuation.reason === "cap"
+                ? COPY.pageCap(listingCap(lane.sourceId))
+                : continuation.reason === "unknown"
+                  ? COPY.continuationUnknown
+                  : COPY.noMoreResults}{" "}
+              <a
+                href={COPY.officialSearch[lane.sourceId]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {COPY.continueOfficial}
+              </a>
+            </p>
+          )}
+      </>
+    );
+  };
+  const pagingBelow = (plan: Plan) =>
+    plan.seed.kind === "typed" && plan.lanes.length === 1;
+
   const laneOutcome = (plan: Plan, lane: Lane, item: LaneSearch) => {
     const label = outcomeName(plan, lane);
-    const continuation = item.response?.continuation;
     const draft = isSuggested(plan.seed);
     // A draft's topic meets a checked Congress.gov; the reader typed no reference.
     const reason =
@@ -3008,38 +3367,7 @@ export function App() {
             {COPY.searchThisToo}
           </button>
         )}
-        {item.pageError && (
-          <p class="notice">{COPY.pageFailureDetail(item.pageError)}</p>
-        )}
-        {(continuation?.kind === "more" || item.pagingStarted) && (
-          <button
-            type="button"
-            class="btn"
-            aria-disabled={
-              Boolean(item.loadingMore) || continuation?.kind !== "more"
-            }
-            onClick={() => void loadMore(lane.id)}
-          >
-            {COPY.loadMore(label)}
-          </button>
-        )}
-        {continuation?.kind === "stopped" &&
-          continuation.reason !== "not_applicable" && (
-            <p class="help">
-              {continuation.reason === "cap"
-                ? COPY.pageCap(listingCap(lane.sourceId))
-                : continuation.reason === "unknown"
-                  ? COPY.continuationUnknown
-                  : COPY.noMoreResults}{" "}
-              <a
-                href={COPY.officialSearch[lane.sourceId]}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {COPY.continueOfficial}
-              </a>
-            </p>
-          )}
+        {!pagingBelow(plan) && lanePaging(plan, lane, item)}
       </li>
     );
   };
@@ -3067,6 +3395,8 @@ export function App() {
     );
   };
 
+  const saidOnce = found !== null && sharedReason(found) !== null;
+
   /** A court opinion row (T1.5): Follow case only for a GovInfo package with its court. */
   const caseRow = (row: DiscoveryRow, nested: boolean) => (
     <CaseRow
@@ -3080,7 +3410,7 @@ export function App() {
       )}
       onFollow={(c, packageId) => follow(c, "case", packageId)}
       actions={citeButton(row)}
-      why={seed && whyShown(row.reasons, seed)}
+      why={seed && !saidOnce ? whyShown(row.reasons, seed) : undefined}
     />
   );
 
@@ -3129,17 +3459,8 @@ export function App() {
           <li>{c.kind}</li>
           <li>{c.date ?? COPY.dateNotStated}</li>
         </ul>
-        <SourceSummary citation={c} source={labelOf(c.sourceId)} />
-        {/* Congress.gov sends its latest action here, metadata rather than a summary; the D-068 guard still applies. */}
-        {c.sourceId === "congress" && c.summary && (
-          <p class="help">
-            {hasPersonalPattern(c.summary)
-              ? COPY.latestActionWithheld(labelOf(c.sourceId))
-              : c.summary}
-          </p>
-        )}
         {c.commentsCloseOn ? (
-          <p class="help">
+          <p class="closing">
             {COPY.commentsClose(c.commentsCloseOn, labelOf(c.sourceId))}
           </p>
         ) : c.commentsCloseWithheld ? (
@@ -3152,8 +3473,17 @@ export function App() {
           )
         )}
         {c.applicationsCloseOn && (
-          <p class="help">
+          <p class="closing">
             {COPY.applicationsClose(c.applicationsCloseOn, labelOf(c.sourceId))}
+          </p>
+        )}
+        <SourceSummary citation={c} source={labelOf(c.sourceId)} />
+        {/* Congress.gov sends its latest action here, metadata rather than a summary; the D-068 guard still applies. */}
+        {c.sourceId === "congress" && c.summary && (
+          <p class="help">
+            {hasPersonalPattern(c.summary)
+              ? COPY.latestActionWithheld(labelOf(c.sourceId))
+              : c.summary}
           </p>
         )}
         {c.listedEligibility && (
@@ -3177,55 +3507,8 @@ export function App() {
             ))}
           </ul>
         )}
-        {(c.rins ?? []).some((rin) => unifiedAgendaUrl(rin)) && (
-          <ul class="meta">
-            {(c.rins ?? []).map((rin) => {
-              const href = unifiedAgendaUrl(rin);
-              return (
-                href && (
-                  <li key={rin}>
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      {COPY.unifiedAgenda(rin)}
-                    </a>
-                  </li>
-                )
-              );
-            })}
-          </ul>
-        )}
-        {followable.length > 0 && (
-          <p class="actions">
-            {followable.map(([kind, value]) => {
-              const on = follows.some(
-                (item) => item.id === followId(c.sourceId, kind, value),
-              );
-              const F = COPY.follow;
-              const label =
-                kind === "document"
-                  ? on
-                    ? F.followingDocument
-                    : F.followDocument
-                  : `${on ? F.following : F.follow} ${F.kinds[kind]}`;
-              return (
-                <button
-                  type="button"
-                  class="btn"
-                  key={kind + value}
-                  aria-disabled={on}
-                  aria-label={COPY.named(
-                    label,
-                    kind === "document" ? c.title : value,
-                  )}
-                  onClick={() => follow(c, kind, value)}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </p>
-        )}
         {alsoListed(c.title, alternates)}
-        {seed && (
+        {seed && !saidOnce && (
           <p class="help">
             <strong>{COPY.whyShownLabel}</strong> {whyShown(row.reasons, seed)}
           </p>
@@ -3234,22 +3517,16 @@ export function App() {
           <button
             type="button"
             class="btn"
-            aria-label={COPY.showIssuesFor(c.title)}
-            onClick={() => void showIssues(c, alternates)}
+            aria-label={
+              c.textAvailable
+                ? COPY.showPassagesFor(c.title)
+                : COPY.showRecordFor(c.title)
+            }
+            onClick={() => void openDocument(c, alternates)}
           >
-            {COPY.showIssues}
+            {c.textAvailable ? COPY.showPassages : COPY.showRecord}
           </button>
           {citeButton(row)}
-          {canRelate && (
-            <button
-              type="button"
-              class="btn"
-              aria-label={COPY.named(COPY.findRelated, c.title)}
-              onClick={() => findRelated(c)}
-            >
-              {COPY.findRelated}
-            </button>
-          )}
           <a
             href={c.officialUrl}
             aria-label={COPY.openOfficialFor(c.title)}
@@ -3259,6 +3536,72 @@ export function App() {
             {COPY.openOfficial}
           </a>
         </p>
+        {(followable.length > 0 || canRelate) && (
+          <details>
+            <summary aria-label={COPY.named(COPY.followOrRelate, c.title)}>
+              {COPY.followOrRelate}
+            </summary>
+            <p class="actions">
+              {followable.map(([kind, value]) => {
+                const on = follows.some(
+                  (item) => item.id === followId(c.sourceId, kind, value),
+                );
+                const F = COPY.follow;
+                const label =
+                  kind === "document"
+                    ? on
+                      ? F.followingDocument
+                      : F.followDocument
+                    : `${on ? F.following : F.follow} ${F.kinds[kind]}`;
+                return (
+                  <button
+                    type="button"
+                    class="btn"
+                    key={kind + value}
+                    aria-disabled={on}
+                    aria-label={COPY.named(
+                      label,
+                      kind === "document" ? c.title : value,
+                    )}
+                    onClick={() => follow(c, kind, value)}
+                  >
+                    {kind === "document" ? label : `${label}: ${value}`}
+                  </button>
+                );
+              })}
+              {canRelate && (
+                <button
+                  type="button"
+                  class="btn"
+                  aria-label={COPY.named(COPY.findRelated, c.title)}
+                  onClick={() => findRelated(c)}
+                >
+                  {COPY.findRelated}
+                </button>
+              )}
+            </p>
+            {(c.rins ?? []).some((rin) => unifiedAgendaUrl(rin)) && (
+              <ul class="meta">
+                {(c.rins ?? []).map((rin) => {
+                  const href = unifiedAgendaUrl(rin);
+                  return (
+                    href && (
+                      <li key={rin}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {COPY.unifiedAgenda(rin)}
+                        </a>
+                      </li>
+                    )
+                  );
+                })}
+              </ul>
+            )}
+          </details>
+        )}
       </li>
     );
   };
@@ -3291,7 +3634,9 @@ export function App() {
                 key={id}
                 aria-label={COPY.paneChip(COPY.paneLabels[id], paneCount[id])}
                 aria-pressed={front === id}
-                onClick={() => setPane(id)}
+                onClick={() =>
+                  id === "issues" ? openIssuesPane() : setPane(id)
+                }
               >
                 {COPY.paneLabels[id]}
                 {paneCount[id] !== null && (
@@ -3381,7 +3726,9 @@ export function App() {
             aria-labelledby="search-h"
             tabIndex={paneTab}
           >
-            <h2 id="search-h">{COPY.searchLabel}</h2>
+            <h2 id="search-h">
+              {mode === "issues" ? COPY.picker.title : COPY.searchLabel}
+            </h2>
             <p class="live" role="status">
               {sourceMessage}
             </p>
@@ -3410,320 +3757,322 @@ export function App() {
                 }}
               />
             )}
-            <SearchBox
-              value={query}
-              onInput={(value) => {
-                setQuery(value);
-                setQueryError("");
-                // A chosen reading holds only while the box keeps its identifier.
-                if (chosen.current?.identifier !== value.trim())
-                  chosen.current = null;
-              }}
-              input={(field) => (
-                <SearchCombobox
-                  {...field}
-                  vocabulary={vocabulary}
-                  onChoose={(reading) => {
-                    chosen.current = reading;
-                  }}
-                  onNarrow={(narrow) => setNarrowing(narrow)}
-                />
-              )}
-              onSubmit={onSubmit}
-              help={help}
-              error={queryError}
-              blockedBy={blockedBy}
-              blockedNote={blockedNote}
-              off={!usable || samePendingSearch}
-              criteria={
-                <>
-                  <div class="help">
-                    <span role="status">
-                      {narrowing &&
-                        (scope === "state"
-                          ? COPY.narrowingStateScope(narrowing)
-                          : COPY.narrowingSet(narrowing))}
-                    </span>{" "}
-                    {narrowing && (
-                      <button
-                        type="button"
-                        class="btn"
-                        aria-label={COPY.removeNarrowingLabel}
-                        onClick={() => {
-                          setNarrowing(null);
-                          document.getElementById("q")?.focus();
-                        }}
-                      >
-                        {COPY.removeNarrowing}
+            {mode === "issues" ? (
+              <>
+                <IssuePicker
+                  table={ISSUES}
+                  chosen={chosenIssues}
+                  quick={FOCUSES.focuses[0]?.shortTitle}
+                  noteFor={sectionsNote}
+                  onToggle={chooseIssue}
+                  showChosen={
+                    // Always there, so choosing never moves the list.
+                    !wide && (
+                      <button type="button" class="btn" onClick={showIssueList}>
+                        {COPY.picker.showChosen(chosenIssues.length)}
                       </button>
-                    )}
-                  </div>
-                  {scope === "federal" ? (
-                    <fieldset class="date-range">
-                      <legend class="field">{COPY.dateRangeTitle}</legend>
-                      <p id="date-help" class="help">
-                        {COPY.dateRangeHelp}
-                      </p>
-                      <label class="field" for="date-from">
-                        {COPY.dateFrom}
-                      </label>
-                      <input
-                        id="date-from"
-                        type="date"
-                        value={dateFrom}
-                        aria-describedby={
-                          dateError ? "date-help date-error" : "date-help"
-                        }
-                        aria-invalid={dateError ? "true" : undefined}
-                        onInput={(event) => {
-                          setDateFrom((event.target as HTMLInputElement).value);
-                          setDateError("");
-                        }}
-                      />
-                      <label class="field" for="date-to">
-                        {COPY.dateTo}
-                      </label>
-                      <input
-                        id="date-to"
-                        type="date"
-                        value={dateTo}
-                        aria-describedby={
-                          dateError ? "date-help date-error" : "date-help"
-                        }
-                        aria-invalid={dateError ? "true" : undefined}
-                        onInput={(event) => {
-                          setDateTo((event.target as HTMLInputElement).value);
-                          setDateError("");
-                        }}
-                      />
-                      {dateError && (
-                        <p id="date-error" class="notice" role="alert">
-                          {dateError}
-                        </p>
-                      )}
-                    </fieldset>
-                  ) : (
-                    <p class="help">{COPY.stateDateHelp}</p>
-                  )}
-                  {scope === "federal" && (
-                    <>
-                      <label class="field" for="doc-type">
-                        {COPY.docTypeLabel}
-                      </label>
-                      <select
-                        id="doc-type"
-                        value={docType}
-                        aria-describedby="doc-type-help"
-                        onChange={(e) =>
-                          setDocType(
-                            (e.target as HTMLSelectElement).value as
-                              DemoDocumentType | "",
-                          )
-                        }
-                      >
-                        <option value="">{COPY.docTypeAny}</option>
-                        {Object.entries(COPY.docTypes).map(([value, label]) => (
-                          <option key={value} value={value}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                      <p id="doc-type-help" class="help">
-                        {COPY.docTypeHelp}
-                      </p>
-                      <label class="check" for="grants-eligibility">
-                        <input
-                          id="grants-eligibility"
-                          type="checkbox"
-                          checked={tribalEligibility}
-                          aria-describedby="grants-eligibility-help"
-                          onChange={(e) =>
-                            setTribalEligibility(
-                              (e.target as HTMLInputElement).checked,
-                            )
-                          }
-                        />
-                        {COPY.grants.filterLabel}
-                      </label>
-                      <p id="grants-eligibility-help" class="help">
-                        {COPY.grants.filterHelp} {COPY.grants.limit}
-                      </p>
-                    </>
-                  )}
-                </>
-              }
-            >
-              <div class="chips" role="group" aria-label={COPY.scopeLabel}>
-                {(["federal", "state"] as const).map((id) => (
-                  <button
-                    type="button"
-                    class="chip"
-                    key={id}
-                    aria-pressed={scope === id}
-                    onClick={() => changeScope(id)}
-                  >
-                    {id === "federal" ? COPY.scopeFederal : COPY.scopeState}
-                  </button>
-                ))}
-              </div>
-              <SourcesPanel
-                scope={scope}
-                federal={federal}
-                states={states}
-                checked={checked}
-                stateId={stateId}
-                onToggle={toggleSource}
-                onState={(id) => {
-                  resetSearch();
-                  setStateId(id);
-                }}
-                rows={rows}
-              />
-            </SearchBox>
-            <p class="help">{wordsSent}</p>
-            {scope === "state" && COPY.stateHandoffs[stateId] && (
-              <div class="zone">
-                <a
-                  href={COPY.stateHandoffs[stateId].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {COPY.stateHandoffs[stateId].label}
-                </a>
-                <p class="help">{COPY.stateHandoffHelp}</p>
-              </div>
-            )}
-            {!wide && focusStart()}
-            <div class="zone">
-              <h3 class="eyebrow">{COPY.examplesLabel}</h3>
-              <ul class="chips">
-                {EXAMPLES.map((ex) => (
-                  <li key={ex.label}>
-                    <button
-                      type="button"
-                      class="chip"
-                      aria-disabled={exampleTargets(ex.source).length === 0}
-                      aria-describedby={
-                        exampleTargets(ex.source).length === 0
-                          ? "examples-off"
-                          : undefined
-                      }
-                      onClick={() => tryExample(ex.source, ex.query)}
-                    >
-                      {ex.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {EXAMPLES.some(
-                (ex) => exampleTargets(ex.source).length === 0,
-              ) && (
-                <p id="examples-off" class="help">
-                  {COPY.ncai.sourceOff}
-                </p>
-              )}
-            </div>
-            {ISSUES.entries.length > 0 && (
-              <div class="zone">
-                {(
-                  [
-                    ["issues-h", COPY.example.heading, ISSUE_ENTRIES],
-                    ["bills-h", COPY.example.billsHeading, BILL_ENTRIES],
-                  ] as const
-                ).map(
-                  ([hid, heading, entries]) =>
-                    entries.length > 0 && (
-                      <Fragment key={hid}>
-                        <h3 class="eyebrow" id={hid}>
-                          {heading}
-                        </h3>
-                        <ul class="chips" aria-labelledby={hid}>
-                          {entries.map((entry) => (
-                            <li key={entry.id}>
-                              <button
-                                type="button"
-                                class="chip"
-                                aria-disabled={!issueReady(entry)}
-                                aria-describedby={
-                                  issueReady(entry) ? "issue-help" : "issue-off"
-                                }
-                                onClick={() => tryIssue(entry)}
-                              >
-                                {entry.label}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      </Fragment>
-                    ),
-                )}
-                {ISSUES.entries.some((entry) => !issueReady(entry)) && (
-                  <p id="issue-off" class="help">
-                    {COPY.example.off}
-                  </p>
-                )}
-                <p id="issue-help" class="help">
-                  {COPY.example.help}
-                </p>
-              </div>
-            )}
-            {drafts && (
-              <div class="zone">
-                <label class="field" for="ncai-area">
-                  {COPY.ncai.areaLabel}
-                </label>
-                <select
-                  id="ncai-area"
-                  value={areaKey}
-                  aria-describedby="ncai-area-help"
-                  onChange={(e) =>
-                    setAreaKey((e.target as HTMLSelectElement).value)
+                    )
                   }
-                >
-                  <option value="">{COPY.ncai.areaNone}</option>
-                  {areas.map((area, index) => (
-                    <option key={index} value={String(index)}>
-                      {areaName(area)}
-                    </option>
-                  ))}
-                </select>
-                <p id="ncai-area-help" class="help">
-                  {COPY.ncai.areaHelp}
-                </p>
-                {areaKey !== "" && (
-                  <ul class="chips">
-                    {areaPlan(areas[Number(areaKey)]).map((preset) => (
-                      <li key={preset.query}>
+                />
+                <p class="help">{wordsSent}</p>
+                {!wide && focusStart()}
+              </>
+            ) : (
+              <>
+                <SearchBox
+                  value={query}
+                  onInput={(value) => {
+                    setQuery(value);
+                    setQueryError("");
+                    // A chosen reading holds only while the box keeps its identifier.
+                    if (chosen.current?.identifier !== value.trim())
+                      chosen.current = null;
+                  }}
+                  input={(field) => (
+                    <SearchCombobox
+                      {...field}
+                      vocabulary={vocabulary}
+                      onChoose={(reading) => {
+                        chosen.current = reading;
+                      }}
+                      onNarrow={(narrow) => setNarrowing(narrow)}
+                    />
+                  )}
+                  onSubmit={onSubmit}
+                  help={help}
+                  error={queryError}
+                  blockedBy={blockedBy}
+                  blockedNote={blockedNote}
+                  off={!usable || samePendingSearch}
+                  scope={
+                    <div
+                      class="chips"
+                      role="group"
+                      aria-label={COPY.scopeLabel}
+                    >
+                      {(["federal", "state"] as const).map((id) => (
                         <button
                           type="button"
                           class="chip"
-                          aria-disabled={
-                            presetTargets(preset.source).length === 0
-                          }
+                          key={id}
+                          aria-pressed={scope === id}
+                          onClick={() => changeScope(id)}
+                        >
+                          {id === "federal"
+                            ? COPY.scopeFederal
+                            : COPY.scopeState}
+                        </button>
+                      ))}
+                    </div>
+                  }
+                  criteria={
+                    <>
+                      <div class="help">
+                        <span role="status">
+                          {narrowing &&
+                            (scope === "state"
+                              ? COPY.narrowingStateScope(narrowing)
+                              : COPY.narrowingSet(narrowing))}
+                        </span>{" "}
+                        {narrowing && (
+                          <button
+                            type="button"
+                            class="btn"
+                            aria-label={COPY.removeNarrowingLabel}
+                            onClick={() => {
+                              setNarrowing(null);
+                              document.getElementById("q")?.focus();
+                            }}
+                          >
+                            {COPY.removeNarrowing}
+                          </button>
+                        )}
+                      </div>
+                      {scope === "federal" ? (
+                        <fieldset class="date-range">
+                          <legend class="field">{COPY.dateRangeTitle}</legend>
+                          <p id="date-help" class="help">
+                            {COPY.dateRangeHelp}
+                          </p>
+                          <label class="field" for="date-from">
+                            {COPY.dateFrom}
+                          </label>
+                          <input
+                            id="date-from"
+                            type="date"
+                            value={dateFrom}
+                            aria-describedby={
+                              dateError ? "date-help date-error" : "date-help"
+                            }
+                            aria-invalid={dateError ? "true" : undefined}
+                            onInput={(event) => {
+                              setDateFrom(
+                                (event.target as HTMLInputElement).value,
+                              );
+                              setDateError("");
+                            }}
+                          />
+                          <label class="field" for="date-to">
+                            {COPY.dateTo}
+                          </label>
+                          <input
+                            id="date-to"
+                            type="date"
+                            value={dateTo}
+                            aria-describedby={
+                              dateError ? "date-help date-error" : "date-help"
+                            }
+                            aria-invalid={dateError ? "true" : undefined}
+                            onInput={(event) => {
+                              setDateTo(
+                                (event.target as HTMLInputElement).value,
+                              );
+                              setDateError("");
+                            }}
+                          />
+                          {dateError && (
+                            <p id="date-error" class="notice" role="alert">
+                              {dateError}
+                            </p>
+                          )}
+                        </fieldset>
+                      ) : (
+                        <p class="help">{COPY.stateDateHelp}</p>
+                      )}
+                      {scope === "federal" && (
+                        <>
+                          <label class="field" for="doc-type">
+                            {COPY.docTypeLabel}
+                          </label>
+                          <select
+                            id="doc-type"
+                            value={docType}
+                            aria-describedby="doc-type-help"
+                            onChange={(e) =>
+                              setDocType(
+                                (e.target as HTMLSelectElement).value as
+                                  DemoDocumentType | "",
+                              )
+                            }
+                          >
+                            <option value="">{COPY.docTypeAny}</option>
+                            {Object.entries(COPY.docTypes).map(
+                              ([value, label]) => (
+                                <option key={value} value={value}>
+                                  {label}
+                                </option>
+                              ),
+                            )}
+                          </select>
+                          <p id="doc-type-help" class="help">
+                            {COPY.docTypeHelp}
+                          </p>
+                          <label class="check" for="grants-eligibility">
+                            <input
+                              id="grants-eligibility"
+                              type="checkbox"
+                              checked={tribalEligibility}
+                              aria-describedby="grants-eligibility-help"
+                              onChange={(e) =>
+                                setTribalEligibility(
+                                  (e.target as HTMLInputElement).checked,
+                                )
+                              }
+                            />
+                            {COPY.grants.filterLabel}
+                          </label>
+                          <p id="grants-eligibility-help" class="help">
+                            {COPY.grants.filterHelp} {COPY.grants.limit}
+                          </p>
+                        </>
+                      )}
+                    </>
+                  }
+                >
+                  <SourcesPanel
+                    scope={scope}
+                    federal={federal}
+                    states={states}
+                    checked={checked}
+                    stateId={stateId}
+                    onToggle={toggleSource}
+                    onState={(id) => {
+                      resetSearch();
+                      setStateId(id);
+                    }}
+                    rows={rows}
+                  />
+                </SearchBox>
+                <p class="help">{wordsSent}</p>
+                {scope === "state" && COPY.stateHandoffs[stateId] && (
+                  <div class="zone">
+                    <a
+                      href={COPY.stateHandoffs[stateId].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {COPY.stateHandoffs[stateId].label}
+                    </a>
+                    <p class="help">{COPY.stateHandoffHelp}</p>
+                  </div>
+                )}
+                {!wide && focusStart()}
+                <div class="zone">
+                  <h3 class="eyebrow">{COPY.examplesLabel}</h3>
+                  <ul class="chips">
+                    {EXAMPLES.map((ex) => (
+                      <li key={ex.label}>
+                        <button
+                          type="button"
+                          class="chip"
+                          aria-disabled={exampleTargets(ex.source).length === 0}
                           aria-describedby={
-                            presetTargets(preset.source).length === 0
-                              ? "ncai-area-off"
+                            exampleTargets(ex.source).length === 0
+                              ? "examples-off"
                               : undefined
                           }
-                          onClick={() =>
-                            tryArea(areas[Number(areaKey)], preset)
-                          }
+                          onClick={() => tryExample(ex.source, ex.query)}
                         >
-                          {preset.query}
+                          {ex.label}
                         </button>
                       </li>
                     ))}
                   </ul>
-                )}
-                {areaKey !== "" &&
-                  areaPlan(areas[Number(areaKey)]).some(
-                    (preset) => presetTargets(preset.source).length === 0,
+                  {EXAMPLES.some(
+                    (ex) => exampleTargets(ex.source).length === 0,
                   ) && (
-                    <p id="ncai-area-off" class="help">
+                    <p id="examples-off" class="help">
                       {COPY.ncai.sourceOff}
                     </p>
                   )}
-              </div>
+                </div>
+                {!wide && (
+                  <div class="zone">
+                    <h3 class="eyebrow">{COPY.example.heading}</h3>
+                    <button type="button" class="chip" onClick={showIssueList}>
+                      {COPY.openList}
+                    </button>
+                  </div>
+                )}
+                {drafts && (
+                  <div class="zone">
+                    <label class="field" for="ncai-area">
+                      {COPY.ncai.areaLabel}
+                    </label>
+                    <select
+                      id="ncai-area"
+                      value={areaKey}
+                      aria-describedby="ncai-area-help"
+                      onChange={(e) =>
+                        setAreaKey((e.target as HTMLSelectElement).value)
+                      }
+                    >
+                      <option value="">{COPY.ncai.areaNone}</option>
+                      {areas.map((area, index) => (
+                        <option key={index} value={String(index)}>
+                          {areaName(area)}
+                        </option>
+                      ))}
+                    </select>
+                    <p id="ncai-area-help" class="help">
+                      {COPY.ncai.areaHelp}
+                    </p>
+                    {areaKey !== "" && (
+                      <ul class="chips">
+                        {areaPlan(areas[Number(areaKey)]).map((preset) => (
+                          <li key={preset.query}>
+                            <button
+                              type="button"
+                              class="chip"
+                              aria-disabled={
+                                presetTargets(preset.source).length === 0
+                              }
+                              aria-describedby={
+                                presetTargets(preset.source).length === 0
+                                  ? "ncai-area-off"
+                                  : undefined
+                              }
+                              onClick={() =>
+                                tryArea(areas[Number(areaKey)], preset)
+                              }
+                            >
+                              {preset.query}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {areaKey !== "" &&
+                      areaPlan(areas[Number(areaKey)]).some(
+                        (preset) => presetTargets(preset.source).length === 0,
+                      ) && (
+                        <p id="ncai-area-off" class="help">
+                          {COPY.ncai.sourceOff}
+                        </p>
+                      )}
+                  </div>
+                )}
+              </>
             )}
           </section>
 
@@ -3778,10 +4127,7 @@ export function App() {
                         </details>
                       </>
                     ) : found.plan.seed.kind === "example" ? (
-                      <>
-                        {issueHeader(found.plan.seed.label)}
-                        {criteriaNotes(found.plan)}
-                      </>
+                      <>{issueHeader(found.plan, found.plan.seed.label)}</>
                     ) : found.plan.seed.kind === "record" ? (
                       <>
                         <p>
@@ -3802,17 +4148,7 @@ export function App() {
                             ? found.plan.seed.query
                             : found.plan.lanes[0]?.query}
                         </p>
-                        {found.plan.seed.kind === "typed" &&
-                          (found.plan.seed.query !== "" ||
-                            !planNarrow(found.plan)) && (
-                            <p class="help">
-                              {found.plan.seed.reading ??
-                                ROUTER.searchedAsWords}
-                            </p>
-                          )}
-                        {typeNote(found.plan)}
-                        {narrowNote(found.plan)}
-                        {criteriaNotes(found.plan)}
+                        {typedNotes(found)}
                       </>
                     )}
                   </div>
@@ -3820,11 +4156,29 @@ export function App() {
                 <div class="live" role="status" aria-live="polite">
                   <p>
                     {found === null && !busy && !message
-                      ? COPY.emptyStart
+                      ? mode === "issues"
+                        ? COPY.picker.emptyResults
+                        : COPY.emptyStart
                       : message}
                     {busy && <span class="cursor" aria-hidden="true" />}
                   </p>
+                  {alsoListedHere.length > 0 && (
+                    <p>
+                      <strong>{COPY.matchedLine}</strong>{" "}
+                      {alsoListedHere
+                        .map(({ entry, why }) => `${entry.label} (${why})`)
+                        .join("; ")}
+                      .
+                      {matched.notes.includes(COPY.example.sharedNameCaution) &&
+                        ` ${COPY.example.sharedNameCaution}`}
+                    </p>
+                  )}
                 </div>
+                {alsoListedHere.length > 0 && (
+                  <button type="button" class="chip" onClick={showIssueList}>
+                    {COPY.showInIssues}
+                  </button>
+                )}
                 {linkOut && (
                   <p>
                     <a
@@ -3836,7 +4190,6 @@ export function App() {
                     </a>
                   </p>
                 )}
-                {found && sharedIssues(found.rows, found.plan.seed)}
                 <ResultsList
                   found={found}
                   sequence={searchRequest.current.sequence}
@@ -3844,6 +4197,15 @@ export function App() {
                   row={resultRow}
                   families={{ cases: caseRow }}
                 />
+                {found && pagingBelow(found.plan) && found.searches[0] && (
+                  <div class="paging">
+                    {lanePaging(
+                      found.plan,
+                      found.plan.lanes[0],
+                      found.searches[0],
+                    )}
+                  </div>
+                )}
                 {grantsAttribution(
                   (found?.rows ?? []).flatMap((row) => [
                     row.citation,
@@ -3863,6 +4225,22 @@ export function App() {
             paneRef={detailRef}
             onIncludeAll={includeAll}
             onMark={setMark}
+            onClose={showIssueList}
+            resting={
+              <ListedIssues
+                matched={matched.items}
+                notes={matched.notes}
+                issues={ISSUE_ENTRIES}
+                measures={BILL_ENTRIES}
+                chosen={
+                  mode === "issues"
+                    ? chosenIssues.flatMap((id) => entryById(ISSUES, id) ?? [])
+                    : null
+                }
+                help={mode === "issues" ? COPY.picker.help : COPY.example.help}
+                body={listedEntry}
+              />
+            }
             panels={documentPanels}
           />
 
@@ -3935,12 +4313,18 @@ export function App() {
                           <button
                             type="button"
                             class="btn"
-                            aria-label={COPY.showIssuesForCited(
-                              entry.citation.title,
-                            )}
-                            onClick={() => void showIssues(entry.citation)}
+                            aria-label={
+                              entry.citation.textAvailable
+                                ? COPY.showPassagesForCited(
+                                    entry.citation.title,
+                                  )
+                                : COPY.showRecordForCited(entry.citation.title)
+                            }
+                            onClick={() => void openDocument(entry.citation)}
                           >
-                            {COPY.showIssues}
+                            {entry.citation.textAvailable
+                              ? COPY.showPassages
+                              : COPY.showRecord}
                           </button>
                           <button
                             type="button"

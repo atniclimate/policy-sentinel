@@ -3,11 +3,16 @@
  * which export template is offered. It never filters by Nation or relevance
  * and never re-runs results. Only the mode is kept in the URL fragment.
  */
-export type Mode = "research" | "grants" | "tracking" | "committee";
+export type Mode = "research" | "grants" | "tracking" | "issues" | "committee";
 export type ExportTemplate = "citations" | "briefing";
 /** Page panels a mode may open by default; demo/main.tsx maps these to its own. */
 export type ModePanel =
-  "document" | "cited" | "following" | "sources" | "committee-library";
+  | "document"
+  | "cited"
+  | "following"
+  | "sources"
+  | "issue-list"
+  | "committee-library";
 
 export const MODE_DEFAULTS: Readonly<
   Record<
@@ -18,6 +23,7 @@ export const MODE_DEFAULTS: Readonly<
   research: { panels: ["document", "cited"], template: "citations" },
   grants: { panels: ["document", "cited"], template: "briefing" },
   tracking: { panels: ["following", "cited"], template: "briefing" },
+  issues: { panels: ["issue-list", "document"], template: "citations" },
   committee: {
     panels: ["committee-library", "document"],
     template: "citations",
@@ -27,8 +33,8 @@ export const MODE_DEFAULTS: Readonly<
 /** Committee libraries only when an approved library exists (N5). */
 export function availableModes(committeeLibrary: boolean): readonly Mode[] {
   return committeeLibrary
-    ? ["research", "grants", "tracking", "committee"]
-    : ["research", "grants", "tracking"];
+    ? ["research", "grants", "tracking", "issues", "committee"]
+    : ["research", "grants", "tracking", "issues"];
 }
 
 /** The mode in a fragment such as "#mode=grants"; anything else is Research. */

@@ -309,7 +309,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "issues": ["nepa-environmental-review"]
         },
         {
           "id": "historic-preservation",
@@ -333,6 +334,24 @@
               "where": "Section 1(l), a separate bill to change that exclusion",
               "quote": "with respect to which a Federal agency does not exercise predominant control and responsibility over the subsequent use of such financial assistance or any adverse effect of the project, activity, or program on a historic property",
               "note": "S. 5848 passed both chambers and was sent to the President on December 18, 2026. Search BAAJA from this page for its latest action."
+            },
+            {
+              "source": "act",
+              "where": "Section 2102(a), adding Federal Power Act section 216A(b)(1), electric grid work in existing rights-of-way",
+              "quote": "Activities to maintain or increase the transmission capacity of the electric grid within a covered area, and any Federal agency action authorizing such activities shall not be considered to be",
+              "note": "The list that follows names a major Federal action for NEPA and an undertaking for 54 U.S.C. 306108. A covered area is an existing right-of-way and the least added area beside it, up to 1/4 mile, needed to meet electrical standards or do the work."
+            },
+            {
+              "source": "act",
+              "where": "Section 2102(b), adding Natural Gas Act section 7(i)(2)(B), pipeline work in existing corridors",
+              "quote": "shall not be considered an undertaking for purposes of section 306108 of title 54, United States Code, if the covered activity remains within a covered area.",
+              "note": "Subparagraph (A) says the same of a major Federal action under NEPA."
+            },
+            {
+              "source": "act",
+              "where": "Section 1204, adding Clean Water Act section 404(e)(5)(A)(iv), reissued nationwide permits",
+              "quote": "no consultation under section 306108 of title 54, United States Code, is required.",
+              "note": "Applies when a nationwide permit is reissued without narrowing or eliminating preconstruction requirements or raising the threshold for them. Clause (ii) says the same of Endangered Species Act section 7(a)(2) consultation."
             },
             {
               "source": "act",
@@ -371,7 +390,7 @@
             "Which current projects have only federal financial assistance, and does another federal permit or approval still bring them into review?",
             "Which signed agreements or program alternatives already set their own steps and timelines?"
           ],
-          "issues": ["section-106"]
+          "issues": ["section-106", "tribal-historic-preservation-offices"]
         },
         {
           "id": "cultural-information",
@@ -466,7 +485,11 @@
             "How do section 1202 and the EPA rule fit together, and which controls where they differ?",
             "For waters certified by a State or by EPA: how and when can a Tribe raise effects on its resources?"
           ],
-          "issues": ["water-quality-standards-fish-consumption"],
+          "issues": [
+            "section-401-water-quality-certification",
+            "treatment-in-a-similar-manner-as-a-state",
+            "water-quality-standards-fish-consumption"
+          ],
           "searches": [
             {
               "label": "Water quality certification rules, 40 CFR Part 121",
@@ -511,6 +534,12 @@
               "where": "Section 1305, amending Endangered Species Act section 7(n)",
               "quote": "in the United States Court of Appeals for the District of Columbia Circuit by filing in such court not later than 150 days after the date on which the opinion is made public",
               "note": "Covers review of opinions the Secretary issues after consultation. Where the NEPA or historic preservation review sections name a court, that court controls."
+            },
+            {
+              "source": "act",
+              "where": "Section 1204, adding Clean Water Act section 404(e)(5)(A)(ii), reissued nationwide permits",
+              "quote": "no consultation with a Federal agency pursuant to section 7(a)(2) of that Act (16 U.S.C. 1536(a)(2)) is required;",
+              "note": "Applies when a nationwide permit is reissued without narrowing or eliminating preconstruction requirements or raising the threshold for them."
             }
           ],
           "questions": [
@@ -530,7 +559,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "issues": ["endangered-species-consultation"]
         },
         {
           "id": "tribal-lands-and-energy",

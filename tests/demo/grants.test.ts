@@ -145,7 +145,7 @@ describe("Grants.gov in the Worker", () => {
     expect(forecast.listedEligibility).toBeUndefined();
     expect(forecast.applicationsCloseOn).toBeUndefined();
     expect(posted.applicationsCloseOn).toBe("2030-10-14");
-    // A forecast's stated date is an estimate, never "Applications close".
+    // A forecast's stated date is an estimate, never a closing date.
     const [dated] = GRANTS_LIVE_ANY.data.oppHits;
     answer({
       ...GRANTS_LIVE_ANY,
@@ -356,7 +356,7 @@ describe("Grants.gov on the page", () => {
     expect(COPY.grants.limit).toMatch(/not a determination for any Nation/);
     expect(COPY.grants.limit).toMatch(/eligibility section at Grants\.gov/);
     expect(COPY.applicationsClose("2026-11-04", "Grants.gov")).toBe(
-      "Applications close 2026-11-04, as stated by Grants.gov.",
+      "Application closing date stated by Grants.gov: 2026-11-04.",
     );
   });
 
@@ -397,7 +397,7 @@ describe("Grants.gov on the page", () => {
     );
     expect(withGrants).toContain(COPY.grants.attribution);
     expect(withGrants).toContain(
-      "Applications close 2026-11-04, as stated by Grants.gov.",
+      "Application closing date stated by Grants.gov: 2026-11-04.",
     );
     expect(withGrants).toContain(
       `${COPY.grants.listedUnder} ${COPY.grants.limit}`,

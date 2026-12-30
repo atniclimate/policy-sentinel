@@ -3,7 +3,10 @@ import { atniReferences, ieeeReference } from "../../src/demo/citations";
 import { COPY } from "../../src/demo/copy";
 import { laneId } from "../../src/demo/discovery";
 import type { Reason } from "../../src/demo/discovery";
-import { buildDocument } from "../../src/demo/document";
+import { buildDocument, issueLines } from "../../src/demo/document";
+import { provisionsFor } from "../../src/demo/issues";
+import type { IssueFile } from "../../src/demo/issues";
+import bundledIssues from "../../config/issues.v1.json";
 import { localDay } from "../../src/demo/follow";
 import type { DocBlock } from "../../src/demo/document";
 import {
@@ -661,7 +664,7 @@ describe("document model shared by the PDF and the print view", () => {
       block.kind === "p" ? [block.text] : [],
     );
     for (const text of [
-      "Comments close 2099-02-01, as stated by Federal Register.",
+      "Comment closing date stated by Federal Register: 2099-02-01.",
       "Federal Register topics: Fisheries; Reporting and recordkeeping requirements",
       "Docket No. 990101-0001",
       "RIN: 0648-AA00",
@@ -671,7 +674,7 @@ describe("document model shared by the PDF and the print view", () => {
     expect(JSON.stringify(build(report))).not.toContain("Docket: Docket No.");
     // A record that states none of them prints none of them.
     const plain = JSON.stringify(build(fixture().report));
-    expect(plain).not.toMatch(/Comments close|topics:|RIN:|CFR part:/);
+    expect(plain).not.toMatch(/closing date|topics:|RIN:|CFR part:/);
   });
 
   it("states the sovereignty and verification facts and uses no dashes for punctuation", () => {
@@ -812,6 +815,13 @@ describe("the chain and Grants.gov authority in the cited document", () => {
       }),
     );
     expect(stated).toContain(chain.inTextNotRead);
+    // A text nobody read is not one that cites nothing, and hides nothing the listing states.
+    const unread = texts(
+      one(frRecord, { chain: [], inTextGap: "inTextNoText" }),
+    );
+    expect(unread).toEqual(
+      expect.arrayContaining([chain.noneStated, chain.inTextNoText]),
+    );
     // A copy saved before its stated fields were kept says so, in the policy and the chain.
     const old = texts(one(frRecord, { chain: [], statedNotKept: true }));
     expect(old.filter((t) => t === chain.statedNotKept)).toHaveLength(2);
@@ -892,3 +902,36 @@ const grantsRow: DemoCitation = {
   },
   versionDate: "2099-01-04",
 };
+
+describe("issue lines in an export", () => {
+  it("say when an entry or a list of sections has not been reviewed", () => {
+    const table = bundledIssues as unknown as IssueFile;
+    const lines = issueLines("NEPA environmental review", {
+      ...table,
+      entries: table.entries.map((e) =>
+        e.id === "nepa-environmental-review"
+          ? { ...e, reviewerRole: "pending" as const }
+          : e,
+      ),
+    });
+    expect(lines).toContain(COPY.example.pending);
+    expect(lines).toContain(COPY.example.pendingSections);
+    // An entry the owner reviewed, with sections still in draft.
+    const reviewed = issueLines("Section 106 consultation");
+    expect(reviewed).not.toContain(COPY.example.pending);
+    expect(reviewed).toContain(COPY.example.pendingSections);
+  });
+
+  it("give many sections under one issue a single line that keeps every number", () => {
+    const table = bundledIssues as unknown as IssueFile;
+    const law = table.entries.find((e) => e.id === "baaja")!;
+    const lines = issueLines(law.label);
+    expect(lines.length).toBeLessThan(20);
+    const nepa = lines.filter((l) =>
+      l.startsWith("NEPA environmental review:"),
+    );
+    expect(nepa).toHaveLength(1);
+    for (const p of provisionsFor(table, "nepa-environmental-review"))
+      expect(nepa[0]).toContain(p.provision.section);
+  });
+});

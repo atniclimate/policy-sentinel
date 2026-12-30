@@ -5,8 +5,178 @@
   "entries": [
     {
       "kind": "issue",
+      "id": "american-indian-religious-freedom",
+      "label": "American Indian religious freedom",
+      "theme": "cultural",
+      "names": [
+        {
+          "name": "American Indian Religious Freedom Act",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/42/1996?link-type=html",
+          "wording": "is popularly known as the American Indian Religious Freedom Act",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "AIRFA",
+          "basis": "official",
+          "statedAt": "https://www.congress.gov/crs_external_products/R/PDF/R48452/R48452.5.pdf",
+          "wording": "The American Indian Religious Freedom Act (AIRFA; codified at 42 U.S.C.",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"American Indian Religious Freedom Act\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"American Indian Religious Freedom Act\")",
+          "label": "Federal bills and resolutions: American Indian Religious Freedom Act",
+          "terms": "American Indian Religious Freedom Act",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"American Indian Religious Freedom Act\")",
+          "label": "Federal court opinions: American Indian Religious Freedom Act",
+          "terms": "American Indian Religious Freedom Act",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 1996",
+          "label": "42 U.S.C. 1996",
+          "url": "https://www.govinfo.gov/link/uscode/42/1996?link-type=html",
+          "stated": "Protection and preservation of traditional religions of Native Americans",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 95-341",
+          "label": "Pub. L. 95-341",
+          "url": "https://www.govinfo.gov/link/uscode/42/1996?link-type=html",
+          "stated": "American Indian Religious Freedom Act",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "archaeological-resources-protection",
+      "label": "Archaeological resources protection",
+      "theme": "cultural",
+      "names": [
+        {
+          "name": "Archaeological Resources Protection Act",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/16/470aa?link-type=html",
+          "wording": "may be cited as the 'Archaeological Resources Protection Act of 1979'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Archeological Resources Protection Act",
+          "basis": "official",
+          "statedAt": "https://www.congress.gov/crs_external_products/R/PDF/R48452/R48452.5.pdf",
+          "wording": "The Archeological Resources Protection Act (ARPA; 16 U.S.C.",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "ARPA",
+          "basis": "official",
+          "statedAt": "https://www.ecfr.gov/current/title-43/section-10.2",
+          "wording": "ARPA means the Archaeological Resources Protection Act of 1979",
+          "findOnly": true,
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "43 CFR 7",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Archaeological Resources Protection Act\")",
+          "label": "Federal bills and resolutions: Archaeological Resources Protection Act",
+          "terms": "Archaeological Resources Protection Act",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Archaeological Resources Protection Act\")",
+          "label": "Federal court opinions: Archaeological Resources Protection Act",
+          "terms": "Archaeological Resources Protection Act",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "16 U.S.C. 470aa",
+          "label": "16 U.S.C. 470aa",
+          "url": "https://www.govinfo.gov/link/uscode/16/470aa?link-type=html",
+          "stated": "Congressional findings and declaration of purpose",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "16 U.S.C. 470hh",
+          "label": "16 U.S.C. 470hh",
+          "url": "https://www.govinfo.gov/link/uscode/16/470hh?link-type=html",
+          "stated": "Confidentiality of information concerning nature and location of archaeological resources",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 96-95",
+          "label": "Pub. L. 96-95",
+          "url": "https://www.govinfo.gov/link/uscode/16/470aa?link-type=html",
+          "stated": "Archaeological Resources Protection Act of 1979",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "36 CFR 296",
+          "label": "36 CFR Part 296",
+          "url": "https://www.ecfr.gov/current/title-36/part-296",
+          "stated": "PART 296--PROTECTION OF ARCHAEOLOGICAL RESOURCES: UNIFORM REGULATIONS",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "43 CFR 7",
+          "label": "43 CFR Part 7",
+          "url": "https://www.ecfr.gov/current/title-43/part-7",
+          "stated": "PART 7--PROTECTION OF ARCHAEOLOGICAL RESOURCES",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "tribal-consultation",
       "label": "Consultation with Tribal governments",
+      "theme": "sovereignty",
       "names": [
         {
           "name": "Consultation and Coordination With Indian Tribal Governments",
@@ -88,8 +258,125 @@
     },
     {
       "kind": "issue",
+      "id": "endangered-species-consultation",
+      "label": "Endangered species consultation",
+      "theme": "environment",
+      "names": [
+        {
+          "name": "Endangered Species Act of 1973",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/16/1531?link-type=html",
+          "wording": "may be cited as the 'Endangered Species Act of 1973'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Endangered Species Act",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "wording": "implementing the Endangered Species Act, as amended",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "ESA",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "wording": "Endangered Species Act of 1973, as amended (ESA or Act)",
+          "findOnly": true,
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "section 7 consultation",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "wording": "one of the most challenging aspects of section 7 consultation",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "50 CFR 402",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"section 7 of the Endangered Species Act of 1973\")",
+          "label": "Federal bills and resolutions: section 7 of the Endangered Species Act of 1973",
+          "terms": "section 7 of the Endangered Species Act of 1973",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"section 7 consultation\")",
+          "label": "Federal court opinions: section 7 consultation",
+          "terms": "section 7 consultation",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "16 U.S.C. 1536",
+          "label": "16 U.S.C. 1536",
+          "url": "https://www.govinfo.gov/link/uscode/16/1536?link-type=html",
+          "stated": "Interagency cooperation",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "50 CFR 402",
+          "label": "50 CFR Part 402",
+          "url": "https://www.ecfr.gov/current/title-50/part-402",
+          "stated": "PART 402--INTERAGENCY COOPERATION--ENDANGERED SPECIES ACT OF 1973, AS AMENDED",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2025-20551",
+          "label": "FR Doc. 2025-20551",
+          "url": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "stated": "Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "docket",
+          "id": "FWS-HQ-ES-2025-0044",
+          "label": "Docket FWS-HQ-ES-2025-0044",
+          "url": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "stated": "Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "0648-BN79",
+          "label": "RIN 0648-BN79",
+          "url": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "stated": "Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "1018-BI75",
+          "label": "RIN 1018-BI75",
+          "url": "https://www.federalregister.gov/documents/2025/11/21/2025-20551/endangered-and-threatened-wildlife-and-plants-interagency-cooperation-regulations",
+          "stated": "Endangered and Threatened Wildlife and Plants; Interagency Cooperation Regulations",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "icwa",
       "label": "Indian child welfare",
+      "theme": "sovereignty",
       "names": [
         {
           "name": "Indian Child Welfare Act",
@@ -166,6 +453,7 @@
       "kind": "issue",
       "id": "indian-self-determination-contracting",
       "label": "Indian self-determination contracting",
+      "theme": "sovereignty",
       "names": [
         {
           "name": "Indian Self-Determination and Education Assistance Act",
@@ -253,6 +541,7 @@
       "kind": "issue",
       "id": "nagpra",
       "label": "Native American graves protection and repatriation",
+      "theme": "cultural",
       "names": [
         {
           "name": "Native American Graves Protection and Repatriation Act",
@@ -350,8 +639,316 @@
     },
     {
       "kind": "issue",
+      "id": "nepa-environmental-review",
+      "label": "NEPA environmental review",
+      "theme": "environment",
+      "names": [
+        {
+          "name": "National Environmental Policy Act of 1969",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/42/4321?link-type=html",
+          "wording": "may be cited as the 'National Environmental Policy Act of 1969'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "National Environmental Policy Act",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/api/v1/documents/2026-03708.json",
+          "wording": "implementing the National Environmental Policy Act (NEPA)",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "NEPA",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/01/08/2026-00178/removal-of-national-environmental-policy-act-implementing-regulations",
+          "wording": "implementing the National Environmental Policy Act of 1969 (NEPA)",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "NEPA review",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/01/08/2026-00178/removal-of-national-environmental-policy-act-implementing-regulations",
+          "wording": "CEQ was not required to conduct a NEPA review",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "43 CFR 46",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "0331-AA10",
+          "match": "rin",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"National Environmental Policy Act of 1969\")",
+          "label": "Federal bills and resolutions: National Environmental Policy Act of 1969",
+          "terms": "National Environmental Policy Act of 1969",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"National Environmental Policy Act\")",
+          "label": "Federal court opinions: National Environmental Policy Act",
+          "terms": "National Environmental Policy Act",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4321",
+          "label": "42 U.S.C. 4321",
+          "url": "https://www.govinfo.gov/link/uscode/42/4321?link-type=html",
+          "stated": "Congressional declaration of purpose",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4332",
+          "label": "42 U.S.C. 4332",
+          "url": "https://www.govinfo.gov/link/uscode/42/4332?link-type=html",
+          "stated": "Cooperation of agencies; reports; availability of information; recommendations; international and national coordination of efforts",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4333",
+          "label": "42 U.S.C. 4333",
+          "url": "https://www.govinfo.gov/link/uscode/42/4333?link-type=html",
+          "stated": "Conformity of administrative procedures to national environmental policy",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4336",
+          "label": "42 U.S.C. 4336",
+          "url": "https://www.govinfo.gov/link/uscode/42/4336?link-type=html",
+          "stated": "Procedure for determination of level of review",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4336a",
+          "label": "42 U.S.C. 4336a",
+          "url": "https://www.govinfo.gov/link/uscode/42/4336a?link-type=html",
+          "stated": "Timely and unified Federal reviews",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4336b",
+          "label": "42 U.S.C. 4336b",
+          "url": "https://www.govinfo.gov/link/uscode/42/4336b?link-type=html",
+          "stated": "Programmatic environmental document",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4336c",
+          "label": "42 U.S.C. 4336c",
+          "url": "https://www.govinfo.gov/link/uscode/42/4336c?link-type=html",
+          "stated": "Adoption of categorical exclusions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "42 U.S.C. 4336d",
+          "label": "42 U.S.C. 4336d",
+          "url": "https://www.govinfo.gov/link/uscode/42/4336d?link-type=html",
+          "stated": "E-NEPA",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 91-190",
+          "label": "Pub. L. 91-190",
+          "url": "https://www.govinfo.gov/link/uscode/42/4321?link-type=html",
+          "stated": "National Environmental Policy Act of 1969",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "43 CFR 46",
+          "label": "43 CFR Part 46",
+          "url": "https://www.ecfr.gov/current/title-43/part-46",
+          "stated": "PART 46--IMPLEMENTATION OF THE NATIONAL ENVIRONMENTAL POLICY ACT OF 1969",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2026-00178",
+          "label": "FR Doc. 2026-00178",
+          "url": "https://www.federalregister.gov/documents/2026/01/08/2026-00178/removal-of-national-environmental-policy-act-implementing-regulations",
+          "stated": "Removal of National Environmental Policy Act Implementing Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2026-03708",
+          "label": "FR Doc. 2026-03708",
+          "url": "https://www.federalregister.gov/d/2026-03708",
+          "stated": "National Environmental Policy Act Implementing Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "0331-AA10",
+          "label": "RIN 0331-AA10",
+          "url": "https://www.federalregister.gov/documents/2026/01/08/2026-00178/removal-of-national-environmental-policy-act-implementing-regulations",
+          "stated": "Removal of National Environmental Policy Act Implementing Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "1090-AB18",
+          "label": "RIN 1090-AB18",
+          "url": "https://www.federalregister.gov/d/2026-03708",
+          "stated": "National Environmental Policy Act Implementing Regulations",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "off-reservation-treaty-fishing",
+      "label": "Off-reservation treaty fishing",
+      "theme": "resources",
+      "names": [
+        {
+          "name": "Off-Reservation Treaty Fishing",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/cfr/25/249",
+          "wording": "PART 249—OFF-RESERVATION TREATY FISHING",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"usual and accustomed fishing\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"usual and accustomed fishing\")",
+          "label": "Federal bills and resolutions: usual and accustomed fishing",
+          "terms": "usual and accustomed fishing",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"usual and accustomed fishing\")",
+          "label": "Federal court opinions: usual and accustomed fishing",
+          "terms": "usual and accustomed fishing",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "cfr",
+          "id": "25 CFR 249",
+          "label": "25 CFR Part 249",
+          "url": "https://www.govinfo.gov/link/cfr/25/249",
+          "stated": "PART 249--OFF-RESERVATION TREATY FISHING",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "pacific-salmon-fisheries",
+      "label": "Pacific salmon fisheries",
+      "theme": "resources",
+      "names": [
+        {
+          "name": "Pacific Salmon Treaty Act of 1985",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/16/3631?link-type=html",
+          "wording": "may be cited as the 'Pacific Salmon Treaty Act of 1985'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Pacific Salmon Treaty",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/16/3645?link-type=html",
+          "wording": "Pacific Salmon Treaty implementation",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"Pacific Salmon Treaty\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Pacific Salmon Treaty\")",
+          "label": "Federal bills and resolutions: Pacific Salmon Treaty",
+          "terms": "Pacific Salmon Treaty",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Pacific Salmon Treaty\")",
+          "label": "Federal court opinions: Pacific Salmon Treaty",
+          "terms": "Pacific Salmon Treaty",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "16 U.S.C. 3631",
+          "label": "16 U.S.C. 3631",
+          "url": "https://www.govinfo.gov/link/uscode/16/3631?link-type=html",
+          "stated": "Definitions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 99-5",
+          "label": "Pub. L. 99-5",
+          "url": "https://www.govinfo.gov/link/uscode/16/3631?link-type=html",
+          "stated": "Pacific Salmon Treaty Act of 1985",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "roadless-area-conservation",
       "label": "Roadless area conservation",
+      "theme": "environment",
       "names": [
         {
           "name": "Roadless Rule",
@@ -447,8 +1044,84 @@
     },
     {
       "kind": "issue",
+      "id": "sacred-sites-federal-land",
+      "label": "Sacred sites on federal land",
+      "theme": "cultural",
+      "names": [
+        {
+          "name": "Indian Sacred Sites",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/content/pkg/FR-1996-05-29/html/96-13597.htm",
+          "wording": "Indian Sacred Sites",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Executive Order 13007",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/content/pkg/FR-1996-05-29/html/96-13597.htm",
+          "wording": "Executive Order 13007 of May 24, 1996",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "E.O. 13007",
+          "basis": "official",
+          "statedAt": "https://www.congress.gov/crs_external_products/R/PDF/R48452/R48452.5.pdf",
+          "wording": "E.O. 13007 defines",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"Executive Order 13007\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Executive Order 13007\")",
+          "label": "Federal bills and resolutions: Executive Order 13007",
+          "terms": "Executive Order 13007",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Executive Order 13007\")",
+          "label": "Federal court opinions: Executive Order 13007",
+          "terms": "Executive Order 13007",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "executive_order",
+          "id": "E.O. 13007",
+          "label": "E.O. 13007",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1996-05-29/html/96-13597.htm",
+          "stated": "Indian Sacred Sites",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "96-13597",
+          "label": "FR Doc. 96-13597",
+          "url": "https://www.govinfo.gov/content/pkg/FR-1996-05-29/html/96-13597.htm",
+          "stated": "Indian Sacred Sites",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "section-106",
       "label": "Section 106 consultation",
+      "theme": "cultural",
       "names": [
         {
           "name": "Section 106",
@@ -528,8 +1201,390 @@
     },
     {
       "kind": "issue",
+      "id": "section-401-water-quality-certification",
+      "label": "Section 401 water quality certification",
+      "theme": "environment",
+      "names": [
+        {
+          "name": "Water Quality Certification",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "Updating the Water Quality Certification Regulations",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Section 401 Certification",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "Appropriate Scope for Section 401 Certification Review",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Clean Water Act Section 401",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "B. Clean Water Act Section 401",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "40 CFR 121",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"section 401 of the Federal Water Pollution Control Act\")",
+          "label": "Federal bills and resolutions: section 401 of the Federal Water Pollution Control Act",
+          "terms": "section 401 of the Federal Water Pollution Control Act",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"water quality certification\")",
+          "label": "Federal court opinions: water quality certification",
+          "terms": "water quality certification",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "33 U.S.C. 1341",
+          "label": "33 U.S.C. 1341",
+          "url": "https://www.govinfo.gov/link/uscode/33/1341?link-type=html",
+          "stated": "Certification",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "40 CFR 121",
+          "label": "40 CFR Part 121",
+          "url": "https://www.ecfr.gov/current/title-40/part-121",
+          "stated": "PART 121--STATE CERTIFICATION OF ACTIVITIES REQUIRING A FEDERAL LICENSE OR PERMIT",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2026-24610",
+          "label": "FR Doc. 2026-24610",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "stated": "Updating the Water Quality Certification Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "docket",
+          "id": "EPA-HQ-OW-2025-2929",
+          "label": "Docket EPA-HQ-OW-2025-2929",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "stated": "Updating the Water Quality Certification Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "2040-AG47",
+          "label": "RIN 2040-AG47",
+          "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "stated": "Updating the Water Quality Certification Regulations",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "subsistence-management-alaska",
+      "label": "Subsistence management in Alaska",
+      "theme": "resources",
+      "names": [
+        {
+          "name": "Federal Subsistence Management Program",
+          "basis": "official",
+          "statedAt": "https://www.ecfr.gov/current/title-43/part-51",
+          "wording": "The regulations in this part implement the Federal Subsistence Management Program on public lands within the State of Alaska.",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Federal Subsistence Board",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/d/2025-13497",
+          "wording": "The Secretaries established a Federal Subsistence Board to administer the Program",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Alaska National Interest Lands Conservation Act",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/16/3101?link-type=html",
+          "wording": "may be cited as the 'Alaska National Interest Lands Conservation Act'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "ANILCA",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/d/2025-13497",
+          "wording": "Alaska National Interest Lands Conservation Act (ANILCA)",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "36 CFR 242",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"title VIII of the Alaska National Interest Lands Conservation Act\")",
+          "label": "Federal bills and resolutions: title VIII of the Alaska National Interest Lands Conservation Act",
+          "terms": "title VIII of the Alaska National Interest Lands Conservation Act",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Federal Subsistence Board\")",
+          "label": "Federal court opinions: Federal Subsistence Board",
+          "terms": "Federal Subsistence Board",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "16 U.S.C. 3114",
+          "label": "16 U.S.C. 3114",
+          "url": "https://www.govinfo.gov/link/uscode/16/3114?link-type=html",
+          "stated": "Preference for subsistence uses",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "36 CFR 242",
+          "label": "36 CFR Part 242",
+          "url": "https://www.ecfr.gov/current/title-36/part-242",
+          "stated": "PART 242--SUBSISTENCE MANAGEMENT REGULATIONS FOR PUBLIC LANDS IN ALASKA",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2025-13497",
+          "label": "FR Doc. 2025-13497",
+          "url": "https://www.federalregister.gov/d/2025-13497",
+          "stated": "Federal Subsistence Management Program; Transfer of Regulations",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "treatment-in-a-similar-manner-as-a-state",
+      "label": "Treatment in a similar manner as a state (TAS)",
+      "theme": "environment",
+      "names": [
+        {
+          "name": "Treatment in a Similar Manner as a State",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "H. Treatment in a Similar Manner as a State",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Treatment as States",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/33/1377?link-type=html",
+          "wording": "(e) Treatment as States",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "treatment as a State",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "“treatment as a State” status",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "TAS",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2026/12/04/2026-24610/updating-the-water-quality-certification-regulations",
+          "wording": "(referred to as “treatment as States” or TAS)",
+          "findOnly": true,
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"treatment in a similar manner as a state\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"33 U.S.C. 1377\")",
+          "label": "Federal bills and resolutions: 33 U.S.C. 1377",
+          "terms": "33 U.S.C. 1377",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"treatment as a state\")",
+          "label": "Federal court opinions: treatment as a state",
+          "terms": "treatment as a state",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "33 U.S.C. 1377",
+          "label": "33 U.S.C. 1377(e)",
+          "url": "https://www.govinfo.gov/link/uscode/33/1377?link-type=html",
+          "stated": "(e) Treatment as States",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "40 CFR 131",
+          "label": "40 CFR Part 131",
+          "url": "https://www.ecfr.gov/current/title-40/part-131",
+          "stated": "PART 131--WATER QUALITY STANDARDS",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "40 CFR 49",
+          "label": "40 CFR Part 49",
+          "url": "https://www.ecfr.gov/current/title-40/part-49",
+          "stated": "PART 49--INDIAN COUNTRY: AIR QUALITY PLANNING AND MANAGEMENT",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "tribal-forest-management-protection",
+      "label": "Tribal forest management and protection",
+      "theme": "resources",
+      "names": [
+        {
+          "name": "Tribal Forest Protection Act of 2004",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/25/3101?link-type=html",
+          "wording": "may be cited as the 'Tribal Forest Protection Act of 2004'",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Tribal Forest Protection Act",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2006/12/26/E6-22061/forest-service-interim-guidelines-for-tribal-forest-protection-act",
+          "wording": "Forest Service Interim Guidelines for Tribal Forest Protection Act",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "TFPA",
+          "basis": "official",
+          "statedAt": "https://www.federalregister.gov/documents/2006/12/26/E6-22061/forest-service-interim-guidelines-for-tribal-forest-protection-act",
+          "wording": "Tribal Forest Protection Act (TFPA) proposals",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "National Indian Forest Resources Management Act",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/25/3101?link-type=html",
+          "wording": "may be cited as the 'National Indian Forest Resources Management Act'",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "25 CFR 163",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Tribal Forest Protection Act\")",
+          "label": "Federal bills and resolutions: Tribal Forest Protection Act",
+          "terms": "Tribal Forest Protection Act",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"National Indian Forest Resources Management Act\")",
+          "label": "Federal court opinions: National Indian Forest Resources Management Act",
+          "terms": "National Indian Forest Resources Management Act",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 3101",
+          "label": "25 U.S.C. 3101",
+          "url": "https://www.govinfo.gov/link/uscode/25/3101?link-type=html",
+          "stated": "Findings",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 3115a",
+          "label": "25 U.S.C. 3115a",
+          "url": "https://www.govinfo.gov/link/uscode/25/3115a?link-type=html",
+          "stated": "Tribal forest assets protection",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 108-278",
+          "label": "Pub. L. 108-278",
+          "url": "https://www.govinfo.gov/link/uscode/25/3101?link-type=html",
+          "stated": "Tribal Forest Protection Act of 2004",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "25 CFR 163",
+          "label": "25 CFR Part 163",
+          "url": "https://www.ecfr.gov/current/title-25/part-163",
+          "stated": "PART 163--GENERAL FORESTRY REGULATIONS",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "tribal-general-welfare-exclusion",
       "label": "Tribal general welfare exclusion",
+      "theme": "sovereignty",
       "names": [
         {
           "name": "Tribal General Welfare Exclusion Act of 2014",
@@ -613,6 +1668,279 @@
     },
     {
       "kind": "issue",
+      "id": "tribal-historic-preservation-offices",
+      "label": "Tribal historic preservation offices and site confidentiality",
+      "theme": "cultural",
+      "names": [
+        {
+          "name": "Tribal Historic Preservation Officer",
+          "basis": "official",
+          "statedAt": "https://www.ecfr.gov/current/title-36/section-800.16",
+          "wording": "Tribal Historic Preservation Officer (THPO) means the tribal official",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Tribal Historic Preservation Office",
+          "basis": "official",
+          "statedAt": "https://www.congress.gov/crs_external_products/R/PDF/R48452/R48452.5.pdf",
+          "wording": "Tribal Historic Preservation Office [THPO] Grants",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "THPO",
+          "basis": "official",
+          "statedAt": "https://www.ecfr.gov/current/title-36/section-800.16",
+          "wording": "Tribal Historic Preservation Officer (THPO) means the tribal official",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"Tribal Historic Preservation Offices\"",
+          "auto": true
+        },
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"54 U.S.C. 307103\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Tribal Historic Preservation Officer\")",
+          "label": "Federal bills and resolutions: Tribal Historic Preservation Officer",
+          "terms": "Tribal Historic Preservation Officer",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Tribal Historic Preservation Officer\")",
+          "label": "Federal court opinions: Tribal Historic Preservation Officer",
+          "terms": "Tribal Historic Preservation Officer",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "54 U.S.C. 302702",
+          "label": "54 U.S.C. 302702",
+          "url": "https://www.govinfo.gov/link/uscode/54/302702?link-type=html",
+          "stated": "DIVISION A - HISTORIC PRESERVATION",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "54 U.S.C. 302703",
+          "label": "54 U.S.C. 302703",
+          "url": "https://www.govinfo.gov/link/uscode/54/302703?link-type=html",
+          "stated": "Apportionment of grant funds",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "54 U.S.C. 307103",
+          "label": "54 U.S.C. 307103",
+          "url": "https://www.govinfo.gov/link/uscode/54/307103?link-type=html",
+          "stated": "Access to information",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "tribal-self-governance-compacts",
+      "label": "Tribal self-governance compacts",
+      "theme": "sovereignty",
+      "names": [
+        {
+          "name": "Tribal Self-Governance",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/cfr/42/137",
+          "wording": "Who may participate in Tribal Self-Governance?",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Tribal Self-Governance Program",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/25/5361?link-type=html",
+          "wording": "means the Tribal Self-Governance Program",
+          "reviewedOn": "2026-12-30"
+        },
+        {
+          "name": "Tribal Self-Governance Act of 1994",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/link/uscode/25/5301?link-type=html",
+          "wording": "may be cited as the 'Tribal Self-Governance Act of 1994'",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "25 CFR 1000",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "42 CFR 137",
+          "match": "cfr",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Tribal self-governance\")",
+          "label": "Federal bills and resolutions: Tribal self-governance",
+          "terms": "Tribal self-governance",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"self-governance compact\")",
+          "label": "Federal court opinions: self-governance compact",
+          "terms": "self-governance compact",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "owner",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 5361",
+          "label": "25 U.S.C. 5361",
+          "url": "https://www.govinfo.gov/link/uscode/25/5361?link-type=html",
+          "stated": "Definitions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 5364",
+          "label": "25 U.S.C. 5364",
+          "url": "https://www.govinfo.gov/link/uscode/25/5364?link-type=html",
+          "stated": "Compacts",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 5381",
+          "label": "25 U.S.C. 5381",
+          "url": "https://www.govinfo.gov/link/uscode/25/5381?link-type=html",
+          "stated": "Definitions",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "public_law",
+          "id": "Pub. L. 116-180",
+          "label": "Pub. L. 116-180",
+          "url": "https://www.govinfo.gov/link/plaw/116/public/180?link-type=html",
+          "stated": "TITLE I--TRIBAL SELF-GOVERNANCE",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "25 CFR 1000",
+          "label": "25 CFR Part 1000",
+          "url": "https://www.govinfo.gov/link/cfr/25/1000",
+          "stated": "PART 1000--ANNUAL FUNDING AGREEMENTS UNDER THE TRIBAL SELF-GOVERNMENT ACT AMENDMENTS TO THE INDIAN SELF-DETERMINATION AND EDUCATION ACT",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "cfr",
+          "id": "42 CFR 137",
+          "label": "42 CFR Part 137",
+          "url": "https://www.govinfo.gov/link/cfr/42/137",
+          "stated": "PART 137--TRIBAL SELF-GOVERNANCE",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "fr_document",
+          "id": "2024-28302",
+          "label": "FR Doc. 2024-28302",
+          "url": "https://www.federalregister.gov/d/2024-28302",
+          "stated": "Self-Governance PROGRESS Act Regulations",
+          "readOn": "2026-12-30"
+        },
+        {
+          "kind": "rin",
+          "id": "1076-AF62",
+          "label": "RIN 1076-AF62",
+          "url": "https://www.federalregister.gov/d/2024-28302",
+          "stated": "Self-Governance PROGRESS Act Regulations",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
+      "id": "tribal-treaties",
+      "label": "Tribal treaties",
+      "theme": "sovereignty",
+      "names": [
+        {
+          "name": "Tribal Treaty Rights",
+          "basis": "official",
+          "statedAt": "https://www.govinfo.gov/content/pkg/GOVPUB-I20-PURL-gpo250663/pdf/GOVPUB-I20-PURL-gpo250663.pdf",
+          "wording": "BEST PRACTICES FOR IDENTIFYING AND PROTECTING TRIBAL TREATY RIGHTS, RESERVED RIGHTS, AND OTHER SIMILAR RIGHTS IN FEDERAL REGULATORY ACTIONS AND FEDERAL DECISION-MAKING",
+          "reviewedOn": "2026-12-30"
+        }
+      ],
+      "searches": [
+        {
+          "group": "policy",
+          "source": "federal-register",
+          "query": "\"Tribal treaty rights\"",
+          "auto": true
+        },
+        {
+          "group": "legislation",
+          "source": "govinfo",
+          "query": "collection:BILLS AND (\"Tribal treaty rights\")",
+          "label": "Federal bills and resolutions: Tribal treaty rights",
+          "terms": "Tribal treaty rights",
+          "collection": "Federal bills and resolutions",
+          "auto": true
+        },
+        {
+          "group": "case",
+          "source": "govinfo",
+          "query": "collection:USCOURTS AND (\"Indian treaties\")",
+          "label": "Federal court opinions: Indian treaties",
+          "terms": "Indian treaties",
+          "collection": "Federal court opinions",
+          "auto": true
+        }
+      ],
+      "reviewedOn": "2026-12-30",
+      "reviewerRole": "pending",
+      "restsOn": [
+        {
+          "kind": "usc",
+          "id": "25 U.S.C. 71",
+          "label": "25 U.S.C. 71, the 1871 law on future treaties",
+          "url": "https://www.govinfo.gov/link/uscode/25/71?link-type=html",
+          "stated": "SUBCHAPTER I - TREATIES",
+          "readOn": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "kind": "issue",
       "id": "us-israel-defense-technology-cooperation",
       "label": "United States-Israel defense technology cooperation",
       "names": [
@@ -643,6 +1971,7 @@
       "kind": "issue",
       "id": "water-quality-standards-fish-consumption",
       "label": "Water quality standards and fish consumption rates",
+      "theme": "environment",
       "names": [
         {
           "name": "Water Quality Standards",
@@ -801,7 +2130,527 @@
       ],
       "provisions": [
         {
-          "issue": "section-106",
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1204",
+          "heading": "SEC. 1204. PERMITS FOR DREDGED OR FILL MATERIAL.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1302",
+          "heading": "SEC. 1302. TIMELINE FOR SECTION 7 CONSULTATIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1303",
+          "heading": "SEC. 1303. PROJECTS IN THE OPERATIONAL RIGHT-OF-WAY.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1304",
+          "heading": "SEC. 1304. STATE ASSUMPTION OF CONSULTATION RESPONSIBILITIES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1305",
+          "heading": "SEC. 1305. JUDICIAL REVIEW.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1307",
+          "heading": "SEC. 1307. AUTHORIZATION OF APPROPRIATIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "endangered-species-consultation",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2201",
+          "heading": "SEC. 2201. ACCELERATING CLAIMS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["16 U.S.C. 1536"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1101",
+          "heading": "SEC. 1101. PURPOSES; PROCEDURE; SAVINGS PROVISION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1102",
+          "heading": "SEC. 1102. DEFINITIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1103",
+          "heading": "SEC. 1103. IMPLEMENTING PROCEDURES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4333"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1104",
+          "heading": "SEC. 1104. COOPERATION OF AGENCIES; REPORTS; AVAILABILITY OF INFORMATION; RECOMMENDATIONS; INTERNATIONAL AND NATIONAL COORDINATION OF EFFORTS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4332"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1105",
+          "heading": "SEC. 1105. PROCEDURE FOR DETERMINATION OF LEVEL OF REVIEW.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1106",
+          "heading": "SEC. 1106. TIMELY AND UNIFIED FEDERAL REVIEWS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1107",
+          "heading": "SEC. 1107. PROGRAMMATIC ENVIRONMENTAL DOCUMENT.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336b"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1108",
+          "heading": "SEC. 1108. USE OF CATEGORICAL EXCLUSIONS BY OTHER AGENCIES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336c"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1109",
+          "heading": "SEC. 1109. APPLICATIONS FOR AUTHORIZATIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336d"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1110",
+          "heading": "SEC. 1110. JUDICIAL REVIEW.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336d"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1121",
+          "heading": "SEC. 1121. COUNCIL ON ENVIRONMENTAL QUALITY.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4332"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1131",
+          "heading": "SEC. 1131. DEFINITIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1132",
+          "heading": "SEC. 1132. ENVIRONMENTAL REVIEW AND PERMITTING TRACKER.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1133",
+          "heading": "SEC. 1133. PERMITTING IMPROVEMENT FUND.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1204",
+          "heading": "SEC. 1204. PERMITS FOR DREDGED OR FILL MATERIAL.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4332"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1302",
+          "heading": "SEC. 1302. TIMELINE FOR SECTION 7 CONSULTATIONS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1303",
+          "heading": "SEC. 1303. PROJECTS IN THE OPERATIONAL RIGHT-OF-WAY.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1304",
+          "heading": "SEC. 1304. STATE ASSUMPTION OF CONSULTATION RESPONSIBILITIES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1402",
+          "heading": "SEC. 1402. ENSURING FAIRNESS FOR SPECIFIC TYPES OF COVERED PROJECTS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1502",
+          "heading": "SEC. 1502. LICENSING OF URANIUM ENRICHMENT FACILITIES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1503",
+          "heading": "SEC. 1503. APPLICABILITY OF DEADLINES TO CERTAIN NUCLEAR FACILITIES.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1602",
+          "heading": "SEC. 1602. BROWNFIELDS REVITALIZATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2102",
+          "heading": "SEC. 2102. RECONDUCTORING AND OTHER ACTIVITIES IN EXISTING RIGHTS-OF-WAY.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2103",
+          "heading": "SEC. 2103. TRANSMISSION PLANNING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2201",
+          "heading": "SEC. 2201. ACCELERATING CLAIMS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2212",
+          "heading": "SEC. 2212. MODIFICATION OF TRIBAL LEASES AND RIGHTS-OF-WAY ACROSS INDIAN LAND.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2213",
+          "heading": "SEC. 2213. ACCELERATING RENEWABLE ENERGY PERMITTING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2214",
+          "heading": "SEC. 2214. ELECTRIC GRID PROJECTS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2221",
+          "heading": "SEC. 2221. GEOTHERMAL OBSERVATION TEST PROJECTS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321", "43 CFR 46"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2223",
+          "heading": "SEC. 2223. GEOTHERMAL LEASING REFORM.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321", "42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2226",
+          "heading": "SEC. 2226. EFFECT OF PENDING CIVIL ACTIONS ON PROCESSING APPLICATIONS RELATING TO GEOTHERMAL LEASING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2229",
+          "heading": "SEC. 2229. NEPA REVIEW.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2234",
+          "heading": "SEC. 2234. MICRO HYDROKINETIC ENERGY PROJECTS.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["42 U.S.C. 4321"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "nepa-environmental-review",
           "bill": "hr 2347 119",
           "version": "Enrolled Bill",
           "section": "2301",
@@ -809,20 +2658,48 @@
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
           "readOn": "2026-12-30",
           "basis": "cites",
-          "cites": ["54 U.S.C. 306108"],
-          "reviewedOn": "2026-12-30"
+          "cites": ["42 U.S.C. 4321", "42 U.S.C. 4336a"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
         },
         {
           "issue": "section-106",
           "bill": "hr 2347 119",
           "version": "Enrolled Bill",
-          "section": "2302",
-          "heading": "SEC. 2302. FUNDING FOR THE HISTORIC PRESERVATION FUND; GRANTS FOR TRIBAL HISTORIC PRESERVATION OFFICERS; ADDITIONAL FUNDING.",
+          "section": "1204",
+          "heading": "SEC. 1204. PERMITS FOR DREDGED OR FILL MATERIAL.",
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
           "readOn": "2026-12-30",
           "basis": "cites",
           "cites": ["54 U.S.C. 306108"],
-          "reviewedOn": "2026-12-30"
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1305",
+          "heading": "SEC. 1305. JUDICIAL REVIEW.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2102",
+          "heading": "SEC. 2102. RECONDUCTORING AND OTHER ACTIVITIES IN EXISTING RIGHTS-OF-WAY.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
         },
         {
           "issue": "section-106",
@@ -834,7 +2711,99 @@
           "readOn": "2026-12-30",
           "basis": "cites",
           "cites": ["54 U.S.C. 306108"],
-          "reviewedOn": "2026-12-30"
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2301",
+          "heading": "SEC. 2301. HISTORIC PRESERVATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108", "36 CFR 800"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-106",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2302",
+          "heading": "SEC. 2302. FUNDING FOR THE HISTORIC PRESERVATION FUND; GRANTS FOR TRIBAL HISTORIC PRESERVATION OFFICERS; ADDITIONAL FUNDING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 306108"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-401-water-quality-certification",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1202",
+          "heading": "SEC. 1202. CLEAN WATER ACT PERMITTING AND STATE CERTIFICATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["33 U.S.C. 1341"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "section-401-water-quality-certification",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2101",
+          "heading": "SEC. 2101. TRANSMISSION PERMITTING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["33 U.S.C. 1341"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "treatment-in-a-similar-manner-as-a-state",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "1202",
+          "heading": "SEC. 1202. CLEAN WATER ACT PERMITTING AND STATE CERTIFICATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["40 CFR 131"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "tribal-historic-preservation-offices",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2301",
+          "heading": "SEC. 2301. HISTORIC PRESERVATION.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 302702", "54 U.S.C. 302703"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
+        },
+        {
+          "issue": "tribal-historic-preservation-offices",
+          "bill": "hr 2347 119",
+          "version": "Enrolled Bill",
+          "section": "2302",
+          "heading": "SEC. 2302. FUNDING FOR THE HISTORIC PRESERVATION FUND; GRANTS FOR TRIBAL HISTORIC PRESERVATION OFFICERS; ADDITIONAL FUNDING.",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+          "readOn": "2026-12-30",
+          "basis": "cites",
+          "cites": ["54 U.S.C. 302702", "54 U.S.C. 302703"],
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
         },
         {
           "issue": "water-quality-standards-fish-consumption",
@@ -846,7 +2815,8 @@
           "readOn": "2026-12-30",
           "basis": "cites",
           "cites": ["40 CFR 131"],
-          "reviewedOn": "2026-12-30"
+          "reviewedOn": "2026-12-30",
+          "reviewerRole": "pending"
         }
       ]
     },

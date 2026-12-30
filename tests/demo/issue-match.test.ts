@@ -1,9 +1,14 @@
 // @vitest-environment node
-// Issues come up from identifiers results state, never from words (D-164).
+// Issues come up from identifiers (D-164) and from listed names (D-203).
 import { describe, expect, it } from "vitest";
+import bundled from "../../config/issues.v1.json";
 import {
+  issueFinder,
   issuesInResults,
+  issuesInSearch,
   issuesInText,
+  issuesNamed,
+  issuesNamedByRows,
   issuesSharedByRows,
 } from "../../src/demo/issue-match";
 import type { ChainLink } from "../../src/demo/links";
@@ -13,6 +18,8 @@ import type {
   IssueIdentifier as Identifier,
 } from "../../src/demo/issues";
 import type { DemoCitation } from "../../src/demo/types";
+import { citationsInText } from "../../src/demo/links";
+import { citation as RECORD_OF } from "./frontend-fixtures";
 
 function identifier(kind: Identifier["kind"], id: string): IssueIdentifier {
   return {
@@ -117,6 +124,8 @@ function row(
     ...overrides,
   };
 }
+
+const RECORD = RECORD_OF();
 
 describe("issuesInResults", () => {
   it("brings up an issue a result's cfrRefs state", () => {
@@ -268,6 +277,22 @@ describe("issuesInText", () => {
     ]);
   });
 
+  it("counts a CFR part cited without its decimal point, and a U.S.C. range by its first section", () => {
+    const text = (words: string) =>
+      issuesInText(
+        TABLE,
+        citationsInText([{ locator: "/p[1]", text: words }], RECORD),
+      );
+    const part = text("See 36 CFR 800(16)(y) and 36 CFR part 800(c)(2)(ii).");
+    expect(part[0].entry.id).toBe("section-106");
+    expect(part[0].matches[0].count).toBe(2);
+    const range = text("The Act, 54 U.S.C. 306108-306114, requires review.");
+    expect(range[0].entry.id).toBe("section-106");
+    // One section whose own number has a hyphen is not a range.
+    expect(text("See 54 U.S.C. 306108-1.")).toEqual([]);
+    expect(text("See 36 CFR 8001.2.")).toEqual([]);
+  });
+
   it("brings up nothing for a non citation_in_text link", () => {
     const r = row(
       { sourceId: "usc-index", identifier: "/us/usc/t54/s306108" },
@@ -283,5 +308,200 @@ describe("issuesInText", () => {
     );
     const found = issuesInText(TABLE, [r]);
     expect(found[0].matches[0].count).toBe(3);
+  });
+});
+
+describe("issuesInSearch", () => {
+  const cited: IssueFile = {
+    ...TABLE,
+    entries: [
+      {
+        kind: "issue",
+        id: "sample-contracting",
+        label: "Sample contracting",
+        names: [{ name: "638", basis: "people_use", reviewedOn: "2026-11-18" }],
+        searches: [],
+        reviewedOn: "2026-11-18",
+        reviewerRole: "owner",
+        restsOn: [
+          identifier("public_law", "Pub. L. 93-638"),
+          identifier("executive_order", "E.O. 13175"),
+          identifier("usc", "25 U.S.C. 1901"),
+        ],
+      },
+      ...TABLE.entries,
+    ],
+  };
+  const ids = (input: string) =>
+    issuesInSearch(cited, input).map((hit) => hit.entry.id);
+
+  it.each([
+    ["36 CFR 800", "section-106"],
+    ["36 CFR 800.14", "section-106"],
+    ["consultation in 36 CFR part 800", "section-106"],
+    ["54 USC 306108(a)", "section-106"],
+    ["54 U.S.C. 306108 et seq.", "section-106"],
+    ["54 U.S.C. 306108-306114", "section-106"],
+    ["36 CFR 800(16)(y)", "section-106"],
+    ["Public Law 93-638", "sample-contracting"],
+    ["Executive Order 13175", "sample-contracting"],
+    ["0596-AD66", "forest-planning-rule"],
+    ["FS-2025-0001", "forest-planning-rule"],
+    ["2026-16965", "forest-planning-rule"],
+    ["S. 5653 119", "ndaa-fy2027"],
+  ])("brings up the entry listed with the citation in %s", (input, id) => {
+    expect(ids(input)).toEqual([id]);
+  });
+
+  it.each([
+    "Section 106",
+    "Section 106 consultation",
+    "638",
+    "forest planning rule",
+    // Also a court docket number, so it names nothing by itself.
+    "93-638",
+    // No Congress stated.
+    "S. 5653",
+    // A note is not the section it follows, and a longer part number is another part.
+    "25 U.S.C. 1901 note",
+    "36 CFR 8000",
+  ])("brings up nothing for %s", (input) => {
+    expect(ids(input)).toEqual([]);
+  });
+
+  it("names the identifier that brought the entry up", () => {
+    expect(issuesInSearch(cited, "36 CFR 800.14")[0].matches).toEqual([
+      { identifier: identifier("cfr", "36 CFR 800"), count: 1 },
+    ]);
+  });
+});
+
+describe("issues that come up by name (D-203)", () => {
+  const named: IssueFile = {
+    ...TABLE,
+    entries: [
+      {
+        kind: "issue",
+        id: "sample-review",
+        label: "Sample review",
+        theme: "cultural",
+        names: [
+          {
+            name: "Section 106",
+            basis: "official",
+            statedAt: "https://example.gov/read",
+            wording: "Section 106 of the Sample Preservation Act",
+            reviewedOn: "2026-11-18",
+          },
+          { name: "SPA", basis: "people_use", reviewedOn: "2026-11-18" },
+        ],
+        searches: [],
+        reviewedOn: "2026-11-18",
+        reviewerRole: "owner",
+        restsOn: [identifier("cfr", "36 CFR 800")],
+      },
+    ],
+  };
+  const found = (...texts: string[]) =>
+    issuesNamed(named, texts).map(({ name, count }) => [name, count]);
+
+  it("finds a listed name as a whole phrase, once per text, the longest first", () => {
+    expect(found("Section 106 and SPA", "A section  106 review")).toEqual([
+      ["Section 106", 2],
+    ]);
+    expect(found("Sample Review handbook")).toEqual([["Sample review", 1]]);
+    expect(found("Section 1061", "Subsection 106", "Spa services")).toEqual([]);
+  });
+
+  it("does not take another law's section of the same number", () => {
+    expect(found("Section 106 of the Clean Water Act")).toEqual([]);
+    expect(found("Section 106 of title 17")).toEqual([]);
+    expect(
+      found("Section 106 of the Sample Preservation Act; Program Comment"),
+    ).toEqual([["Section 106", 1]]);
+    expect(found("Section 106 of the Clean Water Act and SPA grants")).toEqual([
+      ["SPA", 1],
+    ]);
+  });
+
+  it("never counts words inside a Tribe's name, or a row only a name search listed", () => {
+    const tribe: IssueFile = {
+      ...named,
+      entries: [{ ...named.entries[0], label: "Example Tribe", names: [] }],
+    };
+    expect(issuesNamed(tribe, ["Example Tribe water plan"])).toEqual([]);
+    const row = (reasons: { name?: true }[]) => ({
+      citation: { ...RECORD, title: "Section 106 handbook" },
+      alternates: [],
+      reasons,
+    });
+    expect(issuesNamedByRows(named, [row([{ name: true }])])).toEqual([]);
+    expect(issuesNamedByRows(named, [row([{}])])).toHaveLength(1);
+  });
+
+  it("narrows the By Issue list by name, citation, theme, or bill", () => {
+    const find = issueFinder(TABLE, { cultural: "Cultural Sites Protection" });
+    const ids = (typed: string) => find(typed).map((entry) => entry.id);
+    expect(ids("")).toEqual(TABLE.entries.map((entry) => entry.id));
+    expect(ids("36 CFR 800.14")).toEqual(["section-106"]);
+    expect(ids("zzzz")).toEqual([]);
+    expect(
+      issueFinder(named, { cultural: "Cultural Sites Protection" })("cultu"),
+    ).toHaveLength(1);
+    // A bill brings up every issue its listed sections are filed under.
+    const filed: IssueFile = {
+      ...TABLE,
+      entries: TABLE.entries.map((entry) =>
+        entry.kind === "measure"
+          ? {
+              ...entry,
+              provisions: [
+                {
+                  issue: "section-106",
+                  bill: "s 5653 119",
+                  version: "Introduced in Senate",
+                  section: "2301",
+                  heading: "Sample heading",
+                  url: "https://example.gov/read",
+                  readOn: "2026-11-18",
+                  basis: "cites" as const,
+                  cites: ["36 CFR 800"],
+                  reviewedOn: "2026-11-18",
+                },
+              ],
+            }
+          : entry,
+      ),
+    };
+    const bill = filed.entries.find((entry) => entry.kind === "measure")!;
+    expect(issueFinder(filed, {})(bill.label).map((entry) => entry.id)).toEqual(
+      ["section-106", bill.id],
+    );
+  });
+});
+
+describe("short names with another common meaning (sovereignty review, 2026-12-30)", () => {
+  const table = bundled as unknown as IssueFile;
+  const named = (text: string) =>
+    issuesNamed(table, [text]).map((hit) => hit.entry.id);
+
+  it("never brings up an entry from ARPA, ESA, or TAS in a search or a title", () => {
+    expect(named("ARPA-E funding")).toEqual([]);
+    expect(named("ARPA Tribal fiscal recovery funds")).toEqual([]);
+    expect(named("Phase I Environmental Site Assessment (ESA)")).toEqual([]);
+    expect(named("Treasury Account Symbol (TAS)")).toEqual([]);
+    expect(named("Archaeological Resources Protection Act")).toEqual([
+      "archaeological-resources-protection",
+    ]);
+  });
+
+  it("still finds the entry in the By Issue list", () => {
+    const find = issueFinder(table, {});
+    expect(find("ARPA").map((e) => e.id)).toContain(
+      "archaeological-resources-protection",
+    );
+    expect(find("ESA").map((e) => e.id)).toContain(
+      "endangered-species-consultation",
+    );
   });
 });

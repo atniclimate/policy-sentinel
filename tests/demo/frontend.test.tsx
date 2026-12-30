@@ -248,10 +248,12 @@ describe("demo browser state and report ownership", () => {
     const { ui, container } = await start();
     await showResult(ui);
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Second Policy" }),
+      ui.getByRole("button", { name: "Show passages for Second Policy" }),
     );
     await act(async () => {
       second.resolve(policy("b", next));
@@ -282,7 +284,9 @@ describe("demo browser state and report ownership", () => {
     const { ui, container } = await start();
     await showResult(ui);
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     fireEvent.click(ui.getByRole("button", { name: /Add to my citations/ }));
     const policyNote = await ui.findByLabelText("Note on this policy");
@@ -302,7 +306,9 @@ describe("demo browser state and report ownership", () => {
       target: { value: "Bound to snapshot a." },
     });
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     expect(readPolicy).toHaveBeenCalledTimes(1);
     const print = container.querySelector(".print-only") as HTMLElement;
@@ -346,7 +352,9 @@ describe("demo browser state and report ownership", () => {
       expect(ui.getByText(/Citation and text saved/)).toBeInTheDocument(),
     );
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     fireEvent.click(
       await ui.findByRole("checkbox", { name: "Include in PDF" }),
@@ -361,7 +369,9 @@ describe("demo browser state and report ownership", () => {
     fireEvent.click(ui.getByRole("button", { name: /Add to my citations/ }));
     await waitFor(() => expect(readPolicy).toHaveBeenCalledTimes(2));
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     expect(
       await ui.findByRole("checkbox", { name: "Include in PDF" }),
@@ -522,7 +532,7 @@ describe("demo search scope and sources", () => {
       const row = (name: string) =>
         ui.getByRole("heading", { name }).closest("article, li") as HTMLElement;
       expect(row("Example Water Policy")).toHaveTextContent(
-        "Comments close 2099-02-01, as stated by Federal Register.",
+        "Comment closing date stated by Federal Register: 2099-02-01.",
       );
       // Silence here could read as no comment period (safeguard 8).
       expect(row("Docket Copy")).toHaveTextContent(
@@ -567,7 +577,7 @@ describe("demo search scope and sources", () => {
     // The count also says a source was unavailable, so it is not taken as complete.
     const announcement = ui
       .getByText(
-        "2 policies listed. At least one selected source was unavailable; its reason is shown with it.",
+        "2 documents listed. At least one selected source was unavailable; its reason is shown with it.",
       )
       .closest(".live");
     expect(announcement).toHaveAttribute("role", "status");
@@ -691,7 +701,9 @@ describe("demo search scope and sources", () => {
     expect(row).toHaveTextContent("Issuing body not stated");
     expect(within(row).queryByText("Not stated")).not.toBeInTheDocument();
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show linked records for Example Water Policy",
+      }),
     );
     expect(shell.querySelector(".detail .row")).toHaveTextContent(
       "Issuing body not stated",
@@ -778,7 +790,7 @@ describe("demo search scope and sources", () => {
         "2 duplicate listings were merged. Each document is one row; the other listings stay linked.",
       ),
     ).toBeInTheDocument();
-    expect(ui.getByText("1 policy listed.")).toBeInTheDocument();
+    expect(ui.getByText("1 document listed.")).toBeInTheDocument();
   });
 
   it("lists a search's rows only once every source answered, interleaved by rank whatever order they came in", async () => {
@@ -1340,7 +1352,9 @@ describe("demo keyboard focus and status messages", () => {
     fireEvent.click(ui.getByRole("button", { name: /Add to my citations/ }));
     await ui.findByText(/Citation and text saved/);
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     const quote = "The Department invites consultation in snapshot a.";
     const include = await ui.findByRole("checkbox", { name: "Include in PDF" });
@@ -1368,14 +1382,16 @@ describe("demo keyboard focus and status messages", () => {
     await showResult(ui);
     const status = shell.querySelector(".pane-issues > .live") as HTMLElement;
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     await waitFor(() =>
       expect(status).toHaveTextContent("The demo service did not answer."),
     );
     expect(status).toHaveClass("notice");
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Metadata Only" }),
+      ui.getByRole("button", { name: "Show linked records for Metadata Only" }),
     );
     expect(status).toHaveTextContent(
       "The demo does not read the text of this source",
@@ -1387,7 +1403,9 @@ describe("demo keyboard focus and status messages", () => {
     const { ui, container } = await start();
     await showResult(ui);
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     await waitFor(() =>
       expect(container.querySelector(".receipt")).toBeInTheDocument(),
@@ -1538,7 +1556,9 @@ describe("demo frame: panes, dialog and theme", () => {
       ui.getByRole("button", { name: "Report pane, 1" }),
     ).toBeInTheDocument();
     fireEvent.click(
-      ui.getByRole("button", { name: "Show issues for Example Water Policy" }),
+      ui.getByRole("button", {
+        name: "Show passages for Example Water Policy",
+      }),
     );
     expect(shell).toHaveAttribute("data-pane", "issues");
     expect(shell.querySelector(".pane-issues")).toHaveFocus();
@@ -2157,7 +2177,7 @@ describe("demo dates and explicit continuation", () => {
       .getByRole("heading", { name: "GovInfo snapshot", level: 3 })
       .closest(".result");
     const detailButton = within(row as HTMLElement).getByRole("button", {
-      name: /^Show issues/,
+      name: /^Show /,
     });
     detailButton.focus();
     fireEvent.click(
@@ -2226,7 +2246,7 @@ describe("demo dates and explicit continuation", () => {
     fireEvent.click(ui.getByRole("button", { name: "Search" }));
     await ui.findByRole("button", { name: /^In my citations:/ });
     const row = shell.querySelector(".result") as HTMLElement;
-    fireEvent.click(within(row).getByRole("button", { name: /^Show issues/ }));
+    fireEvent.click(within(row).getByRole("button", { name: /^Show / }));
     expect(shell.querySelector(".policy-title")).toHaveTextContent(saved.title);
     expect(
       ui.getByText(/Showing the saved metadata-only citation/),
@@ -3266,7 +3286,7 @@ describe("demo record fields, Find related and the type filter", () => {
     await showResult(ui);
     const stated = rowOf(ui, "Example Groundfish Rule");
     expect(stated).toHaveTextContent(
-      "Comments close 2099-02-01, as stated by Federal Register.",
+      "Comment closing date stated by Federal Register: 2099-02-01.",
     );
     expect(stated).toHaveTextContent(
       "Federal Register topics: Fisheries; Reporting and recordkeeping requirements",
@@ -3353,7 +3373,7 @@ describe("demo record fields, Find related and the type filter", () => {
     expect(options["federal-register"]).not.toHaveProperty("eligibility");
     const row = rowOf(ui, "Example Funding Opportunity");
     expect(row).toHaveTextContent(
-      "Applications close 2099-03-01, as stated by Grants.gov.",
+      "Application closing date stated by Grants.gov: 2099-03-01.",
     );
     expect(row).toHaveTextContent(COPY.grants.listedUnder);
     expect(row).toHaveTextContent(COPY.grants.limit);
@@ -3361,10 +3381,10 @@ describe("demo record fields, Find related and the type filter", () => {
     expect(results).toHaveTextContent(COPY.grants.filterApplied);
     expect(results).toHaveTextContent(COPY.grants.attribution);
     expect(rowOf(ui, "Example Water Policy")).not.toHaveTextContent(
-      "Applications close",
+      "Application closing date",
     );
     expect(results).toHaveTextContent(
-      "1 policy and 1 funding opportunity listed.",
+      "1 document and 1 funding opportunity listed.",
     );
   });
 

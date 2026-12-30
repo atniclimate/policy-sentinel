@@ -5,6 +5,8 @@ export const modes = {
     research: "Research",
     grants: "Grants",
     tracking: "Tracking",
+    /** Not "Issues": the header's Issues button opens the third column. */
+    issues: "By Issue",
     committee: "Committee libraries",
   },
   /** One line under the tabs; no mode filters, ranks or re-runs results. */

@@ -210,7 +210,7 @@ describe("search box readings on the page", () => {
     expect(window.location.href).not.toContain("EPA-HQ");
     expect(
       ui.getByText("Docket EPA-HQ-OW-2099-0001", {
-        selector: ".submitted-search p",
+        selector: ".submitted-search li",
       }),
     ).toBeInTheDocument();
   });
@@ -264,7 +264,9 @@ describe("search box readings on the page", () => {
     ]);
     expect(posted[0].match).toBeUndefined();
     expect(
-      ui.getByText(router.searchedAsWords, { selector: ".submitted-search p" }),
+      ui.getByText(router.searchedAsWords, {
+        selector: ".submitted-search li",
+      }),
     ).toBeInTheDocument();
   });
 

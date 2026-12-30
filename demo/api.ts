@@ -206,13 +206,15 @@ export const POLICY_V3 = new Set(["federal-register", "washington"]);
  * export alike, or null when the read carries them. A version 3 read always
  * carries chain, so version 3 without it is a saved copy (restoreReport keeps
  * the version, never the rows); no version is an answer from a Worker before
- * version 3, or a copy saved from one, which never checked the text.
+ * version 3, or a copy saved from one, which never checked the text. No read
+ * at all says so too: an unread text never reads as one that cites nothing.
  */
 export function inTextGap(
   sourceId: string,
   policy: DemoPolicyResponse | null | undefined,
 ): InTextGap | null {
-  if (!POLICY_V3.has(sourceId) || !policy || policy.chain) return null;
+  if (!policy) return "inTextNoText";
+  if (!POLICY_V3.has(sourceId) || policy.chain) return null;
   return policy.version === 3 ? "inTextNotKept" : "inTextNotRead";
 }
 

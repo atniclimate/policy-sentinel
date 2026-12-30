@@ -35,8 +35,9 @@ describe("mode tabs", () => {
       "Research",
       "Grants",
       "Tracking",
+      "By Issue",
     ]);
-    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1]);
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     const panel = getByRole("tabpanel");
     expect(panel).toHaveAttribute("aria-labelledby", tabs[0].id);
@@ -49,13 +50,13 @@ describe("mode tabs", () => {
     const tablist = getByRole("tablist");
     getAllByRole("tab")[0].focus();
     fireEvent.keyDown(tablist, { key: "ArrowLeft" });
-    expect(onChange).toHaveBeenLastCalledWith("tracking");
-    expect(getAllByRole("tab")[2]).toHaveFocus();
-    expect(getAllByRole("tab")[2]).toHaveAttribute("tabindex", "0");
+    expect(onChange).toHaveBeenLastCalledWith("issues");
+    expect(getAllByRole("tab")[3]).toHaveFocus();
+    expect(getAllByRole("tab")[3]).toHaveAttribute("tabindex", "0");
     fireEvent.keyDown(tablist, { key: "ArrowRight" });
     expect(onChange).toHaveBeenLastCalledWith("research");
     fireEvent.keyDown(tablist, { key: "End" });
-    expect(onChange).toHaveBeenLastCalledWith("tracking");
+    expect(onChange).toHaveBeenLastCalledWith("issues");
     fireEvent.keyDown(tablist, { key: "Home" });
     expect(onChange).toHaveBeenLastCalledWith("research");
     expect(getAllByRole("tab")[0]).toHaveFocus();

@@ -15,7 +15,7 @@ export const search = {
   availabilityLabel: "Availability",
   queryLabel: "Search terms",
   searchHelpFederal:
-    "Words, a title, or a citation. Each source interprets the terms and orders matches differently.",
+    "Words, a title, a citation, or a listed issue. Each source interprets the terms and orders matches differently.",
   searchHelpWashington:
     "A bill number, such as HB 1100 or SB 5100, returns the bill as introduced. Add a biennium, such as 2025-26, for an earlier session.",
   searchHelpState: "A bill number.",
@@ -34,20 +34,27 @@ export const search = {
   examplesLabel: "Example Searches",
   /** Issues and the bills that carry them (D-163 to D-165); the seed kind stays "example". */
   example: {
-    // Not "Issues": that pane lists passages in an opened policy.
-    heading: "Policy issues",
-    billsHeading: "Bills",
-    help: "Each runs a set of searches that Policy Sentinel chose by hand for one issue or bill, together. Each search goes to the source named in Results, whether or not that source is checked. Dates and the document type filter are not applied.",
+    heading: "Policy Issues",
+    help: "Opening an entry sends nothing. Its search button runs a set of searches that Policy Sentinel chose by hand, together, and replaces the results. Each search goes to the source named in Results, whether or not that source is checked. Dates and the document type filter are not applied.",
     off: "Off: none of these sources is available.",
-    restsOn: "Identifiers:",
+    restsOn: "Citations:",
     billNumbers: "Bill and law numbers:",
     alsoCalled: "Also called:",
     peopleUse: "a name people use; no official page is recorded for it",
     context: "Context, not a source:",
+    /** A drafted row the owner has not reviewed yet. */
+    pending:
+      "Drafted from the official pages linked here. ATNI Climate has not reviewed this entry yet.",
+    /** The same, beside an entry's name in a list. */
+    draft: "Draft",
+    pendingSections:
+      "This list of sections was drafted from a search of the bill's text for each issue's citations. ATNI Climate has not reviewed it yet.",
     contextHelp:
       "Opens in a new tab. Its views are its own, and linking it endorses no position. Policy Sentinel did not review that page, and that page did not choose these searches.",
     loadedFor: "Issue searches:",
     loadedForBill: "Bill searches:",
+    /** Over an entry's citations, names and sections in Results. */
+    about: "Citations, names, and how these searches ran",
     loadedCaveat:
       "Policy Sentinel chose these searches by hand. A result is a text match or an identifier lookup, not a finding: it does not show what a bill, rule, or case means for this issue or for any Tribe.",
     searching:
@@ -59,22 +66,30 @@ export const search = {
     inBill: "Issues listed with this bill",
     inBillHelp:
       "Sections of this bill that Policy Sentinel lists with an issue, and why each is listed.",
+    withSectionsHelp:
+      "Being listed here does not show that a section changes any rule or citation named here.",
     withSections: "Bill sections listed with this issue",
+    allSections: "All listed sections",
+    sectionCount: (count: number) =>
+      `${count} ${count === 1 ? "section" : "sections"}`,
     searchIssue: "Search this issue",
     searchBill: "Search this bill",
     billText: "bill text",
     section: (bill: string, version: string, section: string) =>
       `${bill}, ${version}, section ${section}:`,
+    /** One export line for many sections under one issue. */
+    sections: (bill: string, version: string, sections: string) =>
+      `${bill}, ${version}, sections ${sections}`,
+    eachCites: (day: string) =>
+      `Each section's own text cites at least one identifier listed with the issue (read ${day}).`,
     cites: (ids: string, day: string) =>
       `The section's own text cites ${ids} (read ${day}).`,
     listed: (day: string, read: string) =>
       `Listed with this issue by Policy Sentinel review on ${day}, not by the bill (text read ${read}).`,
     read: (day: string) => `read ${day}`,
+    allRead: (day: string) => `all read ${day}`,
     /** Heads an export's issue lines: they describe the search, not the record. */
     aboutSearch: "About the issue search, not this record:",
-    shared: "Issues that share an identifier with these results",
-    sharedHelp:
-      "Each issue below is listed with an identifier that the results' own source fields state, such as a CFR part, a docket, a RIN or a bill number. Matched by identifier only, never by words; it does not show what a result means for the issue.",
     /** Safeguard 1: a name in the search, or a name search, links nothing to anyone. */
     sharedNameCaution:
       "A name in the search does not show that these results or issues concern that Tribe or organization. Results found only by a name search are not counted here.",
@@ -262,6 +277,7 @@ export const search = {
   /** Listings a narrowed Federal Register lane left out because their own fields did not state it (safeguard 8). */
   narrowLeftOut: (count: number, field: "agency" | "topic") =>
     `${count} ${count === 1 ? "listing" : "listings"} the Federal Register returned ${count === 1 ? "does" : "do"} not state this ${field} in ${count === 1 ? "its" : "their"} own fields and ${count === 1 ? "is" : "are"} not shown.`,
+  aboutList: "About this list",
   loadedOrder:
     "Loaded rows only. Initial listings follow each source's order; more results append, with exact duplicate listings merged. Provider totals may change.",
   sourceDateMeaning: {

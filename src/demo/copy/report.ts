@@ -10,7 +10,7 @@ export const report = {
     `Added ${title}.${reading ? " Reading the official text." : ""}`,
   citationSaved: (title: string) => `Citation and text saved for ${title}.`,
   citationTextFailed: (title: string) =>
-    `Citation added for ${title}, but its text could not be read. Use Show issues to retry.`,
+    `Citation added for ${title}, but its text could not be read. Use Show passages to retry.`,
   citationRemoved: (title: string) =>
     `Removed ${title}, its selected passages, and its notes.`,
   /** Label of the count of passages a citation carries into the document. */

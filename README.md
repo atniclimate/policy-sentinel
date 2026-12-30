@@ -15,6 +15,8 @@ ATNI Climate develops Policy Sentinel. The Affiliated Tribes of Northwest Indian
 
 [Read about BAAJA](https://atniclimate.github.io/policy-sentinel/#focus=baaja), the Bipartisan American Affordability and Jobs Act of 2026 (Public Law 119-155). One Act changes environmental review, historic preservation, water quality certification, endangered species consultation, rights-of-way and energy rules. The page sets its words beside court decisions, other laws and agency guidance. Each topic ends with open questions to take to counsel and searches of the official sources.
 
+**By Issue** lists policy issues in four groups: Tribal sovereignty, environmental protection, cultural sites protection and resource management. Each issue has its official citations, the sections of BAAJA that cite them and its own set of searches. An issue is a subject to look up, not a problem found. Choosing one sends nothing. Entries and lists that ATNI Climate has not reviewed yet say so.
+
 It is a reading guide, not legal advice or a full summary. Opening the link sends no search.
 
 ## What a result can tell you
